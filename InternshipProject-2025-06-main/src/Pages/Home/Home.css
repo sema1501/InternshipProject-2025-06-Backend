@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.home {
+  padding: 0 1.5rem 6rem;
+  background: var(--bg-primary);
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-primary);
+}
+
+/* Hero Section */
+.hero {
+  max-width: 800px;
+  margin: 6rem auto 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.5rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(to right, #fff, #c9c9c9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'DM Serif Text', serif;
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  width: min(100%, 600px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.hero form {
+  padding: 0.5rem;
+  width: min(100%, 600px);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.hero form:focus-within {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.hero input {
+  flex: 1;
+  font-size: 1rem;
+  outline: none;
+  border: none;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.hero input::placeholder {
+  color: var(--text-secondary);
+}
+
+.hero button {
+  border: none;
+  background: var(--button-bg);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.hero button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(121, 39, 255, 0.4);
+}
+
+/* Crypto Table */
+.crypto-table {
+  max-width: 1200px;
+  margin: 4rem auto;
+  background: var(--bg-card);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.table-layout {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 1.5fr;
+  padding: 1.2rem 2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.2s ease;
+  font-size: 1.1rem;
+}
+
+.table-layout:hover {
+  background: var(--bg-secondary);
+}
+
+.table-layout.header {
+  font-weight: 700;
+  background: var(--bg-secondary);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.table-layout:last-child {
+  border: none;
+}
+
+.coin-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.coin-name img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.volume {
+  text-align: right;
+  padding-right: 30px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.up {
+  color: var(--up-color);
+}
+
+.down {
+  color: var(--down-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home {
+    padding: 0 1rem 4rem;
+  }
+  
+  .hero {
+    margin: 4rem auto 3rem;
+    gap: 1.5rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .hero form {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    gap: 1rem;
+    width: 100%;
+  }
+  
+  .hero input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+  }
+  
+  .hero button {
+    width: 100%;
+  }
+  
+  .table-layout {
+    grid-template-columns: 0.5fr 2fr 1fr;
+    padding: 1rem;
+    font-size: 0.9rem;
+    gap: 0.5rem;
+  }
+  
+  /* Hide some columns on mobile */
+  .table-layout .price-cell,
+  .table-layout .volume {
+    display: none;
+  }
+  
+  .table-layout.header .price-cell,
+  .table-layout.header .volume {
+    display: none;
+  }
+}
+
+/* Küçük tablet ve mobil için */
+@media (max-width: 768px) {
+  .container, .crypto-table, .coin-header, .binance-stats {
+    padding: 0.5rem !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .coin-header, .binance-stats {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+  .stat-card {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+  }
+  .navbar {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  .navbar .nav-links {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  .hero {
+    margin: 1rem 0 !important;
+    padding: 0 0.5rem !important;
+  }
+}
+
+/* Tablet için */
+@media (max-width: 1200px) {
+  .crypto-table {
+    max-width: 100vw;
+    border-radius: 0;
+  }
+  .table-layout {
+    padding: 1rem 0.5rem;
+    font-size: 1rem;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 1.2fr;
+  }
+}
+

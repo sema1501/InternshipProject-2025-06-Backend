@@ -1,0 +1,144 @@
+.api-status {
+    background: var(--glass-bg, rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.2));
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    color: var(--text-color, #333);
+}
+
+.api-status h3 {
+    margin-top: 0;
+    color: var(--primary-color, #007bff);
+    border-bottom: 2px solid var(--primary-color, #007bff);
+    padding-bottom: 10px;
+}
+
+.status-grid {
+    display: grid;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.05));
+    border-radius: 8px;
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.status-label {
+    font-weight: 600;
+    min-width: 120px;
+    color: var(--text-color, #333);
+}
+
+.status-indicator {
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.9em;
+}
+
+.status-indicator.online {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+}
+
+.status-indicator.offline {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+}
+
+.api-key-status {
+    font-size: 0.85em;
+    opacity: 0.8;
+    margin-left: auto;
+}
+
+.api-info {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.2));
+}
+
+.api-info h4 {
+    color: var(--primary-color, #007bff);
+    margin-bottom: 10px;
+}
+
+.api-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.api-info li {
+    padding: 5px 0;
+    font-size: 0.9em;
+}
+
+.api-limits {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.05));
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color, #007bff);
+}
+
+.api-limits ul {
+    margin: 10px 0 0 0;
+}
+
+.api-limits li {
+    font-size: 0.85em;
+    opacity: 0.9;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .api-status {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+[data-theme="dark"] .status-item {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .status-label {
+    color: #e0e0e0;
+}
+
+[data-theme="dark"] .api-limits {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive design */
+@media (min-width: 768px) {
+    .status-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    
+    .api-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .status-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .api-key-status {
+        margin-left: 0;
+    }
+}

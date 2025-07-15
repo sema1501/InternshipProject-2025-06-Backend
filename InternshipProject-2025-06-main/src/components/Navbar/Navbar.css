@@ -1,0 +1,195 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 10%;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-card);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.navbar .logo {
+    width: clamp(120px, 12vw, 160px);
+    transition: transform 0.3s ease;
+}
+
+.navbar .logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    cursor: pointer;
+    position: relative;
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.navbar li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #646cff;
+    transition: width 0.3s ease;
+}
+
+.navbar li:hover {
+    color: #646cff;
+}
+
+.navbar li:hover::after {
+    width: 100%;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.5vw, 24px);
+}
+
+.navbar select, .currency-selector {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1.2rem;
+    padding-right: 2.8rem;
+    min-width: 110px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px var(--shadow);
+}
+
+.navbar select:hover, .currency-selector:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow);
+    border-color: var(--text-accent);
+    background: var(--bg-secondary);
+}
+
+.navbar select:focus, .currency-selector:focus {
+    outline: none;
+    border-color: var(--text-accent);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    background: var(--bg-secondary);
+}
+
+.navbar select option, .currency-selector option {
+    background: #ffffff !important; /* Beyaz arka plan */
+    color: #000000 !important; /* Siyah renk */
+    padding: 0.5rem;
+    border: none;
+    font-weight: 600;
+}
+
+.navbar select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--text-accent);
+}
+
+.navbar option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    padding: 0.5rem;
+}
+
+.navbar button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    background: var(--button-bg);
+    color: white;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px var(--shadow);
+}
+
+.navbar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--shadow);
+    background: var(--button-hover);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 1rem 5%;
+        flex-wrap: wrap;
+    }
+    
+    .navbar ul {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+    
+    .navbar .logo {
+        margin-bottom: 1rem;
+    }
+    
+    .navbar ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .navbar select {
+        margin-right: 0;
+    }
+}
+
+/* Animation for active link */
+.navbar li.active {
+    color: #646cff;
+}
+
+.navbar li.active::after {
+    width: 100%;
+}

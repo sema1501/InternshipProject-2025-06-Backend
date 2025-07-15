@@ -1,0 +1,180 @@
+/* Coin.css */
+
+/* Base styles */
+.binance-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: #f8f8f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header styles */
+.coin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #2d3748;
+}
+
+.coin-header h1 {
+  font-size: 2rem;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.connection-status {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.connection-status.connected {
+  background-color: rgba(0, 200, 83, 0.2);
+  color: #00c853;
+  border: 1px solid #00c853;
+}
+
+.connection-status.disconnected {
+  background-color: rgba(255, 71, 71, 0.2);
+  color: #ff4747;
+  border: 1px solid #ff4747;
+}
+
+/* Stats grid */
+.binance-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #2d3748;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.positive {
+  color: #00c853 !important;
+}
+
+.negative {
+  color: #ff4747 !important;
+}
+
+/* Chart container */
+.chart-container {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #2d3748;
+  margin-bottom: 2rem;
+}
+
+/* Loading and error states */
+.loading, .error {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.loading {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #94a3b8;
+  border: 1px dashed #2d3748;
+}
+
+.error {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+/* Tooltip styles */
+.apexcharts-tooltip {
+  background: #1e293b !important;
+  border: 1px solid #2d3748 !important;
+  color: #f8f8f8 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.apexcharts-tooltip-title {
+  background: #0f172a !important;
+  border-bottom: 1px solid #2d3748 !important;
+  color: #94a3b8 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .binance-container {
+    padding: 1rem;
+  }
+  
+  .binance-stats {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  
+  .coin-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-card h3 {
+    font-size: 0.9rem;
+  }
+  
+  .stat-card p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .binance-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .coin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
