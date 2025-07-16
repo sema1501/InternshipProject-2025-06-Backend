@@ -1,281 +1,380 @@
-# 🚀 Crypto Tracker - Full Stack Kripto Para Takip Uygulaması
+# 🚀 Internship Project 2025 - Full Stack Crypto Tracker
 
-Modern ve kullanıcı dostu full-stack kripto para takip uygulaması. React frontend ve .NET Core backend ile geliştirilmiştir.
+Bu proje, **ASP.NET Core Backend** ve **React Frontend** ile geliştirilmiş bir kripto para takip uygulamasıdır.
 
-## 📋 Proje Yapısı
+## 📋 Sistem Gereksinimleri
 
-```
-backendfrontend/
-├── InternshipBackend 2/        # .NET Core Backend API
-│   └── src/InternshipBackend/
-│       ├── Controllers/        # API Controllers
-│       ├── Models/            # Data Models
-│       ├── Services/          # Business Logic
-│       ├── Data/              # Database Context
-│       └── Migrations/        # EF Core Migrations
-├── InternshipProject-2025-06-main/  # React Frontend
-│   ├── src/
-│   │   ├── components/        # React Components
-│   │   ├── Pages/            # Page Components
-│   │   ├── services/         # API Services
-│   │   └── context/          # React Context
-│   └── public/               # Static Files
-└── README.md                 # Bu dosya
-```
+### 🖥️ **Gerekli Yazılımlar:**
 
-## 📱 Özellikler
+#### **1. .NET SDK**
+- **Versiyon**: .NET 9.0 veya üstü
+- **İndirme**: [https://dotnet.microsoft.com/download](https://dotnet.microsoft.com/download)
+- **Kontrol**: `dotnet --version`
 
-### 🔥 Ana Özellikler
-- **Gerçek Zamanlı Veri**: Binance WebSocket ile anlık fiyat güncellemeleri
-- **Çoklu Para Birimi**: TRY, USD, EUR desteği
-- **Modern UI/UX**: Glassmorphism tasarım ve responsive arayüz
-- **Tema Desteği**: Dark/Light mode
-- **API Entegrasyonu**: CoinGecko ve Exchange Rate API'leri
-- **Kullanıcı Yönetimi**: Kayıt ol/Giriş yap sistemi
+#### **2. Node.js & npm**
+- **Versiyon**: Node.js 18.0+ ve npm 9.0+
+- **İndirme**: [https://nodejs.org/](https://nodejs.org/)
+- **Kontrol**: `node --version` && `npm --version`
 
-### 🎨 Tasarım Özellikleri
-- Modern glassmorphism efektleri
-- Smooth animasyonlar ve geçişler
-- Responsive tasarım (mobil uyumlu)
-- Tutarlı ve profesyonel arayüz
-- Icon'lu form alanları
-- Hover efektleri ve micro-interactions
+#### **3. Docker Desktop**
+- **Versiyon**: Docker Desktop 4.0+
+- **İndirme**: [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop)
+- **Kontrol**: `docker --version`
 
-## 🛠️ Teknoloji Yığını
+#### **4. Git**
+- **Versiyon**: Git 2.30+
+- **İndirme**: [https://git-scm.com/downloads](https://git-scm.com/downloads)
+- **Kontrol**: `git --version`
 
-### Frontend
-- **React 18.2.0** - Modern UI kütüphanesi
-- **React Router DOM** - Sayfa yönlendirme
-- **Axios** - HTTP istekleri
-- **CSS3** - Modern styling ve animasyonlar
-- **Context API** - State yönetimi
+### 🛠️ **VS Code Gerekli Extensionlar:**
 
-### Backend
-- **.NET Core 9.0** - Backend framework
-- **Entity Framework Core** - ORM
-- **SQL Server** - Veritabanı
-- **JWT Authentication** - Güvenlik
-
-### API'ler
-- **CoinGecko API** - Kripto para verileri
-- **Exchange Rate API** - Döviz kurları
-- **Binance WebSocket** - Gerçek zamanlı fiyat güncellemeleri
-
-## 📦 Kurulum
-
-### Gereksinimler
-- Node.js 16+
-- .NET 9.0 SDK
-- SQL Server (veya LocalDB)
-
-### 1. Repository'yi Klonlayın
+#### **Backend Development:**
 ```bash
-git clone <repository-url>
-cd crypto-tracker
+# C# ve .NET için
+code --install-extension ms-dotnettools.csharp
+code --install-extension ms-dotnettools.vscode-dotnet-runtime
+
+# SQL Server için
+code --install-extension ms-mssql.mssql
+
+# Docker için
+code --install-extension ms-azuretools.vscode-docker
 ```
 
-### 2. Frontend Kurulumu
+#### **Frontend Development:**
 ```bash
-cd InternshipProject-2025-06-main
-npm install
+# React ve JavaScript için
+code --install-extension ms-vscode.vscode-typescript-next
+code --install-extension bradlc.vscode-tailwindcss
+code --install-extension esbenp.prettier-vscode
+code --install-extension ms-vscode.vscode-eslint
+
+# Auto import ve IntelliSense için
+code --install-extension christian-kohler.npm-intellisense
+code --install-extension christian-kohler.path-intellisense
 ```
 
-### 3. Backend Kurulumu
+#### **Genel Development:**
+```bash
+# Git ve debugging için
+code --install-extension eamodio.gitlens
+code --install-extension ms-vscode.powershell
+code --install-extension ms-python.python
+```
+
+---
+
+## 🚀 Kurulum Adımları
+
+### **1. Repository'yi Klonlayın:**
+```bash
+git clone https://github.com/MatriksIQ-Intern/InternshipProject-2025-06-Backend.git
+cd InternshipProject-2025-06-Backend
+```
+
+### **2. Backend Kurulumu:**
+
+#### **a) Gerekli .NET Tools:**
+```bash
+# Entity Framework CLI tool
+dotnet tool install --global dotnet-ef
+
+# Developer Certificates (HTTPS için)
+dotnet dev-certs https --trust
+```
+
+#### **b) Backend Dependencies:**
 ```bash
 cd "InternshipBackend 2/src/InternshipBackend"
 dotnet restore
 dotnet build
 ```
 
-### 4. Veritabanı Kurulumu
+#### **c) Veritabanı Kurulumu:**
 ```bash
-# Backend dizininde
+# Docker container'ı başlat
+cd "../../"
+docker-compose up -d db
+
+# Veritabanı migration'larını çalıştır
+cd "src/InternshipBackend"
 dotnet ef database update
 ```
 
-### 5. Environment Variables Ayarları
-
-#### Frontend (.env)
-```env
-# API Keys (Opsiyonel - Free tier kullanılabilir)
-REACT_APP_COINGECKO_API_KEY=your_coingecko_api_key_here
-REACT_APP_EXCHANGE_RATE_API_KEY=your_exchange_rate_api_key_here
-REACT_APP_FIXER_API_KEY=your_fixer_api_key_here
-
-# App Configuration
-REACT_APP_BACKEND_URL=http://localhost:5000
-REACT_APP_DEFAULT_CURRENCY=try
-REACT_APP_COINS_PER_PAGE=100
+### **3. Frontend Kurulumu:**
+```bash
+cd "../../../InternshipProject-2025-06-main"
+npm install
 ```
 
-#### Backend (appsettings.json)
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=InternshipDb;Trusted_Connection=true;"
-  },
-  "Jwt": {
-    "Key": "your-secret-key-here",
-    "Issuer": "your-issuer",
-    "Audience": "your-audience"
-  }
-}
-```
+---
 
-## 🚀 Uygulamayı Çalıştırma
+## ▶️ Projeyi Çalıştırma
 
-### Backend'i Başlatın
+### **Backend (ASP.NET Core API):**
 ```bash
 cd "InternshipBackend 2/src/InternshipBackend"
 dotnet run
-# http://localhost:5000 adresinde çalışacak
 ```
+- **URL**: http://localhost:5000
+- **Swagger**: http://localhost:5000/swagger
 
-### Frontend'i Başlatın
+### **Frontend (React App):**
 ```bash
-cd InternshipProject-2025-06-main
+cd "InternshipProject-2025-06-main"
 npm start
-# http://localhost:3000 adresinde çalışacak
+```
+- **URL**: http://localhost:3000
+
+### **Veritabanı (MSSQL Docker):**
+```bash
+cd "InternshipBackend 2"
+docker-compose up -d db
+```
+- **Server**: localhost,1433
+- **Username**: SA
+- **Password**: YourStrong@Passw0rd
+- **Database**: InternshipDb
+
+---
+
+## � Geliştirme Ayarları
+
+### **VS Code Settings (Workspace):**
+
+`.vscode/settings.json` dosyasını oluşturun:
+```json
+{
+  "dotnet.defaultSolution": "InternshipBackend 2/InternshipBackend.sln",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+  "typescript.preferences.importModuleSpecifier": "relative"
+}
 ```
 
-## 🔑 API Keys Alma Rehberi
+### **VS Code Launch Configuration:**
 
-### CoinGecko API Key
-1. [CoinGecko](https://www.coingecko.com/en/api) sitesine gidin
-2. Ücretsiz hesap oluşturun
-3. API key'inizi alın
-4. `.env` dosyasına ekleyin
-
-### Exchange Rate API Key
-1. [ExchangeRate-API](https://exchangerate-api.com/) sitesine gidin
-2. Ücretsiz plan için kayıt olun (1,500 istek/ay)
-3. API key'inizi alın
-4. `.env` dosyasına ekleyin
-
-### Fixer.io API Key (Yedek)
-1. [Fixer.io](https://fixer.io/) sitesine gidin
-2. Ücretsiz plan için kayıt olun
-3. API key'inizi alın
-4. `.env` dosyasına ekleyin
-
-## 📱 Kullanım
-
-### Ana Sayfa
-- Kripto paraların listesini görüntüleyin
-- Gerçek zamanlı fiyat güncellemelerini takip edin
-- Para birimi değiştirin (TRY/USD/EUR)
-- Dark/Light tema arasında geçiş yapın
-
-### Kullanıcı İşlemleri
-- **Kayıt Ol**: Yeni hesap oluşturun
-- **Giriş Yap**: Mevcut hesabınızla giriş yapın
-- Modern ve kullanıcı dostu arayüz
-
-### Para Birimi Değişimi
-- Navbar'dan para birimi seçin
-- Tüm fiyatlar otomatik olarak güncellenecek
-- Gerçek zamanlı döviz kurları kullanılır
-
-## 🎨 Tema Sistemi
-
-Uygulama otomatik tema değişimi destekler:
-- **Light Mode**: Açık renkli, günlük kullanım
-- **Dark Mode**: Koyu renkli, göz yorgunluğunu azaltır
-- Sistem tercihi otomatik algılanır
-
-## 🔧 Geliştirme
-
-### Kod Yapısı
-```
-InternshipProject-2025-06-main/
-├── src/
-│   ├── components/         # React bileşenleri
-│   │   ├── Navbar/        # Navigasyon
-│   │   └── ApiStatus/     # API durum göstergesi
-│   ├── context/           # Context API
-│   │   ├── CoinContext.jsx
-│   │   └── ThemeContext.jsx
-│   ├── Pages/             # Sayfa bileşenleri
-│   │   ├── Home/
-│   │   ├── SignIn/
-│   │   └── SignUp/
-│   ├── services/          # API servisleri
-│   │   └── apiService.js
-│   └── assets/            # Statik dosyalar
+`.vscode/launch.json` dosyasını oluşturun:
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET Core Launch (web)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/InternshipBackend 2/src/InternshipBackend/bin/Debug/net9.0/InternshipBackend.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/InternshipBackend 2/src/InternshipBackend",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+      }
+    }
+  ]
+}
 ```
 
-### CSS Metodolojisi
-- **Glassmorphism** design pattern
-- **CSS Variables** tema desteği için
-- **Flexbox/Grid** layout için
-- **Media Queries** responsive tasarım için
+### **VS Code Tasks:**
 
-## 🔍 API Endpoints
+`.vscode/tasks.json` dosyasını oluşturun:
+```json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/InternshipBackend 2/src/InternshipBackend/InternshipBackend.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "publish",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "publish",
+        "${workspaceFolder}/InternshipBackend 2/src/InternshipBackend/InternshipBackend.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "watch",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "watch",
+        "run",
+        "--project",
+        "${workspaceFolder}/InternshipBackend 2/src/InternshipBackend/InternshipBackend.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
+```
 
-### Backend Endpoints
-```
-POST /api/auth/login     # Kullanıcı girişi
-POST /api/auth/register  # Kullanıcı kaydı
-GET  /api/hello         # Health check
+---
+
+## 🔧 Sorun Giderme
+
+### **Port Çakışması:**
+```bash
+# Backend portu değiştirme
+$env:ASPNETCORE_URLS="http://localhost:5001"
+
+# Frontend portu değiştirme
+$env:PORT=3001
+npm start
 ```
 
-### External APIs
-```
-GET https://api.coingecko.com/api/v3/coins/markets    # Kripto veriler
-GET https://api.exchangerate-api.com/v4/latest/USD   # Döviz kurları
-WSS wss://stream.binance.com:9443/ws/!ticker@arr     # Gerçek zamanlı veriler
+### **Docker Sorunları:**
+```bash
+# Container'ları yeniden başlat
+docker-compose down
+docker-compose up -d db
+
+# Docker temizliği
+docker system prune -f
 ```
 
-## 🚨 Sorun Giderme
+### **Database Bağlantı Sorunları:**
+```bash
+# Connection string kontrol
+# appsettings.Development.json dosyasında:
+# "Server=localhost,1433;Database=InternshipDb;User Id=SA;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
 
-### Yaygın Sorunlar
-
-#### 1. API Rate Limit Hatası
-```
-Çözüm: API key kullanın veya istekleri azaltın
-```
-
-#### 2. CORS Hatası
-```
-Çözüm: Backend CORS ayarlarını kontrol edin
+# Migration sıfırlama
+dotnet ef database drop
+dotnet ef database update
 ```
 
-#### 3. WebSocket Bağlantı Hatası
-```
-Çözüm: İnternet bağlantınızı ve firewall ayarlarınızı kontrol edin
+### **Entity Framework Sorunları:**
+```bash
+# EF Tool güncellemesi
+dotnet tool update --global dotnet-ef
+
+# Migration yeniden oluşturma
+dotnet ef migrations remove
+dotnet ef migrations add InitialMigration
+dotnet ef database update
 ```
 
-#### 4. Veritabanı Bağlantı Hatası
+---
+
+## 📁 Proje Yapısı
+
 ```
-Çözüm: Connection string'i kontrol edin ve SQL Server'ın çalıştığından emin olun
+InternshipProject-2025-06-Backend-1/
+├── InternshipBackend 2/                    # Backend (ASP.NET Core)
+│   ├── docker-compose.yml                  # Docker yapılandırması
+│   ├── Dockerfile                          # Backend Docker image
+│   └── src/InternshipBackend/
+│       ├── Controllers/                    # API Controllers
+│       ├── Models/                         # Data Models
+│       ├── Services/                       # Business Logic
+│       ├── Data/                          # Entity Framework DbContext
+│       ├── Migrations/                    # Database Migrations
+│       ├── appsettings.json               # Production ayarları
+│       └── appsettings.Development.json   # Development ayarları
+├── InternshipProject-2025-06-main/        # Frontend (React)
+│   ├── public/                            # Static files
+│   ├── src/
+│   │   ├── components/                    # React components
+│   │   ├── Pages/                         # Page components
+│   │   ├── services/                      # API service
+│   │   └── context/                       # React context
+│   ├── package.json                       # NPM dependencies
+│   └── README.md                          # Frontend README
+└── README.md                              # Bu dosya
 ```
+
+---
+
+## 🌟 Özellikler
+
+### **Backend API:**
+- ✅ **Authentication**: BCrypt ile güvenli şifre hashleme
+- ✅ **RESTful API**: Swagger dokümantasyonu
+- ✅ **Entity Framework**: Code-first approach
+- ✅ **MSSQL Database**: Docker containerized
+- ✅ **CORS**: Frontend entegrasyonu için
+
+### **Frontend React:**
+- ✅ **Modern React**: Hooks & Functional Components
+- ✅ **Responsive Design**: Mobile-first approach
+- ✅ **API Integration**: Axios ile backend bağlantısı
+- ✅ **State Management**: Context API
+- ✅ **Error Handling**: User-friendly error messages
+
+---
 
 ## 🤝 Katkıda Bulunma
 
-1. Fork edin
-2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
-3. Commit edin (`git commit -m 'Add amazing feature'`)
-4. Branch'i push edin (`git push origin feature/amazing-feature`)
-5. Pull Request açın
+1. **Fork** edin
+2. **Feature branch** oluşturun (`git checkout -b feature/amazing-feature`)
+3. **Commit** edin (`git commit -m 'Add amazing feature'`)
+4. **Push** edin (`git push origin feature/amazing-feature`)
+5. **Pull Request** açın
+
+---
+
+## � Destek
+
+Herhangi bir sorun yaşarsanız:
+
+1. **GitHub Issues** sekmesini kontrol edin
+2. **Logs** kontrol edin:
+   - Backend: Console output
+   - Frontend: Browser console (F12)
+   - Database: Docker logs (`docker logs internshipbackend2-db-1`)
+
+---
 
 ## 📄 Lisans
 
 Bu proje MIT lisansı altında lisanslanmıştır.
 
-## 👨‍💻 Geliştirici
+---
 
-**GitHub Copilot** ile geliştirilmiştir.
+## � Deployment
 
-## 🙏 Teşekkürler
+### **Production Build:**
+```bash
+# Backend
+dotnet publish -c Release
 
-- CoinGecko API ekibine
-- Binance WebSocket API'sine
-- React ve .NET Core topluluklarına
+# Frontend
+npm run build
+```
+
+### **Docker Production:**
+```bash
+docker-compose up -d
+```
 
 ---
 
-## 📞 İletişim
-
-Sorularınız için GitHub Issues kullanın.
-
-**Keyifli kodlamalar! 🚀**
+**🎯 Happy Coding! 🎯**

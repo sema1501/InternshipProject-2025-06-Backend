@@ -1,45 +1,46 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import apiService from "../../services/apiService";
 import "./SignUp.css";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    name: "",
     email: "",
     password: ""
   });
   const [showPassword, setShowPassword] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({...formData, [e.target.name]: e.target.value});
+    setError(""); // Clear error when user types
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!termsAccepted) {
-      alert("Lütfen kullanım koşullarını kabul edin.");
+      setError("Lütfen kullanım koşullarını kabul edin.");
       return;
     }
 
-    const response = await fetch("http://localhost:5000/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        Username: formData.email,
-        Password: formData.password,
-        FirstName: formData.firstName,
-        LastName: formData.lastName,
-        Email: formData.email
-      })
-    });
-    
-    if (response.ok) {
-      alert("Kayıt başarılı!");
-    } else {
-      alert("Kayıt sırasında hata oluştu.");
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await apiService.register(formData.name, formData.email, formData.password);
+      
+      alert("Kayıt başarılı! Şimdi giriş yapabilirsiniz.");
+      navigate('/signin'); // Redirect to signin page
+    } catch (error) {
+      console.error("Registration error:", error);
+      setError(error.response?.data?.message || "Kayıt sırasında hata oluştu.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -52,25 +53,28 @@ const SignUp = () => {
         </div>
         
         <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <input
-              type="text"
-              name="firstName"
-              placeholder="👤 İsim"
-              value={formData.firstName}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          {error && (
+            <div className="error-message" style={{
+              color: '#ff4444',
+              background: '#ffebee',
+              padding: '10px',
+              borderRadius: '5px',
+              marginBottom: '15px',
+              border: '1px solid #ffcdd2'
+            }}>
+              {error}
+            </div>
+          )}
           
           <div className="form-group">
             <input
               type="text"
-              name="lastName"
-              placeholder="👤 Soyisim"
-              value={formData.lastName}
+              name="name"
+              placeholder="👤 Ad Soyad"
+              value={formData.name}
               onChange={handleChange}
               required
+              disabled={loading}
             />
           </div>
           
@@ -82,6 +86,7 @@ const SignUp = () => {
               value={formData.email}
               onChange={handleChange}
               required
+              disabled={loading}
             />
           </div>
           
@@ -93,11 +98,13 @@ const SignUp = () => {
               value={formData.password}
               onChange={handleChange}
               required
+              disabled={loading}
             />
             <button
               type="button"
               className="password-toggle"
               onClick={() => setShowPassword(!showPassword)}
+              disabled={loading}
             >
               {showPassword ? "👁️" : "👁️‍🗨️"}
             </button>
@@ -109,13 +116,14 @@ const SignUp = () => {
                 type="checkbox"
                 checked={termsAccepted}
                 onChange={(e) => setTermsAccepted(e.target.checked)}
+                disabled={loading}
               />
               <Link to="/terms">Kullanım koşullarını</Link> kabul ediyorum
             </label>
           </div>
 
-          <button type="submit" className="auth-button">
-            Kayıt Ol
+          <button type="submit" className="auth-button" disabled={loading}>
+            {loading ? "Kayıt Yapılıyor..." : "Kayıt Ol"}
           </button>
         </form>
 

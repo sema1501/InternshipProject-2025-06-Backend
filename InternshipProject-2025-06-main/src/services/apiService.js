@@ -214,6 +214,134 @@ class ApiService {
 
         return status;
     }
+
+    // ========================================
+    // BACKEND API METHODS
+    // ========================================
+
+    // Authentication
+    async login(email, password) {
+        try {
+            const response = await axios.post(`${this.backendBaseURL}/api/auth/login`, {
+                email,
+                password
+            });
+            return response.data;
+        } catch (error) {
+            console.error('Error during login:', error);
+            throw error;
+        }
+    }
+
+    async register(name, email, password) {
+        try {
+            const response = await axios.post(`${this.backendBaseURL}/api/auth/register`, {
+                name,
+                email,
+                password
+            });
+            return response.data;
+        } catch (error) {
+            console.error('Error during registration:', error);
+            throw error;
+        }
+    }
+
+    // User Management
+    async getUserProfile(userId) {
+        try {
+            const response = await axios.get(`${this.backendBaseURL}/api/user/${userId}`);
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching user profile:', error);
+            throw error;
+        }
+    }
+
+    // Favorite Coins
+    async addFavoriteCoin(userId, coinId) {
+        try {
+            const response = await axios.post(`${this.backendBaseURL}/api/favorites`, {
+                userId,
+                coinId
+            });
+            return response.data;
+        } catch (error) {
+            console.error('Error adding favorite coin:', error);
+            throw error;
+        }
+    }
+
+    async removeFavoriteCoin(userId, coinId) {
+        try {
+            const response = await axios.delete(`${this.backendBaseURL}/api/favorites`, {
+                data: { userId, coinId }
+            });
+            return response.data;
+        } catch (error) {
+            console.error('Error removing favorite coin:', error);
+            throw error;
+        }
+    }
+
+    async getFavoriteCoins(userId) {
+        try {
+            const response = await axios.get(`${this.backendBaseURL}/api/favorites/${userId}`);
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching favorite coins:', error);
+            throw error;
+        }
+    }
+
+    // Backend Coin Management
+    async saveCoinsToBackend(coins) {
+        try {
+            const response = await axios.post(`${this.backendBaseURL}/api/coins`, {
+                coins
+            });
+            return response.data;
+        } catch (error) {
+            console.error('Error saving coins to backend:', error);
+            throw error;
+        }
+    }
+
+    async getCoinsFromBackend() {
+        try {
+            const response = await axios.get(`${this.backendBaseURL}/api/coins`);
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching coins from backend:', error);
+            throw error;
+        }
+    }
+
+    // Withdrawal
+    async createWithdrawal(userId, amount, currency) {
+        try {
+            const response = await axios.post(`${this.backendBaseURL}/api/withdrawal`, {
+                userId,
+                amount,
+                currency
+            });
+            return response.data;
+        } catch (error) {
+            console.error('Error creating withdrawal:', error);
+            throw error;
+        }
+    }
+
+    // Logs
+    async getLogs(userId) {
+        try {
+            const response = await axios.get(`${this.backendBaseURL}/api/logs/${userId}`);
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching logs:', error);
+            throw error;
+        }
+    }
 }
 
 // Export singleton instance

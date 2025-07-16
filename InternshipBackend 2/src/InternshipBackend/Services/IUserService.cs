@@ -1,7 +1,13 @@
+using InternshipBackend.Models;
+
 namespace InternshipBackend.Services
 {
     public interface IUserService
     {
-        // Şimdilik boş bırakabilirsin
+        Task<User?> GetUserByEmailAsync(string email);
+        Task<User> CreateUserAsync(User user);
+        Task<User?> GetUserByIdAsync(int id);
+        Task<User> UpdateUserAsync(User user);
+        Task<bool> DeleteUserAsync(int id);
     }
 }

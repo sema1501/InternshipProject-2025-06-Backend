@@ -1,28 +1,40 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import apiService from "../../services/apiService";
 import "./SignIn.css";
 
 const SignIn = () => {
-  const [formData, setFormData] = useState({ username: "", password: "" });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    setError(""); // Clear error when user types
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const response = await fetch("http://localhost:5000/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData)
-    });
-    if (response.ok) {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await apiService.login(formData.email, formData.password);
+      
+      // Save user data to localStorage
+      localStorage.setItem('user', JSON.stringify(response.user));
+      localStorage.setItem('token', response.token);
+      
       alert("Giriş başarılı!");
-      // Token varsa burada localStorage'a kaydedebilirsin
-    } else {
-      alert("Giriş başarısız!");
+      navigate('/'); // Redirect to home page
+    } catch (error) {
+      console.error("Login error:", error);
+      setError(error.response?.data?.message || "Giriş başarısız. Lütfen bilgilerinizi kontrol edin.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -35,14 +47,28 @@ const SignIn = () => {
         </div>
         
         <form onSubmit={handleSubmit} className="auth-form">
+          {error && (
+            <div className="error-message" style={{
+              color: '#ff4444',
+              background: '#ffebee',
+              padding: '10px',
+              borderRadius: '5px',
+              marginBottom: '15px',
+              border: '1px solid #ffcdd2'
+            }}>
+              {error}
+            </div>
+          )}
+          
           <div className="form-group">
             <input
-              type="text"
-              name="username"
-              placeholder="👤 Kullanıcı Adı"
-              value={formData.username}
+              type="email"
+              name="email"
+              placeholder="� E-posta"
+              value={formData.email}
               onChange={handleChange}
               required
+              disabled={loading}
             />
           </div>
           
@@ -54,11 +80,13 @@ const SignIn = () => {
               value={formData.password}
               onChange={handleChange}
               required
+              disabled={loading}
             />
             <button
               type="button"
               className="password-toggle"
               onClick={() => setShowPassword(!showPassword)}
+              disabled={loading}
             >
               {showPassword ? "👁️" : "👁️‍🗨️"}
             </button>
@@ -70,6 +98,7 @@ const SignIn = () => {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
+                disabled={loading}
               />
               Beni Hatırla
             </label>
@@ -78,8 +107,8 @@ const SignIn = () => {
             </Link>
           </div>
 
-          <button type="submit" className="auth-button">
-            Giriş Yap
+          <button type="submit" className="auth-button" disabled={loading}>
+            {loading ? "Giriş Yapılıyor..." : "Giriş Yap"}
           </button>
         </form>
 
