@@ -17,7 +17,7 @@ services:
     depends_on:
       - db
     environment:
-      - ConnectionStrings__DefaultConnection=Server=db;Database=YourDB;User Id=SA;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
+      - ConnectionStrings__DefaultConnection=Server=db;Database=InternshipDb;User Id=SA;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
 
 volumes:
   mssql_data:
