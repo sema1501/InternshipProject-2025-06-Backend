@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using InternshipBackend.Models;
 using InternshipBackend.Services;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 
 namespace InternshipBackend.Controllers
 {
@@ -11,11 +12,13 @@ namespace InternshipBackend.Controllers
     {
         private readonly IAuthService _authService;
         private readonly IUserService _userService;
+        private readonly IJwtService _jwtService;
 
-        public AuthController(IAuthService authService, IUserService userService)
+        public AuthController(IAuthService authService, IUserService userService, IJwtService jwtService)
         {
             _authService = authService;
             _userService = userService;
+            _jwtService = jwtService;
         }
 
         [HttpPost("register")]
@@ -24,8 +27,8 @@ namespace InternshipBackend.Controllers
             try
             {
                 // Input validation
-                if (string.IsNullOrWhiteSpace(request.Name) || 
-                    string.IsNullOrWhiteSpace(request.Email) || 
+                if (string.IsNullOrWhiteSpace(request.Name) ||
+                    string.IsNullOrWhiteSpace(request.Email) ||
                     string.IsNullOrWhiteSpace(request.Password))
                 {
                     return BadRequest(new { message = "Tüm alanlar zorunludur." });
@@ -102,6 +105,9 @@ namespace InternshipBackend.Controllers
                     return Unauthorized(new { message = "Geçersiz email veya şifre." });
                 }
 
+                // Generate JWT token
+                var token = _jwtService.GenerateToken(user);
+
                 // Create response
                 return Ok(new
                 {
@@ -113,12 +119,43 @@ namespace InternshipBackend.Controllers
                         email = user.Email,
                         role = user.Role
                     },
-                    token = "dummy-token-for-now" // JWT token will be implemented later
+                    token = token,
+                    expiresIn = "24 hours"
                 });
             }
             catch (Exception ex)
             {
                 return StatusCode(500, new { message = "Giriş sırasında hata oluştu.", error = ex.Message });
+            }
+        }
+
+        [HttpGet("users")]
+        [Authorize] // JWT token gerektirir
+        public async Task<IActionResult> GetAllUsers()
+        {
+            try
+            {
+                var users = await _userService.GetAllUsersAsync();
+                
+                var userList = users.Select(u => new
+                {
+                    id = u.Id,
+                    name = u.Name,
+                    email = u.Email,
+                    role = u.Role,
+                    createdAt = u.CreatedAt
+                }).ToList();
+
+                return Ok(new
+                {
+                    message = "Kullanıcılar başarıyla getirildi",
+                    count = userList.Count,
+                    users = userList
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Kullanıcılar getirilirken hata oluştu.", error = ex.Message });
             }
         }
     }
