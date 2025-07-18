@@ -48,5 +48,12 @@ namespace InternshipBackend.Services
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<List<User>> GetAllUsersAsync()
+        {
+            return await _context.Users
+                .OrderBy(u => u.CreatedAt)
+                .ToListAsync();
+        }
     }
 }
