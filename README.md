@@ -1,6 +1,26 @@
-# 🚀 Internship Project 2025 - Full Stack Crypto Tracker
+# 🚀 Internship Project 2025 - Full Stack Crypto Tracker with Role Management
 
-Bu proje, **ASP.NET Core Backend** ve **React Frontend** ile geliştirilmiş bir kripto para takip uygulamasıdır.
+Bu proje, **ASP.NET Core Backend** ve **React Frontend** ile geliştirilmiş, **kapsamlı rol yönetimi sistemi** bulunan bir kripto para takip uygulamasıdır.
+
+## ✨ Yeni Özellikler (v2.0)
+
+### 🔐 **Rol Yönetimi Sistemi**
+- **5 Farklı Rol**: SuperAdmin, Admin, Moderator, PremiumUser, User
+- **JWT Authentication**: Multi-rol desteği ile güvenli kimlik doğrulama
+- **Dinamik Yetkilendirme**: Kullanıcılara farklı roller atanabilir
+- **Database Seeding**: Otomatik rol oluşturma ve atama
+
+### 👤 **Gelişmiş Kullanıcı Yönetimi**
+- **Username Sistemi**: Email veya username ile login
+- **Profil Yönetimi**: Tam profil görüntüleme ve düzenleme
+- **Şifre Değiştirme**: Güvenli şifre güncelleme
+- **BCrypt Güvenlik**: Şifre hash'leme ve doğrulama
+
+### 🎨 **Modern Frontend UI**
+- **Sofistike Navbar**: Avatar ve rol rozet'leri ile dropdown menü
+- **Responsive Profil Sayfası**: Tam profil yönetimi arayüzü
+- **Real-time Auth**: Sayfa yenileme olmadan authentication durumu güncelleme
+- **Dark/Light Tema**: Kullanıcı tercihi ile tema değiştirme
 
 ## 📋 Sistem Gereksinimleri
 
@@ -116,8 +136,8 @@ npm install
 cd "InternshipBackend 2/src/InternshipBackend"
 dotnet run
 ```
-- **URL**: http://localhost:5000
-- **Swagger**: http://localhost:5000/swagger
+- **URL**: http://localhost:5002
+- **Swagger**: http://localhost:5002/swagger
 
 ### **Frontend (React App):**
 ```bash
@@ -125,6 +145,19 @@ cd "InternshipProject-2025-06-main"
 npm start
 ```
 - **URL**: http://localhost:3000
+
+### **Test Kullanıcıları:**
+Uygulama başlatıldıktan sonra aşağıdaki test kullanıcıları ile giriş yapabilirsiniz:
+
+#### **Admin Kullanıcısı:**
+- **Username/Email**: testadmin
+- **Password**: 123456
+- **Roller**: User, Admin
+
+#### **Normal Kullanıcı:**
+- **Username/Email**: frontendtest
+- **Password**: 123456
+- **Roller**: User
 
 ### **Veritabanı (MSSQL Docker):**
 ```bash
@@ -135,6 +168,36 @@ docker-compose up -d db
 - **Username**: SA
 - **Password**: YourStrong@Passw0rd
 - **Database**: InternshipDb
+
+---
+
+## 📚 API Endpoints
+
+### **Authentication & User Management:**
+- `POST /api/Auth/register` - Kullanıcı kaydı
+- `POST /api/Auth/login` - Kullanıcı girişi (email/username)
+- `GET /api/Auth/me` - Mevcut kullanıcı profili
+- `PUT /api/Auth/me` - Profil güncelleme
+- `PUT /api/Auth/me/password` - Şifre değiştirme
+- `GET /api/Auth/users` - Tüm kullanıcıları listele
+
+### **Role Management:**
+- `GET /api/Role` - Tüm rolleri listele
+- `POST /api/Role` - Yeni rol oluştur
+- `GET /api/Role/{id}` - Rol detayı
+- `PUT /api/Role/{id}` - Rol güncelle
+- `DELETE /api/Role/{id}` - Rol sil
+- `POST /api/Role/{roleId}/assign/{userId}` - Kullanıcıya rol ata
+- `DELETE /api/Role/{roleId}/remove/{userId}` - Kullanıcıdan rol kaldır
+- `GET /api/Role/user/{userId}` - Kullanıcının rollerini listele
+- `GET /api/Role/{roleId}/users` - Roldeki kullanıcıları listele
+
+### **Mevcut Roller:**
+- **SuperAdmin** (ID: 1): Tam sistem erişimi
+- **Admin** (ID: 2): Yönetim yetkileri
+- **Moderator** (ID: 3): Moderasyon yetkisi
+- **PremiumUser** (ID: 4): Premium özellikler
+- **User** (ID: 5): Standart kullanıcı (varsayılan)
 
 ---
 
@@ -287,24 +350,44 @@ dotnet ef database update
 ## 📁 Proje Yapısı
 
 ```
-InternshipProject-2025-06-Backend-1/
+InternshipProject-2025-06-Backend/
 ├── InternshipBackend 2/                    # Backend (ASP.NET Core)
 │   ├── docker-compose.yml                  # Docker yapılandırması
 │   ├── Dockerfile                          # Backend Docker image
 │   └── src/InternshipBackend/
 │       ├── Controllers/                    # API Controllers
+│       │   ├── AuthController.cs           # Authentication & Profile
+│       │   ├── RoleController.cs           # Role Management
+│       │   └── (diğer controllers...)
 │       ├── Models/                         # Data Models
+│       │   ├── User.cs                     # User entity with roles
+│       │   ├── Role.cs                     # Role entity
+│       │   ├── UserRole.cs                 # Many-to-many relationship
+│       │   └── (diğer models...)
 │       ├── Services/                       # Business Logic
+│       │   ├── AuthService.cs              # Authentication logic
+│       │   ├── UserService.cs              # User management
+│       │   ├── RoleService.cs              # Role management
+│       │   ├── JwtService.cs               # JWT token management
+│       │   └── (diğer services...)
 │       ├── Data/                          # Entity Framework DbContext
+│       │   ├── AppDbContext.cs             # Database context
+│       │   └── DataSeeder.cs               # Database seeding
 │       ├── Migrations/                    # Database Migrations
 │       ├── appsettings.json               # Production ayarları
 │       └── appsettings.Development.json   # Development ayarları
 ├── InternshipProject-2025-06-main/        # Frontend (React)
 │   ├── public/                            # Static files
 │   ├── src/
-│   │   ├── components/                    # React components
-│   │   ├── Pages/                         # Page components
-│   │   ├── services/                      # API service
+│   │   ├── components/
+│   │   │   └── Navbar/                    # Enhanced navbar with profile
+│   │   ├── Pages/
+│   │   │   ├── Profile/                   # Profile management page
+│   │   │   ├── SignIn/                    # Enhanced login page
+│   │   │   ├── SignUp/                    # Enhanced registration
+│   │   │   └── (diğer pages...)
+│   │   ├── services/
+│   │   │   └── apiService.js              # Enhanced API integration
 │   │   └── context/                       # React context
 │   ├── package.json                       # NPM dependencies
 │   └── README.md                          # Frontend README
@@ -316,18 +399,30 @@ InternshipProject-2025-06-Backend-1/
 ## 🌟 Özellikler
 
 ### **Backend API:**
-- ✅ **Authentication**: BCrypt ile güvenli şifre hashleme
-- ✅ **RESTful API**: Swagger dokümantasyonu
-- ✅ **Entity Framework**: Code-first approach
-- ✅ **MSSQL Database**: Docker containerized
+- ✅ **Role Management**: 5 seviyeli rol sistemi (SuperAdmin, Admin, Moderator, PremiumUser, User)
+- ✅ **JWT Authentication**: Multi-rol desteği ile güvenli kimlik doğrulama
+- ✅ **User Management**: Kapsamlı kullanıcı CRUD işlemleri
+- ✅ **Profile System**: Profil görüntüleme, düzenleme ve şifre değiştirme
+- ✅ **Username Support**: Email veya username ile login imkanı
+- ✅ **BCrypt Security**: Güvenli şifre hashleme ve doğrulama
+- ✅ **RESTful API**: Swagger dokümantasyonu ile API endpoints
+- ✅ **Entity Framework**: Code-first approach ile database yönetimi
+- ✅ **MSSQL Database**: Docker containerized database
+- ✅ **Database Seeding**: Otomatik rol ve test verisi oluşturma
 - ✅ **CORS**: Frontend entegrasyonu için
 
 ### **Frontend React:**
-- ✅ **Modern React**: Hooks & Functional Components
+- ✅ **Modern UI/UX**: Responsive ve kullanıcı dostu arayüz
+- ✅ **Profile Management**: Tam profil yönetimi sayfası
+- ✅ **Smart Navbar**: Avatar, kullanıcı detayları ve rol rozet'leri ile dropdown
+- ✅ **Authentication**: Real-time login/logout durumu yönetimi
+- ✅ **Role Display**: Kullanıcı rollerinin görsel olarak gösterilmesi
+- ✅ **Theme Support**: Dark/Light tema değiştirme
+- ✅ **Form Validation**: Kapsamlı hata yönetimi ve kullanıcı geri bildirimi
+- ✅ **React Hooks**: Modern React ile state management
+- ✅ **API Integration**: Axios ile optimized backend bağlantısı
 - ✅ **Responsive Design**: Mobile-first approach
-- ✅ **API Integration**: Axios ile backend bağlantısı
-- ✅ **State Management**: Context API
-- ✅ **Error Handling**: User-friendly error messages
+- ✅ **Context API**: Global state management
 
 ---
 
