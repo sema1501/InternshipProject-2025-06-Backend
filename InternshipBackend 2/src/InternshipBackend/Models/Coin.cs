@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace InternshipBackend.Models
@@ -8,21 +10,26 @@ namespace InternshipBackend.Models
         public int Id { get; set; }
 
         [Required]
-        [StringLength(50)]
+        [StringLength(50, ErrorMessage = "Coin adı en fazla 50 karakter olabilir.")]
         public string Name { get; set; } = string.Empty;
 
         [Required]
-        [StringLength(10)]
+        [StringLength(10, ErrorMessage = "Coin sembolü en fazla 10 karakter olabilir.")]
         public string Symbol { get; set; } = string.Empty;
 
+        [Required]
         [DataType(DataType.Currency)]
+        [Range(0, double.MaxValue, ErrorMessage = "Fiyat negatif olamaz.")]
         public decimal CurrentPrice { get; set; }
 
+        [Required]
         [DataType(DataType.Currency)]
+        [Range(0, double.MaxValue, ErrorMessage = "Piyasa değeri negatif olamaz.")]
         public decimal MarketCap { get; set; }
 
         public DateTime LastUpdated { get; set; } = DateTime.UtcNow;
 
+        // Favorilere eklenmiş coinler ilişkisi
         public virtual ICollection<FavoriteCoin> FavoriteCoins { get; set; } = new List<FavoriteCoin>();
     }
 }
