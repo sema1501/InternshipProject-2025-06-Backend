@@ -468,6 +468,24 @@ npm run build
 ### **Docker Production:**
 ```bash
 docker-compose up -d
+
+
+
+
+## 📊 Dashboard API'ları
+
+Admin paneli için geliştirilen dashboard uç noktaları aşağıda listelenmiştir. Bu uç noktalar sistemle ilgili temel istatistikleri sağlar.
+
+### ✅ 1. Günlük Yeni Kullanıcı Sayısı
+- **URL:** `GET /api/dashboard/daily-new-users`
+- **Açıklama:** Bugün içinde kayıt olan kullanıcıların sayısını döner.
+- **Örnek Cevap:**
+```json
+{
+  "date": "2025-07-18",
+  "newUserCount": 5
+}
+
 ```
 
 ---
