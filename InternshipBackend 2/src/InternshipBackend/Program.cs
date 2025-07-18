@@ -112,15 +112,16 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // HTTP request pipeline
+// Swagger'ı her environment'ta etkinleştir
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Internship API v1");
+    c.RoutePrefix = "swagger";
+});
+
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Internship API v1");
-        c.RoutePrefix = "swagger";
-    });
-
     if (configuration["UseHttps"] == "true")
     {
         app.UseHttpsRedirection();
