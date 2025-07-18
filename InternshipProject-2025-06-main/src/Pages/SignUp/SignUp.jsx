@@ -6,6 +6,7 @@ import "./SignUp.css";
 const SignUp = () => {
   const [formData, setFormData] = useState({
     name: "",
+    username: "",
     email: "",
     password: ""
   });
@@ -32,7 +33,7 @@ const SignUp = () => {
     setError("");
 
     try {
-      const response = await apiService.register(formData.name, formData.email, formData.password);
+      const response = await apiService.register(formData.name, formData.username, formData.email, formData.password);
       
       alert("Kayıt başarılı! Şimdi giriş yapabilirsiniz.");
       navigate('/signin'); // Redirect to signin page
@@ -72,6 +73,18 @@ const SignUp = () => {
               name="name"
               placeholder="👤 Ad Soyad"
               value={formData.name}
+              onChange={handleChange}
+              required
+              disabled={loading}
+            />
+          </div>
+          
+          <div className="form-group">
+            <input
+              type="text"
+              name="username"
+              placeholder="🔖 Kullanıcı Adı"
+              value={formData.username}
               onChange={handleChange}
               required
               disabled={loading}

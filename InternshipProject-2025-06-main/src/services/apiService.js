@@ -4,7 +4,7 @@ import axios from 'axios';
 const COINGECKO_API_KEY = process.env.REACT_APP_COINGECKO_API_KEY;
 const EXCHANGE_RATE_API_KEY = process.env.REACT_APP_EXCHANGE_RATE_API_KEY;
 const FIXER_API_KEY = process.env.REACT_APP_FIXER_API_KEY;
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5002';
 
 // API Service Class
 class ApiService {
@@ -127,11 +127,14 @@ class ApiService {
     }
 
     // Backend API calls (for authentication, user data, etc.)
-    async login(credentials) {
+    async login(email, password) {
         try {
             const response = await axios.post(
-                `${this.backendBaseURL}/api/auth/login`,
-                credentials
+                `${this.backendBaseURL}/api/Auth/login`,
+                { 
+                    EmailOrUsername: email,  // Backend EmailOrUsername bekliyor
+                    Password: password 
+                }
             );
             return response.data;
         } catch (error) {
@@ -140,11 +143,16 @@ class ApiService {
         }
     }
 
-    async register(userData) {
+    async register(name, username, email, password) {
         try {
             const response = await axios.post(
-                `${this.backendBaseURL}/api/auth/register`,
-                userData
+                `${this.backendBaseURL}/api/Auth/register`,
+                {
+                    name: name,
+                    username: username,
+                    email: email,
+                    password: password
+                }
             );
             return response.data;
         } catch (error) {
@@ -218,34 +226,6 @@ class ApiService {
     // ========================================
     // BACKEND API METHODS
     // ========================================
-
-    // Authentication
-    async login(email, password) {
-        try {
-            const response = await axios.post(`${this.backendBaseURL}/api/auth/login`, {
-                email,
-                password
-            });
-            return response.data;
-        } catch (error) {
-            console.error('Error during login:', error);
-            throw error;
-        }
-    }
-
-    async register(name, email, password) {
-        try {
-            const response = await axios.post(`${this.backendBaseURL}/api/auth/register`, {
-                name,
-                email,
-                password
-            });
-            return response.data;
-        } catch (error) {
-            console.error('Error during registration:', error);
-            throw error;
-        }
-    }
 
     // User Management
     async getUserProfile(userId) {

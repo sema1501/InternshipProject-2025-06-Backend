@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState, useEffect } from 'react'
 import './Navbar.css'
 import logo from '../../assets/roobit.svg'
 import { CoinContext } from '../../context/CoinContext'
@@ -9,6 +9,58 @@ const Navbar = () => {
   const {setCurrency, currency} = useContext(CoinContext)
   const navigate = useNavigate()
   const { isDark, toggleTheme } = useTheme()
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [userProfile, setUserProfile] = useState(null)
+  const [showProfileMenu, setShowProfileMenu] = useState(false)
+  
+  useEffect(() => {
+    // Token kontrolü ve kullanıcı bilgilerini al
+    const checkAuthStatus = () => {
+      const token = localStorage.getItem('authToken')
+      if (token) {
+        setIsLoggedIn(true)
+        // Token'dan kullanıcı bilgilerini al
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1]))
+          setUserProfile({
+            name: payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] || payload.name || 'Kullanıcı',
+            username: payload.username || 'user',
+            email: payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'] || payload.email || '',
+            roles: payload.role ? (Array.isArray(payload.role) ? payload.role : [payload.role]) : []
+          })
+        } catch (error) {
+          console.error('Token decode error:', error)
+          setUserProfile({ name: 'Kullanıcı', username: 'user', email: '', roles: [] })
+        }
+      } else {
+        setIsLoggedIn(false)
+        setUserProfile(null)
+      }
+    }
+
+    // İlk yüklemede kontrol et
+    checkAuthStatus()
+
+    // Storage değişikliklerini dinle (diğer tab'lardan değişiklik gelirse)
+    const handleStorageChange = (e) => {
+      if (e.key === 'authToken') {
+        checkAuthStatus()
+      }
+    }
+
+    // Custom event listener ekle (aynı tab'da değişiklik olursa)
+    const handleAuthChange = () => {
+      checkAuthStatus()
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    window.addEventListener('authChange', handleAuthChange)
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange)
+      window.removeEventListener('authChange', handleAuthChange)
+    }
+  }, [])
   
   const currencyHandler = (event) => {
     switch (event.target.value){
@@ -31,6 +83,35 @@ const Navbar = () => {
     }
   }
 
+  const handleLogout = () => {
+    localStorage.removeItem('authToken')
+    localStorage.removeItem('user')
+    setIsLoggedIn(false)
+    setUserProfile(null)
+    setShowProfileMenu(false)
+    
+    // Auth değişikliği event'i dispatch et
+    window.dispatchEvent(new Event('authChange'));
+    
+    navigate('/')
+  }
+
+  const toggleProfileMenu = () => {
+    setShowProfileMenu(!showProfileMenu)
+  }
+
+  // Menü dışında tıklanırsa kapat
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (!event.target.closest('.profile-dropdown')) {
+        setShowProfileMenu(false)
+      }
+    }
+    
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   return (
     <div className='navbar'>
       <Link to={''}>
@@ -39,6 +120,9 @@ const Navbar = () => {
       
       <ul>
         <Link to={'/'}><li>Home</li></Link>
+        {isLoggedIn && (
+          <Link to={'/profile'}><li>Profil</li></Link>
+        )}
       </ul>
       
       <div className="nav-right">
@@ -60,8 +144,81 @@ const Navbar = () => {
             {isDark ? '☀️' : '🌙'}
           </span>
         </button>
-        <button onClick={() => navigate('/signup')}>Kayıt Ol</button>
-        <button onClick={() => navigate('/signin')}>Giriş Yap</button>
+        
+        {isLoggedIn ? (
+          <div className="profile-dropdown">
+            <button 
+              className="profile-button" 
+              onClick={toggleProfileMenu}
+              title="Profil Menüsü"
+            >
+              <div className="profile-avatar">
+                {userProfile?.name?.charAt(0).toUpperCase() || 'U'}
+              </div>
+              <span className="profile-name">{userProfile?.name || 'Kullanıcı'}</span>
+              <span className="dropdown-arrow">▼</span>
+            </button>
+            
+            {showProfileMenu && (
+              <div className="profile-menu">
+                <div className="profile-info">
+                  <div className="profile-header">
+                    <div className="profile-avatar-large">
+                      {userProfile?.name?.charAt(0).toUpperCase() || 'U'}
+                    </div>
+                    <div className="profile-details">
+                      <h4>{userProfile?.name}</h4>
+                      <p>@{userProfile?.username}</p>
+                      <p className="profile-email">{userProfile?.email}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="profile-roles">
+                    <span className="roles-label">Roller:</span>
+                    {userProfile?.roles?.map((role, index) => (
+                      <span key={index} className="role-badge-small">
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="profile-menu-actions">
+                  <button 
+                    onClick={() => {
+                      navigate('/profile')
+                      setShowProfileMenu(false)
+                    }} 
+                    className="menu-item"
+                  >
+                    👤 Profili Görüntüle
+                  </button>
+                  <button 
+                    onClick={() => {
+                      navigate('/profile')
+                      setShowProfileMenu(false)
+                    }} 
+                    className="menu-item"
+                  >
+                    ⚙️ Profil Ayarları
+                  </button>
+                  <hr className="menu-divider" />
+                  <button 
+                    onClick={handleLogout} 
+                    className="menu-item logout-item"
+                  >
+                    🚪 Çıkış Yap
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <button onClick={() => navigate('/signup')}>Kayıt Ol</button>
+            <button onClick={() => navigate('/signin')}>Giriş Yap</button>
+          </>
+        )}
       </div>
     </div>
   )

@@ -77,6 +77,7 @@ builder.Services.AddScoped<IHelloService, HelloService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
 
 // Withdrawal servisleri
 builder.Services.AddScoped<IWithdrawalService, WithdrawalService>();
@@ -139,7 +140,7 @@ app.UseAuthentication(); // JWT Authentication middleware
 app.UseAuthorization();
 app.MapControllers();
 
-// Migration işlemi
+// Migration ve Data Seeding işlemi
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -147,11 +148,14 @@ using (var scope = app.Services.CreateScope())
     {
         var dbContext = services.GetRequiredService<AppDbContext>();
         dbContext.Database.Migrate();
+        
+        // Seed data
+        await DataSeeder.SeedDataAsync(dbContext);
     }
     catch (Exception ex)
     {
         var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while migrating the database.");
+        logger.LogError(ex, "An error occurred while migrating the database or seeding data.");
     }
 }
 

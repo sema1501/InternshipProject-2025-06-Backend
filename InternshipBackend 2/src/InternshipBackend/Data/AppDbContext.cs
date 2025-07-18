@@ -15,6 +15,8 @@ namespace InternshipBackend.Data
         public DbSet<Coin> Coins { get; set; }
         public DbSet<FavoriteCoin> FavoriteCoins { get; set; }
         public DbSet<Log> Logs { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<UserRole> UserRoles { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
@@ -47,6 +49,40 @@ namespace InternshipBackend.Data
         .WithMany(u => u.Logs)
         .HasForeignKey(l => l.UserId)
         .OnDelete(DeleteBehavior.SetNull);
+
+    // Role-User many-to-many through UserRole
+    modelBuilder.Entity<UserRole>()
+        .HasOne(ur => ur.User)
+        .WithMany(u => u.UserRoles)
+        .HasForeignKey(ur => ur.UserId)
+        .OnDelete(DeleteBehavior.NoAction);
+
+    modelBuilder.Entity<UserRole>()
+        .HasOne(ur => ur.Role)
+        .WithMany(r => r.UserRoles)
+        .HasForeignKey(ur => ur.RoleId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // Self-referencing relationship for AssignedBy
+    modelBuilder.Entity<UserRole>()
+        .HasOne(ur => ur.AssignedByUser)
+        .WithMany()
+        .HasForeignKey(ur => ur.AssignedBy)
+        .OnDelete(DeleteBehavior.SetNull);
+
+    // Role name unique constraint
+    modelBuilder.Entity<Role>()
+        .HasIndex(r => r.Name)
+        .IsUnique();
+
+    // User email and username unique constraints
+    modelBuilder.Entity<User>()
+        .HasIndex(u => u.Email)
+        .IsUnique();
+
+    modelBuilder.Entity<User>()
+        .HasIndex(u => u.Username)
+        .IsUnique();
 }
     }
 }
