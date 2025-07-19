@@ -270,3 +270,11 @@
   }
 }
 
+.table-layout.header p {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.table-layout.header p:hover {
+  color: var(--text-accent);
+}

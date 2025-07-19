@@ -8,45 +8,44 @@ const Home = () => {
   const [displayCoin, setDisplayCoin] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [lastUpdated, setLastUpdated] = useState(new Date());
-  const [sortBy, setSortBy] = useState('market_cap'); // Default sort by market cap
+  const [sortBy, setSortBy] = useState('market_cap');
+  const [sortDirection, setSortDirection] = useState('desc');
 
-const formatNumber = (value) => {
-  if (!value || isNaN(value)) return `${currency.symbol}0`;
-  
-  // Convert USD value to selected currency
-  const convertedValue = convertPrice ? convertPrice(value, 'usd') : value;
-  
-  if (convertedValue >= 1e12) return `${currency.symbol}${(convertedValue / 1e12).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}T`;
-  if (convertedValue >= 1e9) return `${currency.symbol}${(convertedValue / 1e9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}B`;
-  if (convertedValue >= 1e6) return `${currency.symbol}${(convertedValue / 1e6).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}M`;
-  return `${currency.symbol}${convertedValue.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
-};
-// Format price based on value and currency
-const formatPrice = (price) => {
-  if (!price || isNaN(price)) return `${currency.symbol}0`;
+  const safeConvertPrice = (value, fromCurrency) => {
+    if (!convertPrice) return value;
+    return convertPrice(value, fromCurrency) || value;
+  };
 
-  // Convert USD price to selected currency
-  const convertedPrice = convertPrice ? convertPrice(price, 'usd') : price;
-  
-  // Get the correct symbol based on currency
-  const symbol = currency.symbol || '₺'; // Default to ₺ if not specified
+  const formatNumber = (value) => {
+    if (!value || isNaN(value)) return `${currency?.symbol || '₺'}0`;
 
-  // Formatting for large numbers (trillions, billions, millions)
-  if (convertedPrice >= 1e12) return `${symbol}${(convertedPrice / 1e12).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}T`;
-  if (convertedPrice >= 1e9) return `${symbol}${(convertedPrice / 1e9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}B`;
-  if (convertedPrice >= 1e6) return `${symbol}${(convertedPrice / 1e6).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}M`;
+    const convertedValue = safeConvertPrice(value, 'usd');
+    const symbol = currency?.symbol || '₺';
 
-  // Default formatting based on price size
-  if (convertedPrice >= 1000) return `${symbol}${convertedPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}`;
-  if (convertedPrice >= 1) return `${symbol}${convertedPrice.toFixed(4).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}`;
-  return `${symbol}${convertedPrice.toFixed(8).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}`;
-};
-  // Auto-refresh data every 60 seconds
+    if (convertedValue >= 1e12) return `${symbol}${(convertedValue / 1e12).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}T`;
+    if (convertedValue >= 1e9) return `${symbol}${(convertedValue / 1e9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}B`;
+    if (convertedValue >= 1e6) return `${symbol}${(convertedValue / 1e6).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}M`;
+    return `${symbol}${convertedValue.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+  };
+
+  const formatPrice = (price) => {
+    if (!price || isNaN(price)) return `${currency?.symbol || '₺'}0`;
+
+    const convertedPrice = safeConvertPrice(price, 'usd');
+    const symbol = currency?.symbol || '₺';
+
+    if (convertedPrice >= 1e12) return `${symbol}${(convertedPrice / 1e12).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}T`;
+    if (convertedPrice >= 1e9) return `${symbol}${(convertedPrice / 1e9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}B`;
+    if (convertedPrice >= 1e6) return `${symbol}${(convertedPrice / 1e6).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}M`;
+
+    if (convertedPrice >= 1000) return `${symbol}${convertedPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}`;
+    if (convertedPrice >= 1) return `${symbol}${convertedPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}`;
+    return `${symbol}${convertedPrice.toFixed(4).replace(/\B(?=()+(?!\d))/g, '.').replace('.', ',')}`;
+  };
+
   useEffect(() => {
-    console.log('Fetching coins at', new Date().toLocaleString());
-    fetchCoins(); // Initial fetch
+    fetchCoins();
     const interval = setInterval(() => {
-      console.log('Interval fetch at', new Date().toLocaleString());
       fetchCoins();
       setLastUpdated(new Date());
     }, 60000);
@@ -54,74 +53,44 @@ const formatPrice = (price) => {
     return () => clearInterval(interval);
   }, [fetchCoins]);
 
-  // Filter and sort coins
   useEffect(() => {
-    // Debug: Log allCoin data to check total_volume and current_price
-    console.log('allCoin data:', allCoin.map(coin => ({
-      name: coin.name,
-      symbol: coin.symbol,
-      total_volume: coin.total_volume,
-      current_price: coin.current_price,
-      market_cap_rank: coin.market_cap_rank
-    })));
-
-    // Check if allCoin is empty
     if (!allCoin || allCoin.length === 0) {
-      console.warn('allCoin is empty or undefined');
       setDisplayCoin([]);
       return;
     }
 
     let filtered = allCoin.filter(
       (coin) =>
-        coin.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        coin.symbol?.toLowerCase().includes(searchTerm.toLowerCase())
+        coin?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        coin?.symbol?.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    // Debug: Log filtered coins
-    console.log('Filtered coins:', filtered.map(coin => ({
-      name: coin.name,
-      total_volume: coin.total_volume,
-      current_price: coin.current_price
-    })));
-
-    // Apply sorting
-    let sorted = [...filtered]; // Create a copy to avoid mutating filtered array
+    let sorted = [...filtered];
     if (sortBy === 'volume') {
-      console.log('Applying volume sort');
-      sorted = sorted.sort((a, b) => {
-        const volumeA = Number(a.total_volume) || 0;
-        const volumeB = Number(b.total_volume) || 0;
-        return volumeB - volumeA; // Descending order
+      sorted.sort((a, b) => {
+        const volumeA = Number(a?.total_volume) || 0;
+        const volumeB = Number(b?.total_volume) || 0;
+        return sortDirection === 'asc' ? volumeA - volumeB : volumeB - volumeA;
       });
     } else if (sortBy === 'price') {
-      console.log('Applying price sort');
-      sorted = sorted.sort((a, b) => {
-        const priceA = Number(a.current_price) || 0;
-        const priceB = Number(b.current_price) || 0;
-        return priceB - priceA; // Descending order
+      sorted.sort((a, b) => {
+        const priceA = Number(a?.current_price) || 0;
+        const priceB = Number(b?.current_price) || 0;
+        return sortDirection === 'asc' ? priceA - priceB : priceB - priceA;
       });
     } else {
-      console.log('Applying market cap rank sort');
-      sorted = sorted.sort((a, b) => {
-        const rankA = Number(a.market_cap_rank) || 9999;
-        const rankB = Number(b.market_cap_rank) || 9999;
-        return rankA - rankB; // Ascending order for market cap rank
+      sorted.sort((a, b) => {
+        const rankA = Number(a?.market_cap_rank) || 9999;
+        const rankB = Number(b?.market_cap_rank) || 9999;
+        return sortDirection === 'asc' ? rankA - rankB : rankB - rankA;
       });
     }
 
-    // Debug: Log sorted coins
-    console.log('Sorted coins:', sorted.map(coin => ({
-      name: coin.name,
-      total_volume: coin.total_volume,
-      current_price: coin.current_price
-    })));
-
     setDisplayCoin(sorted);
-  }, [allCoin, searchTerm, sortBy]);
+  }, [allCoin, searchTerm, sortBy, sortDirection]);
 
   return (
-    <div className="Ana Sayfa">
+    <div className="home">
       <div className="hero">
         <h1>Crypto Marketplace</h1>
         <p>roobit_ staj projesi...</p>
@@ -134,54 +103,97 @@ const formatPrice = (price) => {
           />
           <button type="submit">Arama</button>
         </form>
-        <div style={{ marginTop: '1rem' }}>
-          <label htmlFor="sortBy">Sırala: </label>
-          <select id="sortBy" value={sortBy} onChange={(e) => {
-            console.log('Sort changed to:', e.target.value);
-            setSortBy(e.target.value);
-          }}>
-            <option value="market_cap">Varsayılan</option>
-            <option value="price">Güncel Fiyata Göre</option>
-            <option value="volume">Hacim Değişimine Göre</option>
-          </select>
-        </div>
       </div>
+
       <div className="crypto-table">
         <div className="table-layout header">
-          <p>#</p>
+          <p
+            onClick={() => {
+              setSortBy('market_cap');
+              setSortDirection(prev => (sortBy === 'market_cap' && prev === 'desc' ? 'asc' : 'desc'));
+            }}
+            style={{
+              cursor: 'pointer',
+              fontWeight: sortBy === 'market_cap' ? 'bold' : 'normal',
+              userSelect: 'none',
+            }}
+          >
+            # {sortBy === 'market_cap' && (sortDirection === 'asc' ? '▲' : '▼')}
+          </p>
+
           <p>İşlem Çifti</p>
-          <p>Güncel Fiyat</p>
+
+          <p
+            onClick={() => {
+              setSortBy('price');
+              setSortDirection(prev => (sortBy === 'price' && prev === 'desc' ? 'asc' : 'desc'));
+            }}
+            style={{
+              cursor: 'pointer',
+              fontWeight: sortBy === 'price' ? 'bold' : 'normal',
+              userSelect: 'none',
+            }}
+          >
+            Güncel Fiyat {sortBy === 'price' && (sortDirection === 'asc' ? '▲' : '▼')}
+          </p>
+
           <p style={{ textAlign: 'center' }}>24s % Değişim</p>
-          <p className="volume">24s Hacim</p>
+
+          <p
+            className="volume"
+            onClick={() => {
+              setSortBy('volume');
+              setSortDirection(prev => (sortBy === 'volume' && prev === 'desc' ? 'asc' : 'desc'));
+            }}
+            style={{
+              cursor: 'pointer',
+              fontWeight: sortBy === 'volume' ? 'bold' : 'normal',
+              userSelect: 'none',
+              textAlign: 'right',
+            }}
+          >
+            24s Hacim {sortBy === 'volume' && (sortDirection === 'asc' ? '▲' : '▼')}
+          </p>
         </div>
+
         {displayCoin.length === 0 ? (
           <p>Yükleniyor veya veri yok...</p>
         ) : (
-          displayCoin.slice(0, 50).map((item, index) => (
+          displayCoin.slice(0, 50).map((item = {}, index) => (
             <Link
-              to={`/coin/${item.symbol?.toLowerCase() || ''}`}
+              to={`/coin/${item?.symbol?.toLowerCase() || ''}`}
               className="table-layout link-row"
-              key={item.id || index}
+              key={item?.id || index}
             >
-              <p>{item.market_cap_rank || index + 1}</p>
+              <p>{item?.market_cap_rank || index + 1}</p>
               <p className="coin-name">
-                <img src={item.image} alt={item.name || 'Coin'} width="20" />
-                {item.name || 'N/A'} ({item.symbol?.toUpperCase() || 'N/A'})
+                {item?.image && (
+                  <img 
+                    src={item.image} 
+                    alt={item?.name || 'Coin'} 
+                    width="20"
+                    onError={(e) => {
+                      e.target.onerror = null; 
+                      e.target.src = '/default-coin.png';
+                    }}
+                  />
+                )}
+                {item?.name || 'N/A'} ({item?.symbol?.toUpperCase() || 'N/A'})
               </p>
-              <p className={`price-cell ${item.price_change_percentage_24h }`}>
-                {formatPrice(item.current_price)}
+              <p className={`price-cell ${item?.price_change_percentage_24h >= 0 ? 'up' : 'down'}`}>
+                {formatPrice(item?.current_price)}
               </p>
               <p
                 style={{
-                  color: item.price_change_percentage_24h >= 0 ? 'var(--up-color)' : 'var(--down-color)',
+                  color: item?.price_change_percentage_24h >= 0 ? 'var(--up-color)' : 'var(--down-color)',
                   textAlign: 'center',
                 }}
               >
-                {item.price_change_percentage_24h
+                {item?.price_change_percentage_24h
                   ? `${item.price_change_percentage_24h.toFixed(2)}%`
                   : 'N/A'}
               </p>
-              <p className="volume">{formatNumber(item.total_volume)}</p>
+              <p className="volume">{formatNumber(item?.total_volume)}</p>
             </Link>
           ))
         )}
