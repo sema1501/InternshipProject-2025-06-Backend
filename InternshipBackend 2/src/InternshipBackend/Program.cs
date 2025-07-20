@@ -29,6 +29,11 @@ var configuration = builder.Configuration;
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
+
+
+
+
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
@@ -59,14 +64,16 @@ builder.Services.AddSwaggerGen(c =>
                     Id = "Bearer"
                 }
             },
-            Array.Empty<string>()
+            new string[] { }
         }
     });
 });
 
 // DbContext ekle
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+      );
+
 
 // Mevcut servis kayıtları
 builder.Services.AddScoped<IHelloRepository, HelloRepository>();
@@ -78,6 +85,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddHttpClient<ICoinService, CoinService>();
 
 // Withdrawal servisleri
 builder.Services.AddScoped<IWithdrawalService, WithdrawalService>();
@@ -104,6 +112,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+
 // CORS
 builder.Services.AddCors(options =>
 {
@@ -114,7 +123,7 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader();
     });
 });
-
+builder.Services.AddControllers();
 var app = builder.Build();
 
 // HTTP request pipeline
@@ -136,6 +145,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseRouting();
 app.UseCors("AllowAll");
+
+
 app.UseAuthentication(); // JWT Authentication middleware
 app.UseAuthorization();
 app.MapControllers();

@@ -21,6 +21,8 @@ namespace InternshipBackend.Models
 
         public virtual Coin Coin { get; set; } = null!;
 
+        
+
         // Eklenme zamanı
         public DateTime AddedAt { get; set; } = DateTime.UtcNow;
     }

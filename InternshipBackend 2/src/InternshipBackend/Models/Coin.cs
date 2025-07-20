@@ -14,20 +14,23 @@ namespace InternshipBackend.Models
         public string Name { get; set; } = string.Empty;
 
         [Required]
-        [StringLength(10, ErrorMessage = "Coin sembolü en fazla 10 karakter olabilir.")]
+        [StringLength(20, ErrorMessage = "Coin sembolü en fazla 10 karakter olabilir.")]
         public string Symbol { get; set; } = string.Empty;
 
-        [Required]
+        
         [DataType(DataType.Currency)]
         [Range(0, double.MaxValue, ErrorMessage = "Fiyat negatif olamaz.")]
         public decimal CurrentPrice { get; set; }
 
-        [Required]
+        
         [DataType(DataType.Currency)]
         [Range(0, double.MaxValue, ErrorMessage = "Piyasa değeri negatif olamaz.")]
         public decimal MarketCap { get; set; }
 
-        public DateTime LastUpdated { get; set; } = DateTime.UtcNow;
+        
+        public DateTime CreatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; } // Nullable
+    
 
         // Favorilere eklenmiş coinler ilişkisi
         public virtual ICollection<FavoriteCoin> FavoriteCoins { get; set; } = new List<FavoriteCoin>();

@@ -210,7 +210,9 @@ namespace InternshipBackend.Controllers
             try
             {
                 // JWT token'dan kullanıcı ID'sini al
+                
                 var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+                
                 if (userIdClaim == null)
                 {
                     return Unauthorized(new { message = "Geçersiz token." });
