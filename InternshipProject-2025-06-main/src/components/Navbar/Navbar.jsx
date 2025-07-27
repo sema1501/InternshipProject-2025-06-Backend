@@ -121,7 +121,10 @@ const Navbar = () => {
       <ul>
         <Link to={'/'}><li>Home</li></Link>
         {isLoggedIn && (
-          <Link to={'/profile'}><li>Profil</li></Link>
+          <>
+            <Link to={'/profile'}><li>Profil</li></Link>
+            <Link to={'/price-alerts'}><li>Fiyat Alarmları</li></Link>
+          </>
         )}
       </ul>
       

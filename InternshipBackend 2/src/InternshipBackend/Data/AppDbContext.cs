@@ -17,6 +17,7 @@ namespace InternshipBackend.Data
         public DbSet<Log> Logs { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<PriceAlert> PriceAlerts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
@@ -83,6 +84,26 @@ namespace InternshipBackend.Data
     modelBuilder.Entity<User>()
         .HasIndex(u => u.Username)
         .IsUnique();
+
+    // PriceAlert relationships
+    modelBuilder.Entity<PriceAlert>()
+        .HasOne(pa => pa.User)
+        .WithMany()
+        .HasForeignKey(pa => pa.UserId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    modelBuilder.Entity<PriceAlert>()
+        .HasOne(pa => pa.Coin)
+        .WithMany()
+        .HasForeignKey(pa => pa.CoinId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    // PriceAlert precision for TargetPrice
+    modelBuilder.Entity<PriceAlert>(entity =>
+    {
+        entity.Property(e => e.TargetPrice)
+              .HasPrecision(18, 6);
+    });
 }
     }
 }

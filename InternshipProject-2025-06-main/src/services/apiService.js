@@ -322,6 +322,126 @@ class ApiService {
             throw error;
         }
     }
+
+    // Price Alert Methods
+    async createPriceAlert(alertData, token) {
+        try {
+            const response = await axios.post(
+                `${this.backendBaseURL}/api/pricealert`,
+                alertData,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error creating price alert:', error);
+            throw error;
+        }
+    }
+
+    async getUserPriceAlerts(token) {
+        try {
+            const response = await axios.get(
+                `${this.backendBaseURL}/api/pricealert`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching price alerts:', error);
+            throw error;
+        }
+    }
+
+    async deletePriceAlert(alertId, token) {
+        try {
+            const response = await axios.delete(
+                `${this.backendBaseURL}/api/pricealert/${alertId}`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error deleting price alert:', error);
+            throw error;
+        }
+    }
+
+    async updateAlertStatus(alertId, isActive, token) {
+        try {
+            const response = await axios.put(
+                `${this.backendBaseURL}/api/pricealert/${alertId}/status`,
+                isActive,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error updating alert status:', error);
+            throw error;
+        }
+    }
+
+    async getCoinsWithAlerts(token) {
+        try {
+            const response = await axios.get(
+                `${this.backendBaseURL}/api/pricealert/coins-with-alerts`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching coins with alerts:', error);
+            throw error;
+        }
+    }
+
+    // Backend Coin API Methods
+    async getBackendCoins(page = 1, pageSize = 50, search = '') {
+        try {
+            const response = await axios.get(
+                `${this.backendBaseURL}/api/coin`,
+                {
+                    params: {
+                        page,
+                        pageSize,
+                        search
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching backend coins:', error);
+            throw error;
+        }
+    }
+
+    async syncBinanceCoins() {
+        try {
+            const response = await axios.post(`${this.backendBaseURL}/api/coin/sync-binance`);
+            return response.data;
+        } catch (error) {
+            console.error('Error syncing Binance coins:', error);
+            throw error;
+        }
+    }
 }
 
 // Export singleton instance

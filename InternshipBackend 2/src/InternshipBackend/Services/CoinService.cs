@@ -26,6 +26,11 @@ namespace InternshipBackend.Services
             return await _context.Coins.ToListAsync();
         }
 
+        public async Task<Coin?> GetCoinByIdAsync(int id)
+        {
+            return await _context.Coins.FindAsync(id);
+        }
+
        public async Task UpdateCoinPricesAsync()
 {
     try

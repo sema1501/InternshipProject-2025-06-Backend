@@ -16,12 +16,6 @@ const Profile = () => {
     const [allCoinsLoading, setAllCoinsLoading] = useState(false); // Add this line
     const [allCoinsError, setAllCoinsError] = useState(null);
     const [selectedCoin, setSelectedCoin] = useState('');
-      const [newCoin, setNewCoin] = useState({ // Added this state
-        name: '',
-        symbol: '',
-        currentPrice: 0,
-        marketCap: 0
-    });
 
     const navigate = useNavigate();
 
@@ -201,31 +195,6 @@ const Profile = () => {
 
 };
 
-const updatePrices = async () => {
-  const token = localStorage.getItem('authToken');
-  try {
-    const response = await fetch('http://localhost:5002/api/coin/update-prices', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    });
-    if (response.ok) {
-      const updatedData = await response.json(); // Add this line
-      console.log('Updated prices:', updatedData); // Log the response
-      alert('Prices updated!');
-      await fetchFavorites();
-      await fetchAllCoins();
-    } else {
-      const err = await response.json();
-      alert('Error updating prices: ' + err.message);
-    }
-  } catch (error) {
-    alert('Network error: ' + error.message);
-  }
-};
-
 
     const handleRemoveFavorite = async (coinId) => {
         try {
@@ -349,7 +318,7 @@ const updatePrices = async () => {
     className="form-input"
 >
     <option value="">Select a coin</option>
-    {allCoins.map(coin => (
+    {Array.isArray(allCoins) && allCoins.map(coin => (
         <option key={coin.id} value={coin.id}>
             {coin.name} ({coin.symbol})
         </option>
@@ -374,7 +343,7 @@ const updatePrices = async () => {
                                 <div className="error">{favoritesError}</div>
                             ) : (
                                 <div className="favorites-grid">
-                                    {favorites.length > 0 ? favorites.map(coin => (
+                                    {Array.isArray(favorites) && favorites.length > 0 ? favorites.map(coin => (
                                         <div key={coin.id} className="coin-card">
                                             <div className="coin-info">
                                                 <h3>{coin.name} ({coin.symbol})</h3>

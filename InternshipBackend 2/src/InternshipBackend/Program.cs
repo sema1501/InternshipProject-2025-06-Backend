@@ -85,6 +85,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IPriceAlertService, PriceAlertService>();
 builder.Services.AddHttpClient<ICoinService, CoinService>();
 
 // Withdrawal servisleri
@@ -158,7 +159,9 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var dbContext = services.GetRequiredService<AppDbContext>();
-        dbContext.Database.Migrate();
+        
+        // Ensure database exists, but don't force migrations if tables already exist
+        await dbContext.Database.EnsureCreatedAsync();
         
         // Seed data
         await DataSeeder.SeedDataAsync(dbContext);

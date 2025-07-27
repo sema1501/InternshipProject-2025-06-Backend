@@ -94,15 +94,20 @@ const Home = () => {
       <div className="hero">
         <h1>Crypto Marketplace</h1>
         <p>roobit_ staj projesi...</p>
-        <form onSubmit={(e) => e.preventDefault()}>
-          <input
-            type="text"
-            placeholder="kripto ..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-          <button type="submit">Arama</button>
-        </form>
+        <div className="hero-actions">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <input
+              type="text"
+              placeholder="kripto ..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <button type="submit">Arama</button>
+          </form>
+          <Link to="/price-alerts" className="price-alert-btn">
+            🔔 Fiyat Alarmı Oluştur
+          </Link>
+        </div>
       </div>
 
       <div className="crypto-table">

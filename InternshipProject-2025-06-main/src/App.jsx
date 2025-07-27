@@ -6,6 +6,7 @@ import Coin from './Pages/Coin/Coin'
 import SignUp from "./Pages/SignUp/SignUp";
 import SignIn from "./Pages/SignIn/SignIn";
 import Profile from "./Pages/Profile/Profile";
+import PriceAlert from "./Pages/PriceAlert/PriceAlert";
 
 
 const App = () => {
@@ -16,6 +17,7 @@ const App = () => {
           <Route path="/signup" element={<SignUp />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/price-alerts" element={<PriceAlert />} />
         <Route path='/' element={<Home/>}/>
         <Route path='coin/:coinId' element={<Coin/>}/>
       </Routes>

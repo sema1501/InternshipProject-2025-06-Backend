@@ -40,6 +40,14 @@
   opacity: 0.9;
 }
 
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
 .hero form {
   padding: 0.5rem;
   width: min(100%, 600px);
@@ -48,6 +56,30 @@
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-color);
   display: flex;
+}
+
+.price-alert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+}
+
+.price-alert-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+  background: linear-gradient(135deg, #e67e22, #d35400);
+}
+
+.hero form {
   align-items: center;
   gap: 0.5rem;
   transition: all 0.3s ease;
@@ -254,6 +286,15 @@
   .hero {
     margin: 1rem 0 !important;
     padding: 0 0.5rem !important;
+  }
+  
+  .hero-actions {
+    gap: 1rem !important;
+  }
+  
+  .price-alert-btn {
+    padding: 0.6rem 1.2rem !important;
+    font-size: 0.9rem !important;
   }
 }
 
