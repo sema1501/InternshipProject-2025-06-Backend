@@ -8,10 +8,27 @@ using BCrypt.Net; // BCrypt kullanımı için (sadece örnek)
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Serilog;
+using Serilog.Events;
 
 // ... diğer usingler aynı ...
 
+// Serilog yapılandırması
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+    .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information)
+    .WriteTo.Console()
+    .WriteTo.File("logs/log-.txt", 
+        rollingInterval: RollingInterval.Day,
+        retainedFileCountLimit: 7,
+        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}")
+    .CreateLogger();
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Serilog'u host builder'a ekle
+builder.Host.UseSerilog();
 
 // Kestrel port ayarı (prod için)
 if (!builder.Environment.IsDevelopment())
@@ -87,6 +104,9 @@ builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IPriceAlertService, PriceAlertService>();
 builder.Services.AddHttpClient<ICoinService, CoinService>();
+
+// Log servisini ekle
+builder.Services.AddScoped<ILogService, LogService>();
 
 // Withdrawal servisleri
 builder.Services.AddScoped<IWithdrawalService, WithdrawalService>();
@@ -173,4 +193,18 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-app.Run();
+// Uygulama kapandığında Serilog'u temizle
+try
+{
+    Log.Information("Uygulama başlatılıyor...");
+    app.Run();
+}
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Uygulama beklenmedik bir hatayla sonlandı");
+}
+finally
+{
+    Log.Information("Uygulama kapatılıyor...");
+    Log.CloseAndFlush();
+}

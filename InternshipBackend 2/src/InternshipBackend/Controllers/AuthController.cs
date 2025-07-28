@@ -14,13 +14,40 @@ namespace InternshipBackend.Controllers
         private readonly IUserService _userService;
         private readonly IJwtService _jwtService;
         private readonly IRoleService _roleService;
+        private readonly ILogService _logService;
 
-        public AuthController(IAuthService authService, IUserService userService, IJwtService jwtService, IRoleService roleService)
+        public AuthController(IAuthService authService, IUserService userService, IJwtService jwtService, IRoleService roleService, ILogService logService)
         {
             _authService = authService;
             _userService = userService;
             _jwtService = jwtService;
             _roleService = roleService;
+            _logService = logService;
+        }
+
+        private string GetClientIpAddress()
+        {
+            string ipAddress = "";
+            
+            // X-Forwarded-For header'ını kontrol et (proxy arkasındaysak)
+            if (Request.Headers.ContainsKey("X-Forwarded-For"))
+            {
+                ipAddress = Request.Headers["X-Forwarded-For"].FirstOrDefault() ?? "";
+            }
+            
+            // X-Real-IP header'ını kontrol et
+            if (string.IsNullOrEmpty(ipAddress) && Request.Headers.ContainsKey("X-Real-IP"))
+            {
+                ipAddress = Request.Headers["X-Real-IP"].FirstOrDefault() ?? "";
+            }
+            
+            // Son olarak RemoteIpAddress'i kullan
+            if (string.IsNullOrEmpty(ipAddress))
+            {
+                ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown";
+            }
+            
+            return ipAddress;
         }
 
         [HttpPost("register")]
@@ -107,6 +134,8 @@ namespace InternshipBackend.Controllers
         {
             try
             {
+                var clientIp = GetClientIpAddress();
+                
                 // Input validation
                 if (string.IsNullOrWhiteSpace(request.EmailOrUsername) || string.IsNullOrWhiteSpace(request.Password))
                 {
@@ -126,6 +155,9 @@ namespace InternshipBackend.Controllers
 
                 if (user == null)
                 {
+                    // Log failed login attempt
+                    await _logService.LogWarningAsync($"Başarısız giriş denemesi - Kullanıcı bulunamadı: {request.EmailOrUsername} - IP: {clientIp}");
+                    
                     return Unauthorized(new { message = "Geçersiz kimlik bilgileri." });
                 }
 
@@ -133,6 +165,9 @@ namespace InternshipBackend.Controllers
                 bool isValidPassword = _authService.VerifyPassword(request.Password, user.PasswordHash);
                 if (!isValidPassword)
                 {
+                    // Log failed login attempt
+                    await _logService.LogWarningAsync($"Başarısız giriş denemesi - Yanlış şifre: {user.Username} (ID: {user.Id}) - IP: {clientIp}", user.Id);
+                    
                     return Unauthorized(new { message = "Geçersiz kimlik bilgileri." });
                 }
 
@@ -142,6 +177,9 @@ namespace InternshipBackend.Controllers
                 // Get user roles for response
                 var userRoles = await _roleService.GetUserRolesAsync(user.Id);
                 var roleNames = userRoles.Select(r => r.Name).ToList();
+
+                // Log successful login
+                await _logService.LogUserLoginAsync(user.Id, user.Username, clientIp);
 
                 // Create response
                 return Ok(new
@@ -162,6 +200,43 @@ namespace InternshipBackend.Controllers
             catch (Exception ex)
             {
                 return StatusCode(500, new { message = "Giriş sırasında hata oluştu.", error = ex.Message });
+            }
+        }
+
+        [HttpPost("logout")]
+        [Authorize]
+        public async Task<IActionResult> Logout()
+        {
+            try
+            {
+                // JWT token'dan kullanıcı ID'sini al
+                var userIdClaim = User.FindFirst("UserId")?.Value;
+                if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
+                {
+                    return BadRequest(new { message = "Geçersiz token." });
+                }
+
+                // Kullanıcı bilgilerini al
+                var user = await _userService.GetUserByIdAsync(userId);
+                if (user == null)
+                {
+                    return BadRequest(new { message = "Kullanıcı bulunamadı." });
+                }
+
+                // Logout işlemini logla
+                var clientIp = GetClientIpAddress();
+                await _logService.LogUserLogoutAsync(user.Id, user.Username, clientIp);
+
+                return Ok(new
+                {
+                    message = "Çıkış başarılı",
+                    timestamp = DateTime.UtcNow
+                });
+            }
+            catch (Exception ex)
+            {
+                await _logService.LogErrorAsync($"Logout sırasında hata oluştu: {ex.Message}", ex);
+                return StatusCode(500, new { message = "Çıkış sırasında hata oluştu.", error = ex.Message });
             }
         }
 
