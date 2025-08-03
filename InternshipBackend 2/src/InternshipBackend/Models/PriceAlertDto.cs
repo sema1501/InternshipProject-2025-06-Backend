@@ -2,7 +2,7 @@ namespace InternshipBackend.Models
 {
     public class CreatePriceAlertDto
     {
-        public int CoinId { get; set; }
+        public string CoinId { get; set; } = string.Empty; // CoinGecko ID
         public decimal TargetPrice { get; set; }
         public string AlertType { get; set; } = string.Empty; // "ABOVE" or "BELOW"
         public string? Notes { get; set; }
@@ -11,7 +11,7 @@ namespace InternshipBackend.Models
     public class PriceAlertResponseDto
     {
         public int Id { get; set; }
-        public int CoinId { get; set; }
+        public string CoinId { get; set; } = string.Empty; // CoinGecko ID
         public string CoinName { get; set; } = string.Empty;
         public string CoinSymbol { get; set; } = string.Empty;
         public decimal CurrentPrice { get; set; }

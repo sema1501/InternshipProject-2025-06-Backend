@@ -1,28 +1,32 @@
 using InternshipBackend.Models;
 using InternshipBackend.Data;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace InternshipBackend.Services
 {
+    public class CoinGeckoInfo
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Symbol { get; set; } = string.Empty;
+        public decimal CurrentPrice { get; set; }
+    }
+
     public class PriceAlertService : IPriceAlertService
     {
         private readonly AppDbContext _context;
         private readonly ILogger<PriceAlertService> _logger;
+        private readonly HttpClient _httpClient;
 
-        public PriceAlertService(AppDbContext context, ILogger<PriceAlertService> logger)
+        public PriceAlertService(AppDbContext context, ILogger<PriceAlertService> logger, HttpClient httpClient)
         {
             _context = context;
             _logger = logger;
+            _httpClient = httpClient;
         }
 
         public async Task<PriceAlertResponseDto> CreatePriceAlertAsync(int userId, CreatePriceAlertDto createAlertDto)
         {
-            var coin = await _context.Coins.FindAsync(createAlertDto.CoinId);
-            if (coin == null)
-            {
-                throw new ArgumentException("Coin not found");
-            }
-
             var priceAlert = new PriceAlert
             {
                 UserId = userId,
@@ -40,10 +44,10 @@ namespace InternshipBackend.Services
             return new PriceAlertResponseDto
             {
                 Id = priceAlert.Id,
-                CoinId = coin.Id,
-                CoinName = coin.Name,
-                CoinSymbol = coin.Symbol,
-                CurrentPrice = coin.CurrentPrice,
+                CoinId = priceAlert.CoinId,
+                CoinName = priceAlert.CoinId,
+                CoinSymbol = "",
+                CurrentPrice = 0,
                 TargetPrice = priceAlert.TargetPrice,
                 AlertType = priceAlert.AlertType,
                 IsActive = priceAlert.IsActive,
@@ -54,19 +58,53 @@ namespace InternshipBackend.Services
             };
         }
 
+        private async Task<CoinGeckoInfo?> GetCoinInfoFromCoinGeckoAsync(string coinId)
+        {
+            try
+            {
+                var response = await _httpClient.GetStringAsync($"https://api.coingecko.com/api/v3/simple/price?ids={coinId}&vs_currencies=usd&include_market_cap=true");
+                var json = JsonDocument.Parse(response);
+
+                if (json.RootElement.TryGetProperty(coinId, out var coinData))
+                {
+                    var price = coinData.GetProperty("usd").GetDecimal();
+
+                    // Coin ismini ve sembolünü almak için ayrı bir API çağrısı
+                    var coinDetailsResponse = await _httpClient.GetStringAsync($"https://api.coingecko.com/api/v3/coins/{coinId}");
+                    var coinDetailsJson = JsonDocument.Parse(coinDetailsResponse);
+
+                    var name = coinDetailsJson.RootElement.GetProperty("name").GetString() ?? coinId;
+                    var symbol = coinDetailsJson.RootElement.GetProperty("symbol").GetString()?.ToUpper() ?? "";
+
+                    return new CoinGeckoInfo
+                    {
+                        Name = name,
+                        Symbol = symbol,
+                        CurrentPrice = price
+                    };
+                }
+
+                return null;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error fetching coin info for {coinId}");
+                return null;
+            }
+        }
+
         public async Task<IEnumerable<PriceAlertResponseDto>> GetUserPriceAlertsAsync(int userId)
         {
             return await _context.PriceAlerts
-                .Include(pa => pa.Coin)
                 .Where(pa => pa.UserId == userId)
                 .OrderByDescending(pa => pa.CreatedAt)
                 .Select(pa => new PriceAlertResponseDto
                 {
                     Id = pa.Id,
                     CoinId = pa.CoinId,
-                    CoinName = pa.Coin.Name,
-                    CoinSymbol = pa.Coin.Symbol,
-                    CurrentPrice = pa.Coin.CurrentPrice,
+                    CoinName = pa.CoinId,
+                    CoinSymbol = "",
+                    CurrentPrice = 0,
                     TargetPrice = pa.TargetPrice,
                     AlertType = pa.AlertType,
                     IsActive = pa.IsActive,
@@ -102,7 +140,7 @@ namespace InternshipBackend.Services
 
             _context.PriceAlerts.RemoveRange(userAlerts);
             await _context.SaveChangesAsync();
-            
+
             _logger.LogInformation($"Deleted {userAlerts.Count} price alerts for user {userId}");
             return userAlerts.Count;
         }
@@ -121,19 +159,24 @@ namespace InternshipBackend.Services
         public async Task CheckAndTriggerAlertsAsync()
         {
             var activeAlerts = await _context.PriceAlerts
-                .Include(pa => pa.Coin)
                 .Where(pa => pa.IsActive && !pa.IsTriggered)
                 .ToListAsync();
 
             foreach (var alert in activeAlerts)
             {
+                // Her alarm için güncel fiyatı CoinGecko'dan al
+                var coinInfo = await GetCoinInfoFromCoinGeckoAsync(alert.CoinId);
+                if (coinInfo == null) continue;
+
+                // Skip updating current price for now
+
                 bool shouldTrigger = false;
 
-                if (alert.AlertType == "ABOVE" && alert.Coin.CurrentPrice >= alert.TargetPrice)
+                if (alert.AlertType == "ABOVE" && coinInfo.CurrentPrice >= alert.TargetPrice)
                 {
                     shouldTrigger = true;
                 }
-                else if (alert.AlertType == "BELOW" && alert.Coin.CurrentPrice <= alert.TargetPrice)
+                else if (alert.AlertType == "BELOW" && coinInfo.CurrentPrice <= alert.TargetPrice)
                 {
                     shouldTrigger = true;
                 }
@@ -144,7 +187,7 @@ namespace InternshipBackend.Services
                     alert.TriggeredAt = DateTime.UtcNow;
                     alert.IsActive = false; // Deactivate after triggering
 
-                    _logger.LogInformation($"Price alert triggered for user {alert.UserId}: {alert.Coin.Symbol} reached {alert.Coin.CurrentPrice} (target: {alert.TargetPrice})");
+                    _logger.LogInformation($"Price alert triggered for user {alert.UserId}: {alert.CoinId} reached {coinInfo.CurrentPrice} (target: {alert.TargetPrice})");
                 }
             }
 
@@ -168,7 +211,7 @@ namespace InternshipBackend.Services
                     CurrentPrice = c.CurrentPrice,
                     MarketCap = c.MarketCap,
                     UpdatedAt = c.UpdatedAt ?? c.CreatedAt,
-                    HasActiveAlert = userAlerts.Contains(c.Id)
+                    HasActiveAlert = userAlerts.Contains(c.Id.ToString())
                 })
                 .ToListAsync();
         }

@@ -228,15 +228,6 @@ class ApiService {
     // ========================================
 
     // User Management
-    async getUserProfile(userId) {
-        try {
-            const response = await axios.get(`${this.backendBaseURL}/api/user/${userId}`);
-            return response.data;
-        } catch (error) {
-            console.error('Error fetching user profile:', error);
-            throw error;
-        }
-    }
 
     // Favorite Coins
     async addFavoriteCoin(userId, coinId) {

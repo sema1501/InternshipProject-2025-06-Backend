@@ -103,6 +103,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IPriceAlertService, PriceAlertService>();
+builder.Services.AddHttpClient<IPriceAlertService, PriceAlertService>(); // PriceAlertService için HttpClient
 builder.Services.AddHttpClient<ICoinService, CoinService>();
 
 // Log servisini ekle

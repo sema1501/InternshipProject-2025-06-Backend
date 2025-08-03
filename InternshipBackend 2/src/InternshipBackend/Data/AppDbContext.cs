@@ -92,11 +92,8 @@ namespace InternshipBackend.Data
         .HasForeignKey(pa => pa.UserId)
         .OnDelete(DeleteBehavior.Cascade);
 
-    modelBuilder.Entity<PriceAlert>()
-        .HasOne(pa => pa.Coin)
-        .WithMany()
-        .HasForeignKey(pa => pa.CoinId)
-        .OnDelete(DeleteBehavior.Cascade);
+    // PriceAlert artık Coin ile navigation property kullanmıyor
+    // CoinId string olarak CoinGecko ID'sini tutuyor
 
     // PriceAlert precision for TargetPrice
     modelBuilder.Entity<PriceAlert>(entity =>

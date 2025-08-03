@@ -23,31 +23,44 @@ namespace InternshipBackend.Controllers
         {
             try
             {
+                // Log incoming request
+                Console.WriteLine($"Received CreatePriceAlert request: CoinId={createAlertDto.CoinId}, TargetPrice={createAlertDto.TargetPrice}, AlertType={createAlertDto.AlertType}");
+
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
                 if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
                 {
+                    Console.WriteLine("User not found in claims");
                     return Unauthorized("User not found");
                 }
 
+                Console.WriteLine($"User ID found: {userId}");
+
                 if (createAlertDto.TargetPrice <= 0)
                 {
+                    Console.WriteLine($"Invalid target price: {createAlertDto.TargetPrice}");
                     return BadRequest("Target price must be greater than 0");
                 }
 
                 if (createAlertDto.AlertType != "ABOVE" && createAlertDto.AlertType != "BELOW")
                 {
+                    Console.WriteLine($"Invalid alert type: {createAlertDto.AlertType}");
                     return BadRequest("Alert type must be 'ABOVE' or 'BELOW'");
                 }
 
+                Console.WriteLine("Calling PriceAlertService.CreatePriceAlertAsync");
                 var alert = await _priceAlertService.CreatePriceAlertAsync(userId, createAlertDto);
+                Console.WriteLine("PriceAlert created successfully");
                 return Ok(alert);
             }
             catch (ArgumentException ex)
             {
+                Console.WriteLine($"ArgumentException: {ex.Message}");
                 return BadRequest(ex.Message);
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"Exception: {ex.Message}");
+                Console.WriteLine($"StackTrace: {ex.StackTrace}");
                 return StatusCode(500, new { Message = "Internal server error", Error = ex.Message });
             }
         }

@@ -1,9 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import './PriceAlert.css';
 import apiService from '../../services/apiService';
+import { CoinContext } from '../../context/CoinContext';
 
 const PriceAlert = () => {
+    const { allCoin, currency } = useContext(CoinContext);
     const [coins, setCoins] = useState([]);
+    const [filteredCoins, setFilteredCoins] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
     const [alerts, setAlerts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showCreateForm, setShowCreateForm] = useState(false);
@@ -11,27 +15,36 @@ const PriceAlert = () => {
     const [targetPrice, setTargetPrice] = useState('');
     const [alertType, setAlertType] = useState('ABOVE');
     const [notes, setNotes] = useState('');
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
 
     const token = localStorage.getItem('authToken');
 
     useEffect(() => {
         if (token) {
-            fetchCoins();
             fetchAlerts();
         }
-    }, [token, currentPage]);
+    }, [token]);
 
-    const fetchCoins = async () => {
-        try {
-            const response = await apiService.getBackendCoins(currentPage, 20, '');
-            setCoins(response.data || []);
-            setTotalPages(response.totalPages || 1);
-        } catch (error) {
-            console.error('Error fetching coins:', error);
+    // Home sayfasındaki coinleri kullan
+    useEffect(() => {
+        if (allCoin && allCoin.length > 0) {
+            setCoins(allCoin);
+            setFilteredCoins(allCoin);
         }
-    };
+    }, [allCoin]);
+
+    // Arama fonksiyonu
+    useEffect(() => {
+        if (!searchTerm.trim()) {
+            setFilteredCoins(coins);
+        } else {
+            const filtered = coins.filter(coin => 
+                coin?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                coin?.symbol?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                coin?.id?.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            setFilteredCoins(filtered);
+        }
+    }, [searchTerm, coins]);
 
     const fetchAlerts = async () => {
         try {
@@ -55,18 +68,20 @@ const PriceAlert = () => {
 
         try {
             const alertData = {
-                coinId: parseInt(selectedCoin),
+                coinId: selectedCoin, // CoinGecko ID'si (string)
                 targetPrice: parseFloat(targetPrice),
                 alertType,
                 notes
             };
 
+            console.log('Creating alert with data:', alertData);
             await apiService.createPriceAlert(alertData, token);
             
             // Reset form
             setSelectedCoin('');
             setTargetPrice('');
             setNotes('');
+            setSearchTerm('');
             setShowCreateForm(false);
             
             // Refresh alerts
@@ -75,7 +90,8 @@ const PriceAlert = () => {
             alert('Fiyat alarmı başarıyla oluşturuldu!');
         } catch (error) {
             console.error('Error creating alert:', error);
-            alert('Alarm oluşturulurken hata oluştu!');
+            console.error('Error details:', error.response?.data || error.message);
+            alert('Alarm oluşturulurken hata oluştu! Detaylar: ' + (error.response?.data?.message || error.message));
         }
     };
 
@@ -103,12 +119,22 @@ const PriceAlert = () => {
     };
 
     const formatPrice = (price) => {
+        if (!price || isNaN(price)) return `${currency?.symbol || '$'}0`;
+        
         return new Intl.NumberFormat('tr-TR', {
             style: 'currency',
-            currency: 'USD',
+            currency: currency?.name === 'try' ? 'TRY' : currency?.name === 'eur' ? 'EUR' : 'USD',
             minimumFractionDigits: 2,
             maximumFractionDigits: 6
         }).format(price);
+    };
+
+    // CoinId'ye göre güncel fiyatı bulma fonksiyonu
+    const getCurrentPrice = (coinId) => {
+        if (!allCoin || !coinId) return 0;
+        
+        const coin = allCoin.find(c => c.id === coinId);
+        return coin?.current_price || 0;
     };
 
     const formatDate = (dateString) => {
@@ -143,19 +169,35 @@ const PriceAlert = () => {
                     <h3>Yeni Fiyat Alarmı</h3>
                     <form onSubmit={handleCreateAlert}>
                         <div className="form-group">
+                            <label>Coin Arama:</label>
+                            <input
+                                type="text"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                placeholder="Coin ara... (örn: bitcoin, btc)"
+                                className="search-input"
+                            />
+                        </div>
+
+                        <div className="form-group">
                             <label>Coin Seçin:</label>
                             <select 
                                 value={selectedCoin} 
                                 onChange={(e) => setSelectedCoin(e.target.value)}
                                 required
+                                size="6"
+                                className="coin-select"
                             >
                                 <option value="">Coin seçin...</option>
-                                {coins.map(coin => (
+                                {filteredCoins.map(coin => (
                                     <option key={coin.id} value={coin.id}>
-                                        {coin.name} ({coin.symbol}) - {formatPrice(coin.currentPrice)}
+                                        {coin.name} ({coin.symbol?.toUpperCase()}) - {formatPrice(coin.current_price)}
                                     </option>
                                 ))}
                             </select>
+                            <small className="form-hint">
+                                {filteredCoins.length} coin listeleniyor
+                            </small>
                         </div>
 
                         <div className="form-group">
@@ -202,25 +244,6 @@ const PriceAlert = () => {
                             </button>
                         </div>
                     </form>
-
-                    {/* Pagination for coins */}
-                    {totalPages > 1 && (
-                        <div className="pagination">
-                            <button 
-                                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                                disabled={currentPage === 1}
-                            >
-                                Önceki
-                            </button>
-                            <span>Sayfa {currentPage} / {totalPages}</span>
-                            <button 
-                                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                                disabled={currentPage === totalPages}
-                            >
-                                Sonraki
-                            </button>
-                        </div>
-                    )}
                 </div>
             )}
 
@@ -259,7 +282,7 @@ const PriceAlert = () => {
                                 <div className="alert-details">
                                     <div className="price-info">
                                         <span className="current-price">
-                                            Güncel: {formatPrice(alert.currentPrice)}
+                                            Güncel: {formatPrice(getCurrentPrice(alert.coinId))}
                                         </span>
                                         <span className={`target-price ${alert.alertType.toLowerCase()}`}>
                                             Hedef: {formatPrice(alert.targetPrice)} 

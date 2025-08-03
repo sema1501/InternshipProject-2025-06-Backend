@@ -125,6 +125,44 @@
     transition: border-color 0.3s ease;
 }
 
+/* Arama input'u için özel stil */
+.search-input {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    font-weight: 500;
+}
+
+.search-input:focus {
+    background: white;
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Coin select için özel stil */
+.coin-select {
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    border: 2px solid #e9ecef;
+}
+
+.coin-select option {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.coin-select option:hover {
+    background: #f8f9fa;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 5px;
+    color: #6c757d;
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
