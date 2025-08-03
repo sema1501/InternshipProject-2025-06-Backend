@@ -91,6 +91,22 @@ namespace InternshipBackend.Services
             return true;
         }
 
+        public async Task<int> DeleteAllUserPriceAlertsAsync(int userId)
+        {
+            var userAlerts = await _context.PriceAlerts
+                .Where(pa => pa.UserId == userId)
+                .ToListAsync();
+
+            if (!userAlerts.Any())
+                return 0;
+
+            _context.PriceAlerts.RemoveRange(userAlerts);
+            await _context.SaveChangesAsync();
+            
+            _logger.LogInformation($"Deleted {userAlerts.Count} price alerts for user {userId}");
+            return userAlerts.Count;
+        }
+
         public async Task<bool> UpdatePriceAlertStatusAsync(int alertId, bool isActive)
         {
             var alert = await _context.PriceAlerts.FindAsync(alertId);

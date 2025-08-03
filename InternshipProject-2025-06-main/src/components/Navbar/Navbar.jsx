@@ -4,6 +4,7 @@ import logo from '../../assets/roobit.svg'
 import { CoinContext } from '../../context/CoinContext'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
+import NotificationButton from '../NotificationButton'
 
 const Navbar = () => {
   const {setCurrency, currency} = useContext(CoinContext)
@@ -147,6 +148,8 @@ const Navbar = () => {
             {isDark ? '☀️' : '🌙'}
           </span>
         </button>
+        
+        {isLoggedIn && <NotificationButton />}
         
         {isLoggedIn ? (
           <div className="profile-dropdown">

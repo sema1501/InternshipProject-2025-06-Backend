@@ -4,7 +4,7 @@ import axios from 'axios';
 const COINGECKO_API_KEY = process.env.REACT_APP_COINGECKO_API_KEY;
 const EXCHANGE_RATE_API_KEY = process.env.REACT_APP_EXCHANGE_RATE_API_KEY;
 const FIXER_API_KEY = process.env.REACT_APP_FIXER_API_KEY;
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5002';
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
 
 // API Service Class
 class ApiService {
@@ -373,6 +373,23 @@ class ApiService {
             return response.data;
         } catch (error) {
             console.error('Error deleting price alert:', error);
+            throw error;
+        }
+    }
+
+    async deleteAllPriceAlerts(token) {
+        try {
+            const response = await axios.delete(
+                `${this.backendBaseURL}/api/pricealert/all`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                }
+            );
+            return response.data;
+        } catch (error) {
+            console.error('Error deleting all price alerts:', error);
             throw error;
         }
     }

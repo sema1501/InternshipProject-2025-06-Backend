@@ -145,6 +145,39 @@
     background: var(--button-hover);
 }
 
+/* Theme Toggle Button */
+.theme-toggle {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 2px 8px var(--shadow) !important;
+}
+
+.theme-toggle:hover {
+    background: var(--accent-color) !important;
+    color: white !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 4px 12px var(--shadow) !important;
+}
+
+.theme-toggle-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-toggle-icon {
+    transform: rotate(20deg);
+}
+
 /* Mobile responsiveness */
 @media (max-width: 992px) {
     .navbar {

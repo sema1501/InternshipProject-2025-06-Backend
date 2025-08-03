@@ -135,5 +135,25 @@ namespace InternshipBackend.Controllers
                 return StatusCode(500, new { Message = "Internal server error", Error = ex.Message });
             }
         }
+
+        [HttpDelete("all")]
+        public async Task<IActionResult> DeleteAllPriceAlerts()
+        {
+            try
+            {
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+                if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
+                {
+                    return Unauthorized("User not found");
+                }
+
+                var deletedCount = await _priceAlertService.DeleteAllUserPriceAlertsAsync(userId);
+                return Ok(new { Message = $"{deletedCount} price alerts deleted successfully", DeletedCount = deletedCount });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = "Internal server error", Error = ex.Message });
+            }
+        }
     }
 }
