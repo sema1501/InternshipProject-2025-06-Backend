@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using InternshipBackend.Models; // Eğer User burada tanımlıysa
 
 namespace InternshipBackend.Models
 {
@@ -34,6 +35,7 @@ namespace InternshipBackend.Models
 
         // Navigation properties
         public virtual User User { get; set; } = null!;
+        
         // Coin navigation property kaldırıldı çünkü artık string CoinId kullanıyoruz;
     }
 }

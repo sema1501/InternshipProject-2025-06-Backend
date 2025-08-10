@@ -3,6 +3,8 @@ using InternshipBackend.Models;
 using InternshipBackend.Services;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
+
 
 namespace InternshipBackend.Controllers
 {
@@ -203,14 +205,14 @@ namespace InternshipBackend.Controllers
             }
         }
 
-        [HttpPost("logout")]
+         [HttpPost("logout")]
         [Authorize]
         public async Task<IActionResult> Logout()
         {
             try
             {
                 // JWT token'dan kullanıcı ID'sini al
-                var userIdClaim = User.FindFirst("UserId")?.Value;
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
                 {
                     return BadRequest(new { message = "Geçersiz token." });

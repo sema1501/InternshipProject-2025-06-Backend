@@ -1,15 +1,16 @@
 using InternshipBackend.Services;
-using Microsoft.AspNetCore.HttpsPolicy;
-using Microsoft.OpenApi.Models;
 using InternshipBackend.Repositories;
-using Microsoft.EntityFrameworkCore;
 using InternshipBackend.Data;
-using BCrypt.Net; // BCrypt kullanımı için (sadece örnek)
+using InternshipBackend.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
+using Microsoft.OpenApi.Models;
 using Serilog;
 using Serilog.Events;
+using System.Text;
+using Log = Serilog.Log; // ✅ Resolve ambiguity between Serilog.Log and Models.Log
+
 
 // ... diğer usingler aynı ...
 
@@ -41,6 +42,8 @@ if (!builder.Environment.IsDevelopment())
 
 // Configuration
 var configuration = builder.Configuration;
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
 
 // Servisleri ekle
 builder.Services.AddControllers();
@@ -104,6 +107,9 @@ builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IPriceAlertService, PriceAlertService>();
 builder.Services.AddHttpClient<IPriceAlertService, PriceAlertService>(); // PriceAlertService için HttpClient
+builder.Services.AddHttpClient<ICoinService, CoinService>();
+builder.Services.AddHostedService<PriceAlertBackgroundService>();
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddHttpClient<ICoinService, CoinService>();
 
 // Log servisini ekle

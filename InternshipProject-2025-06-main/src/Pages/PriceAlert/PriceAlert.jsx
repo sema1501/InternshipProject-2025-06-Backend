@@ -15,7 +15,6 @@ const PriceAlert = () => {
     const [targetPrice, setTargetPrice] = useState('');
     const [alertType, setAlertType] = useState('ABOVE');
     const [notes, setNotes] = useState('');
-
     const token = localStorage.getItem('authToken');
 
     useEffect(() => {
@@ -24,7 +23,6 @@ const PriceAlert = () => {
         }
     }, [token]);
 
-    // Home sayfasındaki coinleri kullan
     useEffect(() => {
         if (allCoin && allCoin.length > 0) {
             setCoins(allCoin);
@@ -32,12 +30,11 @@ const PriceAlert = () => {
         }
     }, [allCoin]);
 
-    // Arama fonksiyonu
     useEffect(() => {
         if (!searchTerm.trim()) {
             setFilteredCoins(coins);
         } else {
-            const filtered = coins.filter(coin => 
+            const filtered = coins.filter(coin =>
                 coin?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 coin?.symbol?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 coin?.id?.toLowerCase().includes(searchTerm.toLowerCase())
@@ -59,47 +56,73 @@ const PriceAlert = () => {
     };
 
     const handleCreateAlert = async (e) => {
-        e.preventDefault();
-        
-        if (!selectedCoin || !targetPrice) {
-            alert('Lütfen coin ve hedef fiyat seçin!');
-            return;
-        }
+    e.preventDefault();
 
-        try {
-            const alertData = {
-                coinId: selectedCoin, // CoinGecko ID'si (string)
-                targetPrice: parseFloat(targetPrice),
-                alertType,
-                notes
-            };
+    const parsedPrice = parseFloat(targetPrice);
+    if (!selectedCoin || isNaN(parsedPrice) || parsedPrice <= 0) {
+        alert('Lütfen geçerli bir coin ve pozitif hedef fiyat girin!');
+        return;
+    }
 
-            console.log('Creating alert with data:', alertData);
-            await apiService.createPriceAlert(alertData, token);
-            
-            // Reset form
-            setSelectedCoin('');
-            setTargetPrice('');
-            setNotes('');
-            setSearchTerm('');
-            setShowCreateForm(false);
-            
-            // Refresh alerts
-            fetchAlerts();
-            
-            alert('Fiyat alarmı başarıyla oluşturuldu!');
-        } catch (error) {
-            console.error('Error creating alert:', error);
-            console.error('Error details:', error.response?.data || error.message);
-            alert('Alarm oluşturulurken hata oluştu! Detaylar: ' + (error.response?.data?.message || error.message));
+    // API'nin beklediği formatta veri oluştur (createAlertDto içinde)
+   const requestData = {
+    coinId: selectedCoin,
+    targetPrice: parseFloat(targetPrice),
+    alertType: alertType.toUpperCase(),
+    notes: notes?.trim() || ""
+};
+
+    
+    console.log("Gönderilen veri:", requestData);
+    console.log("Token değerim:", token);
+    
+
+    try {
+        const result = await apiService.createPriceAlert(requestData, token);
+        alert('Fiyat alarmı başarıyla oluşturuldu!');
+        setSelectedCoin('');
+        setTargetPrice('');
+        setNotes('');
+        setSearchTerm('');
+        setShowCreateForm(false);
+        await fetchAlerts();
+    } catch (error) {
+    try {
+        const raw = error.response?.data;
+
+        // Eğer response JSON ise, ayrıştır
+        if (raw instanceof Blob) {
+            const text = await raw.text();
+            console.error('❌ Price alert creation failed (from Blob):', text);
+            alert('Alarm oluşturulamadı! Hata:\n' + text);
+        } else if (typeof raw === 'string') {
+            console.error('❌ Price alert creation failed (string):', raw);
+            alert('Alarm oluşturulamadı! Hata:\n' + raw);
+        } else if (raw?.errors) {
+            const messages = Object.entries(raw.errors)
+                .map(([field, msgs]) => `${field}: ${msgs.join(', ')}`)
+                .join('\n');
+            alert(`Alarm oluşturulamadı!\n${messages}`);
+        } else if (raw?.title) {
+            alert(`Alarm oluşturulamadı!\n${raw.title}`);
+        } else {
+            alert('Alarm oluşturulamadı! Bilinmeyen hata:\n' + JSON.stringify(raw || error.message));
         }
-    };
+    } catch (e) {
+        console.error('Hata mesajı çözümlenemedi:', e);
+        alert('Alarm oluşturulamadı! Hata okunamadı.');
+    }
+}
+
+
+};
+
 
     const handleDeleteAlert = async (alertId) => {
         if (window.confirm('Bu alarmı silmek istediğinizden emin misiniz?')) {
             try {
                 await apiService.deletePriceAlert(alertId, token);
-                fetchAlerts();
+                await fetchAlerts();
                 alert('Alarm başarıyla silindi!');
             } catch (error) {
                 console.error('Error deleting alert:', error);
@@ -111,7 +134,7 @@ const PriceAlert = () => {
     const handleToggleAlert = async (alertId, currentStatus) => {
         try {
             await apiService.updateAlertStatus(alertId, !currentStatus, token);
-            fetchAlerts();
+            await fetchAlerts();
         } catch (error) {
             console.error('Error updating alert status:', error);
             alert('Alarm durumu güncellenirken hata oluştu!');
@@ -120,7 +143,7 @@ const PriceAlert = () => {
 
     const formatPrice = (price) => {
         if (!price || isNaN(price)) return `${currency?.symbol || '$'}0`;
-        
+
         return new Intl.NumberFormat('tr-TR', {
             style: 'currency',
             currency: currency?.name === 'try' ? 'TRY' : currency?.name === 'eur' ? 'EUR' : 'USD',
@@ -129,10 +152,7 @@ const PriceAlert = () => {
         }).format(price);
     };
 
-    // CoinId'ye göre güncel fiyatı bulma fonksiyonu
     const getCurrentPrice = (coinId) => {
-        if (!allCoin || !coinId) return 0;
-        
         const coin = allCoin.find(c => c.id === coinId);
         return coin?.current_price || 0;
     };

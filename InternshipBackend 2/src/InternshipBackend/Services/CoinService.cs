@@ -118,5 +118,13 @@ namespace InternshipBackend.Services
                 return false;
             }
         }
+
+        public async Task<decimal> GetCurrentPriceAsync(string coinId)
+    {
+        // Dummy logic - örnek
+        if (coinId.ToLower() == "bitcoin") return 62000m;
+        else if (coinId.ToLower() == "ethereum") return 3400m;
+        else return 1000m;
+    }
     }
 }

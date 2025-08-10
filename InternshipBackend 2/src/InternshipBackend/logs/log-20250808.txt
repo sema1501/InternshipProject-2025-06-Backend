@@ -1,0 +1,157 @@
+2025-08-08 16:19:53.000 +03:00 [INF] Uygulama başlatılıyor...
+2025-08-08 16:19:53.053 +03:00 [INF] 📡 Price Alert background service started
+2025-08-08 16:19:53.217 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-08 16:19:53.220 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-08 16:19:53.221 +03:00 [INF] Hosting environment: Development
+2025-08-08 16:19:53.222 +03:00 [INF] Content root path: C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-08 16:19:54.362 +03:00 [ERR] BackgroundService failed
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:19:54.385 +03:00 [FTL] The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:19:54.389 +03:00 [INF] Application is shutting down...
+2025-08-08 16:19:54.400 +03:00 [INF] Uygulama kapatılıyor...
+2025-08-08 16:21:14.745 +03:00 [INF] Uygulama başlatılıyor...
+2025-08-08 16:21:14.794 +03:00 [INF] 📡 Price Alert background service started
+2025-08-08 16:21:14.935 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-08 16:21:14.937 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-08 16:21:14.939 +03:00 [INF] Hosting environment: Development
+2025-08-08 16:21:14.940 +03:00 [INF] Content root path: C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-08 16:21:15.881 +03:00 [ERR] BackgroundService failed
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:21:15.901 +03:00 [FTL] The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:21:15.906 +03:00 [INF] Application is shutting down...
+2025-08-08 16:21:15.916 +03:00 [INF] Uygulama kapatılıyor...
+2025-08-08 16:32:43.597 +03:00 [INF] Uygulama başlatılıyor...
+2025-08-08 16:32:43.652 +03:00 [INF] 📡 Price Alert background service started
+2025-08-08 16:32:43.790 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-08 16:32:43.793 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-08 16:32:43.794 +03:00 [INF] Hosting environment: Development
+2025-08-08 16:32:43.795 +03:00 [INF] Content root path: C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-08 16:32:44.923 +03:00 [ERR] BackgroundService failed
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:32:44.948 +03:00 [FTL] The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:32:44.952 +03:00 [INF] Application is shutting down...
+2025-08-08 16:32:44.961 +03:00 [INF] Uygulama kapatılıyor...
+2025-08-08 16:35:14.079 +03:00 [INF] Uygulama başlatılıyor...
+2025-08-08 16:35:14.135 +03:00 [INF] 📡 Price Alert background service started
+2025-08-08 16:35:14.298 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-08 16:35:14.300 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-08 16:35:14.302 +03:00 [INF] Hosting environment: Development
+2025-08-08 16:35:14.302 +03:00 [INF] Content root path: C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-08 16:35:15.208 +03:00 [ERR] BackgroundService failed
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:35:15.226 +03:00 [FTL] The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+System.Net.Mail.SmtpException: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+   at System.Net.Mail.MailCommand.CheckResponse(SmtpStatusCode statusCode, String response)
+   at System.Net.Mail.MailCommand.EndSend(IAsyncResult result)
+   at System.Net.Mail.SendMailAsyncResult.SendMailFromCompleted(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at System.Net.Mail.SendMailAsyncResult.End(IAsyncResult result)
+   at System.Net.Mail.SmtpClient.SendMailCallback(IAsyncResult result)
+--- End of stack trace from previous location ---
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(String toEmail, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 30
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 62
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+2025-08-08 16:35:15.230 +03:00 [INF] Application is shutting down...
+2025-08-08 16:35:15.238 +03:00 [INF] Uygulama kapatılıyor...
+2025-08-08 16:44:40.763 +03:00 [INF] Uygulama başlatılıyor...
+2025-08-08 16:44:40.815 +03:00 [INF] 📡 Price Alert background service started
+2025-08-08 16:44:40.940 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-08 16:44:40.943 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-08 16:44:40.944 +03:00 [INF] Hosting environment: Development
+2025-08-08 16:44:40.946 +03:00 [INF] Content root path: C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-08 16:44:41.014 +03:00 [ERR] ❌ Failed to send email to sena@gmail.com
+System.ArgumentException: The value cannot be an empty string. (Parameter 'address')
+   at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+   at System.ArgumentException.ThrowIfNullOrEmpty(String argument, String paramName)
+   at System.Net.Mail.MailAddress.TryParse(String address, String displayName, Encoding displayNameEncoding, ValueTuple`4& parsedData, Boolean throwExceptionIfFail)
+   at System.Net.Mail.MailAddress..ctor(String address)
+   at InternshipBackend.Services.SmtpEmailService.SendPriceAlertAsync(User user, PriceAlert alert) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\SmtpEmailService.cs:line 20
+   at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 64
+2025-08-08 16:51:37.508 +03:00 [INF] Application is shutting down...
+2025-08-08 16:51:37.518 +03:00 [INF] Uygulama kapatılıyor...
+2025-08-08 16:51:45.647 +03:00 [INF] Uygulama başlatılıyor...
+2025-08-08 16:51:45.704 +03:00 [INF] 📡 Price Alert background service started
+2025-08-08 16:51:45.838 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-08 16:51:45.840 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-08 16:51:45.842 +03:00 [INF] Hosting environment: Development
+2025-08-08 16:51:45.843 +03:00 [INF] Content root path: C:\Users\MSI\Desktop\matriks\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-08 16:52:07.351 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-08-08 16:52:08.125 +03:00 [INF] Kullanıcı giriş yaptı: sena (ID: 1) - IP: ::1
+2025-08-08 16:52:08.126 +03:00 [INF] Kullanıcı giriş yaptı: sena (ID: 1) - IP: ::1
+2025-08-08 16:53:39.091 +03:00 [INF] Kullanıcı giriş yaptı: Nursena (ID: 2) - IP: ::1
+2025-08-08 16:53:39.093 +03:00 [INF] Kullanıcı giriş yaptı: Nursena (ID: 2) - IP: ::1
+2025-08-08 16:56:43.636 +03:00 [INF] Kullanıcı giriş yaptı: deneme (ID: 3) - IP: ::1
+2025-08-08 16:56:43.638 +03:00 [INF] Kullanıcı giriş yaptı: deneme (ID: 3) - IP: ::1

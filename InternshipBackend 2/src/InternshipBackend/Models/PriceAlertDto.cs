@@ -1,12 +1,21 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace InternshipBackend.Models
 {
-    public class CreatePriceAlertDto
-    {
-        public string CoinId { get; set; } = string.Empty; // CoinGecko ID
-        public decimal TargetPrice { get; set; }
-        public string AlertType { get; set; } = string.Empty; // "ABOVE" or "BELOW"
-        public string? Notes { get; set; }
-    }
+public class CreatePriceAlertDto
+{
+    [Required(ErrorMessage = "CoinId boş olamaz.")]
+    public string CoinId { get; set; }
+
+    [Range(0.01, double.MaxValue, ErrorMessage = "TargetPrice pozitif olmalıdır.")]
+    public decimal TargetPrice { get; set; }
+
+    [Required(ErrorMessage = "AlertType boş olamaz.")]
+    [RegularExpression("ABOVE|BELOW", ErrorMessage = "AlertType sadece 'ABOVE' veya 'BELOW' olabilir.")]
+    public string AlertType { get; set; }
+
+    public string? Notes { get; set; }
+}
 
     public class PriceAlertResponseDto
     {
