@@ -125,6 +125,7 @@ const Navbar = () => {
           <>
             <Link to={'/profile'}><li>Profil</li></Link>
             <Link to={'/price-alerts'}><li>Fiyat Alarmları</li></Link>
+            <Link to={'/feedback'}><li>Feedback</li></Link>
           </>
         )}
       </ul>

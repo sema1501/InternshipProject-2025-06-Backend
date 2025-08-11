@@ -39,6 +39,7 @@ const Navbar = () => {
       
       <ul>
         <Link to={'/'}><li>Home</li></Link>
+        <Link to={'/feedback'}><li>Feedback</li></Link>
       </ul>
       
       <div className="nav-right">

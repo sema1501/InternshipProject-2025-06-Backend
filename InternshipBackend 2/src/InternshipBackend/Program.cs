@@ -48,7 +48,7 @@ builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Emai
 // Servisleri ekle
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-
+builder.Services.AddScoped<IFeedbackService, FeedbackService>();
 
 
 
@@ -203,12 +203,12 @@ using (var scope = app.Services.CreateScope())
 // Uygulama kapandığında Serilog'u temizle
 try
 {
-    Log.Information("Uygulama başlatılıyor...");
+    Log.Information("Uygulama başlatiliyor...");
     app.Run();
 }
 catch (Exception ex)
 {
-    Log.Fatal(ex, "Uygulama beklenmedik bir hatayla sonlandı");
+    Log.Fatal(ex, "Uygulama beklenmedik bir hatayla sonlandi");
 }
 finally
 {
