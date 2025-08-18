@@ -8,21 +8,23 @@ import SignIn from "./Pages/SignIn/SignIn";
 import Profile from "./Pages/Profile/Profile";
 import PriceAlert from "./Pages/PriceAlert/PriceAlert";
 import Feedback from './Pages/Feedback/Feedback';
+import OrderBook from './Pages/OrderBook/OrderBook';
 
 
 const App = () => {
   return (
     <div className='app'>
       <Navbar/>
-      <Routes>
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/signin" element={<SignIn />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/price-alerts" element={<PriceAlert />} />
-        <Route path='/' element={<Home/>}/>
-        <Route path='coin/:coinId' element={<Coin/>}/>
-        <Route path="/feedback" element={<Feedback />} />
-      </Routes>
+    <Routes>
+      <Route path="/signup" element={<SignUp />} />
+      <Route path="/signin" element={<SignIn />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/price-alerts" element={<PriceAlert />} />
+      <Route path="/orderbook" element={<OrderBook />} />
+      <Route path='/' element={<Home/>}/>
+      <Route path='coin/:coinId' element={<Coin/>}/>
+      <Route path="/feedback" element={<Feedback />} />
+    </Routes>
     </div>
   )
 }

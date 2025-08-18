@@ -1,0 +1,47 @@
+.depth-book-container {
+  margin: 2rem auto;
+  max-width: 900px;
+  background: #181c20;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px #0002;
+}
+.depth-book-tables {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+.depth-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 300px;
+  background: #23272b;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.depth-table th, .depth-table td {
+  padding: 0.5rem 0.7rem;
+  text-align: right;
+}
+.depth-table th {
+  background: #222;
+  color: #fff;
+  font-weight: 600;
+}
+.depth-table.bids .bid-price {
+  color: #1ecb81;
+  font-weight: bold;
+}
+.depth-table.asks .ask-price {
+  color: #e74c3c;
+  font-weight: bold;
+}
+.depth-table tbody tr {
+  transition: background 0.2s;
+}
+.depth-table.bids tbody tr:hover {
+  background: #1ecb8122;
+}
+.depth-table.asks tbody tr:hover {
+  background: #e74c3c22;
+}

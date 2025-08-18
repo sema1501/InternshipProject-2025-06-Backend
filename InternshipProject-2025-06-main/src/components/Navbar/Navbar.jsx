@@ -121,6 +121,7 @@ const Navbar = () => {
       
       <ul>
         <Link to={'/'}><li>Home</li></Link>
+        <Link to={'/orderbook'}><li>Order Book</li></Link>
         {isLoggedIn && (
           <>
             <Link to={'/profile'}><li>Profil</li></Link>
