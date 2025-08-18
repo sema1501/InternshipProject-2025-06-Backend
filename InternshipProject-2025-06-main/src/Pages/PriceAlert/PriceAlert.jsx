@@ -267,27 +267,28 @@ const PriceAlert = () => {
                 </div>
             )}
 
+            {/* Aktif Alarmlar */}
             <div className="alerts-list">
                 <h3>Aktif Alarmlarım</h3>
                 {loading ? (
                     <div className="loading">Alarmlar yükleniyor...</div>
-                ) : alerts.length === 0 ? (
+                ) : alerts.filter(a => a.isActive && !a.isTriggered).length === 0 ? (
                     <div className="no-alerts">
-                        <p>Henüz alarm oluşturmamışsınız.</p>
+                        <p>Aktif alarmınız yok.</p>
                     </div>
                 ) : (
                     <div className="alerts-grid">
-                        {alerts.map(alert => (
-                            <div key={alert.id} className={`alert-card ${alert.isTriggered ? 'triggered' : ''} ${!alert.isActive ? 'inactive' : ''}`}>
+                        {alerts.filter(a => a.isActive && !a.isTriggered).map(alert => (
+                            <div key={alert.id} className={`alert-card`}>
                                 <div className="alert-header">
                                     <h4>{alert.coinName} ({alert.coinSymbol})</h4>
                                     <div className="alert-actions">
                                         <button
-                                            className={`toggle-btn ${alert.isActive ? 'active' : 'inactive'}`}
+                                            className={`toggle-btn active`}
                                             onClick={() => handleToggleAlert(alert.id, alert.isActive)}
-                                            title={alert.isActive ? 'Alarmı Durdur' : 'Alarmı Aktifleştir'}
+                                            title="Alarmı Pasifleştir"
                                         >
-                                            {alert.isActive ? '🔔' : '🔕'}
+                                            Pasifleştir
                                         </button>
                                         <button
                                             className="delete-btn"
@@ -298,7 +299,6 @@ const PriceAlert = () => {
                                         </button>
                                     </div>
                                 </div>
-                                
                                 <div className="alert-details">
                                     <div className="price-info">
                                         <span className="current-price">
@@ -311,25 +311,71 @@ const PriceAlert = () => {
                                             </span>
                                         </span>
                                     </div>
-                                    
                                     {alert.notes && (
                                         <div className="alert-notes">
                                             <strong>Not:</strong> {alert.notes}
                                         </div>
                                     )}
-                                    
                                     <div className="alert-status">
-                                        {alert.isTriggered ? (
-                                            <span className="status triggered">
-                                                ✅ Tetiklendi ({formatDate(alert.triggeredAt)})
-                                            </span>
-                                        ) : alert.isActive ? (
-                                            <span className="status active">🟢 Aktif</span>
-                                        ) : (
-                                            <span className="status inactive">⏸️ Durduruldu</span>
-                                        )}
+                                        <span className="status active">🟢 Aktif</span>
                                     </div>
-                                    
+                                    <div className="created-date">
+                                        Oluşturulma: {formatDate(alert.createdAt)}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+
+            {/* Gerçekleşen Alarmlar */}
+            <div className="alerts-list">
+                <h3>Gerçekleşen Alarmlar</h3>
+                {loading ? (
+                    <div className="loading">Alarmlar yükleniyor...</div>
+                ) : alerts.filter(a => a.isTriggered).length === 0 ? (
+                    <div className="no-alerts">
+                        <p>Gerçekleşen alarmınız yok.</p>
+                    </div>
+                ) : (
+                    <div className="alerts-grid">
+                        {alerts.filter(a => a.isTriggered).map(alert => (
+                            <div key={alert.id} className={`alert-card triggered`}>
+                                <div className="alert-header">
+                                    <h4>{alert.coinName} ({alert.coinSymbol})</h4>
+                                    <div className="alert-actions">
+                                        <button
+                                            className="delete-btn"
+                                            onClick={() => handleDeleteAlert(alert.id)}
+                                            title="Alarmı Sil"
+                                        >
+                                            🗑️
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="alert-details">
+                                    <div className="price-info">
+                                        <span className="current-price">
+                                            Güncel: {formatPrice(getCurrentPrice(alert.coinId))}
+                                        </span>
+                                        <span className={`target-price ${alert.alertType.toLowerCase()}`}>
+                                            Hedef: {formatPrice(alert.targetPrice)} 
+                                            <span className="alert-type">
+                                                ({alert.alertType === 'ABOVE' ? '↗️' : '↘️'})
+                                            </span>
+                                        </span>
+                                    </div>
+                                    {alert.notes && (
+                                        <div className="alert-notes">
+                                            <strong>Not:</strong> {alert.notes}
+                                        </div>
+                                    )}
+                                    <div className="alert-status">
+                                        <span className="status triggered">
+                                            ✅ Tetiklendi ({formatDate(alert.triggeredAt)})
+                                        </span>
+                                    </div>
                                     <div className="created-date">
                                         Oluşturulma: {formatDate(alert.createdAt)}
                                     </div>

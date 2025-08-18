@@ -1,5 +1,0 @@
-2025-07-28 12:46:40.948 +03:00 [INF] Uygulama başlatılıyor...
-2025-07-28 12:46:41.086 +03:00 [INF] Now listening on: http://localhost:5002
-2025-07-28 12:46:41.093 +03:00 [INF] Application started. Press Ctrl+C to shut down.
-2025-07-28 12:46:41.095 +03:00 [INF] Hosting environment: Development
-2025-07-28 12:46:41.096 +03:00 [INF] Content root path: C:\Users\kmndm\OneDrive\Masaüstü\InternshipProject-2025-06-Backend-3\InternshipBackend 2\src\InternshipBackend
