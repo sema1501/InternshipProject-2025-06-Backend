@@ -20,3 +20,14 @@
 2025-08-25 00:58:15.757 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
 2025-08-25 01:01:06.234 +03:00 [INF] Application is shutting down...
 2025-08-25 01:01:06.304 +03:00 [INF] Uygulama kapatılıyor...
+2025-08-25 01:01:31.199 +03:00 [INF] Uygulama başlatiliyor...
+2025-08-25 01:01:31.260 +03:00 [INF] 📡 Price Alert background service started
+2025-08-25 01:01:31.462 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-25 01:01:31.464 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-25 01:01:31.465 +03:00 [INF] Hosting environment: Development
+2025-08-25 01:01:31.466 +03:00 [INF] Content root path: C:\Users\Mlknr\Desktop\staj\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-25 01:03:50.667 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-08-25 01:04:44.342 +03:00 [WRN] Başarısız giriş denemesi - Yanlış şifre: testadmin (ID: 3) - IP: ::1
+2025-08-25 01:04:44.346 +03:00 [WRN] Başarısız giriş denemesi - Yanlış şifre: testadmin (ID: 3) - IP: ::1
+2025-08-25 01:04:47.778 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 01:04:47.780 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
