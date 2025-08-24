@@ -1,0 +1,22 @@
+2025-08-25 00:07:18.371 +03:00 [WRN] Başarısız giriş denemesi - Kullanıcı bulunamadı: testadmin@gmail.com - IP: ::1
+2025-08-25 00:07:18.406 +03:00 [WRN] Başarısız giriş denemesi - Kullanıcı bulunamadı: testadmin@gmail.com - IP: ::1
+2025-08-25 00:09:39.310 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:09:39.312 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:13:04.817 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:13:04.832 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:34:20.862 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:34:20.882 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:45:54.325 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:45:54.336 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:55:00.487 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:55:00.496 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:55:18.923 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:55:18.926 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:57:04.483 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:57:04.487 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:57:44.310 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:57:44.312 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 00:58:15.755 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 00:58:15.757 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-08-25 01:01:06.234 +03:00 [INF] Application is shutting down...
+2025-08-25 01:01:06.304 +03:00 [INF] Uygulama kapatılıyor...

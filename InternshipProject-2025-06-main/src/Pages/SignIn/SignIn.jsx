@@ -27,12 +27,14 @@ const SignIn = () => {
       // Save user data to localStorage
       localStorage.setItem('user', JSON.stringify(response.user));
       localStorage.setItem('authToken', response.token);
-      
-      // Navbar'ı güncellemek için custom event dispatch et
       window.dispatchEvent(new Event('authChange'));
-      
       alert("Giriş başarılı!");
-      navigate('/profile'); // Redirect to profile page
+      // Eğer kullanıcı admin ise admin dashboarda yönlendir
+      if (response.user?.roles?.includes('Admin')) {
+        navigate('/admin');
+      } else {
+        navigate('/profile');
+      }
     } catch (error) {
       console.error("Login error:", error);
       setError(error.response?.data?.message || "Giriş başarısız. Lütfen bilgilerinizi kontrol edin.");

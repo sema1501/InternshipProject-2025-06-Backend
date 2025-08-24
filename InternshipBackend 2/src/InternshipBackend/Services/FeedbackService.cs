@@ -25,5 +25,13 @@ namespace InternshipBackend.Services
         {
             return await _context.Feedbacks.OrderByDescending(f => f.CreatedAt).ToListAsync();
         }
+
+        public async Task<List<Feedback>> GetFeedbacksByUserIdAsync(int userId)
+        {
+            return await _context.Feedbacks
+                .Where(f => f.UserId == userId)
+                .OrderByDescending(f => f.CreatedAt)
+                .ToListAsync();
+        }
     }
 }

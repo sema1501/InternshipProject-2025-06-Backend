@@ -9,6 +9,7 @@ import Profile from "./Pages/Profile/Profile";
 import PriceAlert from "./Pages/PriceAlert/PriceAlert";
 import Feedback from './Pages/Feedback/Feedback';
 import OrderBook from './Pages/OrderBook/OrderBook';
+import AdminDashboard from "./Pages/Admin/Admin";
 
 
 const App = () => {
@@ -21,6 +22,7 @@ const App = () => {
       <Route path="/profile" element={<Profile />} />
       <Route path="/price-alerts" element={<PriceAlert />} />
       <Route path="/orderbook" element={<OrderBook />} />
+      <Route path="/admin" element={<AdminDashboard />} />
       <Route path='/' element={<Home/>}/>
       <Route path='coin/:coinId' element={<Coin/>}/>
       <Route path="/feedback" element={<Feedback />} />

@@ -19,9 +19,9 @@ namespace InternshipBackend.Controllers
             _userService = userService;
         }
 
-        [HttpPost]
-        [AllowAnonymous]
-        public async Task<IActionResult> SubmitFeedback([FromBody] Feedback feedback)
+    [HttpPost]
+    [AllowAnonymous] // Hem login hem anonim kullanıcılar feedback gönderebilir
+    public async Task<IActionResult> SubmitFeedback([FromBody] Feedback feedback)
         {
             if (string.IsNullOrWhiteSpace(feedback.Message))
                 return BadRequest(new { message = "Feedback message is required." });
@@ -49,5 +49,23 @@ namespace InternshipBackend.Controllers
             var feedbacks = await _feedbackService.GetAllFeedbacksAsync();
             return Ok(feedbacks);
         }
+
+            // GET /api/users/{userId}/feedback
+            [HttpGet("/api/users/{userId}/feedback")]
+            [Authorize] // Auth required
+            public async Task<IActionResult> GetUserFeedbacks(int userId)
+            {
+                // Get logged-in user's id
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+                if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int loggedInUserId))
+                    return Unauthorized();
+
+                // Only allow user to see their own feedbacks
+                if (loggedInUserId != userId)
+                    return Forbid();
+
+                var feedbacks = await _feedbackService.GetFeedbacksByUserIdAsync(userId);
+                return Ok(feedbacks);
+            }
     }
 }
