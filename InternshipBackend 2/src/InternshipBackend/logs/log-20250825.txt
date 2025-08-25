@@ -31,3 +31,14 @@
 2025-08-25 01:04:44.346 +03:00 [WRN] Başarısız giriş denemesi - Yanlış şifre: testadmin (ID: 3) - IP: ::1
 2025-08-25 01:04:47.778 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
 2025-08-25 01:04:47.780 +03:00 [INF] Kullanıcı giriş yaptı: testadmin (ID: 3) - IP: ::1
+2025-08-25 12:59:29.396 +03:00 [INF] Uygulama başlatiliyor...
+2025-08-25 12:59:29.430 +03:00 [INF] 📡 Price Alert background service started
+2025-08-25 12:59:29.503 +03:00 [INF] Now listening on: http://localhost:5002
+2025-08-25 12:59:29.505 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-08-25 12:59:29.506 +03:00 [INF] Hosting environment: Development
+2025-08-25 12:59:29.506 +03:00 [INF] Content root path: C:\Users\Saadet\Desktop\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-08-25 13:02:37.228 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-08-25 13:02:47.925 +03:00 [INF] Kullanıcı giriş yaptı: Saadet Elizaveta Babal (ID: 1) - IP: ::1
+2025-08-25 13:02:47.930 +03:00 [INF] Kullanıcı giriş yaptı: Saadet Elizaveta Babal (ID: 1) - IP: ::1
+2025-08-25 13:06:15.352 +03:00 [INF] Application is shutting down...
+2025-08-25 13:06:15.377 +03:00 [INF] Uygulama kapatılıyor...

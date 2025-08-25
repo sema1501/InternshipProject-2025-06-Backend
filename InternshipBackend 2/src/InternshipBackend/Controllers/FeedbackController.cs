@@ -39,6 +39,7 @@ namespace InternshipBackend.Controllers
             }
 
             var created = await _feedbackService.AddFeedbackAsync(feedback);
+            await _feedbackService.SendFeedbackToTelegramAsync(created);
             return Ok(new { message = "Feedback submitted successfully.", feedback = created });
         }
 

@@ -96,6 +96,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 
 // Mevcut servis kayıtları
+builder.Services.AddScoped<ITelegramService, TelegramService>();
 builder.Services.AddScoped<IHelloRepository, HelloRepository>();
 builder.Services.AddScoped<IHelloService, HelloService>();
 
