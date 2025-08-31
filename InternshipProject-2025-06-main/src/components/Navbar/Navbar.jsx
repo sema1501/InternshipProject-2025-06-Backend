@@ -1,10 +1,18 @@
 import React, { useContext, useState, useEffect } from 'react'
+// Türkçe karakterler için güvenli base64 decode
+function b64DecodeUnicode(str) {
+  // atob ile base64 decode, sonra decodeURIComponent ile UTF-8 karakterleri düzelt
+  return decodeURIComponent(Array.prototype.map.call(atob(str), function(c) {
+    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+  }).join(''));
+}
 import './Navbar.css'
 import logo from '../../assets/roobit.svg'
 import { CoinContext } from '../../context/CoinContext'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
 import NotificationButton from '../NotificationButton'
+import CurrencyDropdown from './CurrencyDropdown'
 
 const Navbar = () => {
   const {setCurrency, currency} = useContext(CoinContext)
@@ -22,7 +30,7 @@ const Navbar = () => {
         setIsLoggedIn(true)
         // Token'dan kullanıcı bilgilerini al
         try {
-          const payload = JSON.parse(atob(token.split('.')[1]))
+          const payload = JSON.parse(b64DecodeUnicode(token.split('.')[1]))
           setUserProfile({
             name: payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] || payload.name || 'Kullanıcı',
             username: payload.username || 'user',
@@ -56,6 +64,12 @@ const Navbar = () => {
 
     window.addEventListener('storage', handleStorageChange)
     window.addEventListener('authChange', handleAuthChange)
+  // Türkçe karakterler için JWT payload decode
+  function b64DecodeUnicode(str) {
+    return decodeURIComponent(Array.prototype.map.call(atob(str), c =>
+      '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+    ).join(''));
+  }
 
     return () => {
       window.removeEventListener('storage', handleStorageChange)
@@ -64,23 +78,19 @@ const Navbar = () => {
   }, [])
   
   const currencyHandler = (event) => {
-    switch (event.target.value){
-      case "usd": {
-        setCurrency({name:"usd", symbol:"$"});
+    switch (event.target.value) {
+      case "usd":
+        setCurrency({name: "usd", symbol: "$"});
         break;
-      }
-      case "eur": {
-        setCurrency({name:"eur", symbol:"€"});
+      case "eur":
+        setCurrency({name: "eur", symbol: "€"});
         break;
-      }
-      case "try": {
-        setCurrency({name:"try", symbol:"₺"});
+      case "try":
+        setCurrency({name: "try", symbol: "₺"});
         break;
-      }
-      default: {
-        setCurrency({name:"try", symbol:"₺"});
+      default:
+        setCurrency({name: "try", symbol: "₺"});
         break;
-      }
     }
   }
 
@@ -135,15 +145,7 @@ const Navbar = () => {
       </ul>
       
       <div className="nav-right">
-        <select 
-          onChange={currencyHandler} 
-          className="currency-selector"
-          value={currency.name}
-        >
-          <option value="try">₺ TRY</option>
-          <option value="usd">$ USD</option>
-          <option value="eur">€ EUR</option>
-        </select>
+        <CurrencyDropdown />
         <button 
           className="theme-toggle" 
           onClick={toggleTheme}

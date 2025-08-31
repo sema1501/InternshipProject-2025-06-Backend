@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Swal from 'sweetalert2';
 import { Link, useNavigate } from "react-router-dom";
 import apiService from "../../services/apiService";
 import "./SignIn.css";
@@ -28,7 +29,17 @@ const SignIn = () => {
       localStorage.setItem('user', JSON.stringify(response.user));
       localStorage.setItem('authToken', response.token);
       window.dispatchEvent(new Event('authChange'));
-      alert("Giriş başarılı!");
+      Swal.fire({
+        title: 'Giriş Başarılı!',
+        text: 'Hoş geldiniz.',
+        icon: 'success',
+        showConfirmButton: false,
+        timer: 1800,
+        background: '#f6faff',
+        customClass: {
+          popup: 'swal2-soft-popup'
+        }
+      });
       // Eğer kullanıcı admin ise admin dashboarda yönlendir
       if (response.user?.roles?.includes('Admin')) {
         navigate('/admin');

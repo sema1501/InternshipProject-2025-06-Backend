@@ -1,0 +1,50 @@
+2025-09-01 00:15:46.169 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-01 00:15:46.223 +03:00 [INF] 📡 Price Alert background service started
+2025-09-01 00:15:46.393 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-01 00:15:46.395 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-01 00:15:46.396 +03:00 [INF] Hosting environment: Development
+2025-09-01 00:15:46.396 +03:00 [INF] Content root path: C:\Users\Mlknr\Desktop\31.08.clone\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-09-01 00:16:52.652 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-01 00:21:35.230 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:21:35.234 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:22:57.509 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:22:57.512 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:23:45.152 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:23:45.155 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:24:27.059 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:24:27.061 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:31:43.806 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:31:43.809 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:38:54.215 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-01 00:38:54.267 +03:00 [INF] 📡 Price Alert background service started
+2025-09-01 00:38:54.465 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-01 00:38:54.467 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-01 00:38:54.468 +03:00 [INF] Hosting environment: Development
+2025-09-01 00:38:54.469 +03:00 [INF] Content root path: C:\Users\Mlknr\Desktop\31.08.clone\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-09-01 00:39:22.121 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-01 00:39:36.402 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:39:36.404 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:41:32.597 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-01 00:41:32.679 +03:00 [INF] 📡 Price Alert background service started
+2025-09-01 00:41:32.818 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-01 00:41:32.820 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-01 00:41:32.822 +03:00 [INF] Hosting environment: Development
+2025-09-01 00:41:32.822 +03:00 [INF] Content root path: C:\Users\Mlknr\Desktop\31.08.clone\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-09-01 00:42:05.645 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-01 00:42:31.272 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:42:31.274 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:44:24.437 +03:00 [INF] Application is shutting down...
+2025-09-01 00:44:24.448 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-01 00:54:10.985 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-01 00:54:11.035 +03:00 [INF] 📡 Price Alert background service started
+2025-09-01 00:54:11.197 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-01 00:54:11.199 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-01 00:54:11.200 +03:00 [INF] Hosting environment: Development
+2025-09-01 00:54:11.201 +03:00 [INF] Content root path: C:\Users\Mlknr\Desktop\31.08.clone\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
+2025-09-01 00:55:15.103 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-01 00:55:39.705 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:55:39.708 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:57:06.612 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 00:57:06.614 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 01:10:59.761 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1
+2025-09-01 01:10:59.772 +03:00 [INF] Kullanıcı giriş yaptı: melike (ID: 2) - IP: ::1

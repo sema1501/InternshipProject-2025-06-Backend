@@ -74,16 +74,19 @@
     background: var(--bg-card);
     color: var(--text-primary);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 400;
     cursor: pointer;
     transition: all 0.3s ease;
     appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
     background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
     background-repeat: no-repeat;
-    background-position: right 0.7rem center;
+    background-position: right 2.5rem center;
     background-size: 1.2rem;
-    padding-right: 2.8rem;
-    min-width: 110px;
+    padding-right: 4rem;
+    font-family: inherit;
+    font-weight: 400;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 4px 20px var(--shadow);
@@ -118,11 +121,11 @@
 
 .navbar option {
     background-color: var(--bg-card);
-    color: var(--text-primary);
-    padding: 0.5rem;
-}
-
-.navbar button {
+        background-image: none;
+        background-repeat: unset;
+        background-position: unset;
+        background-size: unset;
+        padding-right: 1rem;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -135,8 +138,6 @@
     color: white;
     letter-spacing: 0.5px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px var(--shadow);
 }
 
 .navbar button:hover {
@@ -170,12 +171,14 @@
 }
 
 .theme-toggle-icon {
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
-}
-
-.theme-toggle:hover .theme-toggle-icon {
-    transform: rotate(20deg);
+    font-size: 1.3rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    transform: none;
 }
 
 /* Mobile responsiveness */
@@ -251,9 +254,10 @@
     padding: 0.6rem 1.2rem;
     border-radius: 8px;
     font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
+        background-position: right 1.5rem center;
+        background-size: 1.5rem;
+        padding-right: 3.5rem;
+        font-weight: 600;
 }
 
 .logout-btn:hover {
@@ -308,6 +312,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-family: Arial, Helvetica, "Segoe UI", "Noto Sans", sans-serif;
 }
 
 .dropdown-arrow {

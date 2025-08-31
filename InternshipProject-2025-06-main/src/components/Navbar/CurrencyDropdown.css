@@ -1,0 +1,64 @@
+.currency-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.currency-dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.currency-dropdown-btn:hover {
+  border-color: var(--text-accent);
+  background: var(--bg-secondary);
+}
+
+.currency-dropdown-arrow {
+  font-size: 1.2rem;
+  margin-left: 0.5rem;
+  transition: transform 0.2s;
+}
+
+.currency-dropdown-container[aria-expanded="true"] .currency-dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.currency-dropdown-list {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  min-width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  z-index: 100;
+  padding: 0.5rem 0;
+  margin: 0;
+  list-style: none;
+}
+
+.currency-dropdown-item {
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-primary);
+  transition: background 0.2s, color 0.2s;
+}
+
+.currency-dropdown-item:hover,
+.currency-dropdown-item.selected {
+  background: var(--bg-secondary);
+  color: var(--text-accent);
+}

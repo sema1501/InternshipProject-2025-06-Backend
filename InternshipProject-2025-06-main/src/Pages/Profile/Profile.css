@@ -45,6 +45,7 @@
 .info-value {
     flex: 1;
     color: var(--text-color);
+    font-family: Arial, Helvetica, "Segoe UI", "Noto Sans", sans-serif;
 }
 
 .roles-container {
