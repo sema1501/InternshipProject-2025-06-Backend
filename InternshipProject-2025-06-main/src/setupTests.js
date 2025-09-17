@@ -1,10 +1,43 @@
-ï»¿import '@testing-library/jest-dom';
-jest.mock('axios'); // tÃ¼m testler baÅŸlamadan axios'u mockla
-const origWarn = global.console.warn;
-global.console.warn = (...args) => {
-  const msg = String(args[0] || '');
-  if (msg.includes('React Router Future Flag Warning')) return;
-  if (msg.includes('v7_relativeSplatPath')) return;
-  if (msg.includes('v7_startTransition')) return;
-  origWarn(...args);
-};
+import "@testing-library/jest-dom";
+jest.mock("sweetalert2");
+
+// Orijinalleri sakla
+const realWarn = console.warn;
+const realError = console.error;
+
+let warnSpy;
+let errorSpy;
+
+beforeAll(() => {
+  // React Router future flag uyarýlarýný sustur
+  warnSpy = jest.spyOn(console, "warn").mockImplementation((...args) => {
+    const first = args[0];
+    if (typeof first === "string" && first.includes("React Router Future Flag Warning")) {
+      return;
+    }
+    realWarn(...args);
+  });
+
+  // jsdom CSS parse hatasýný (ve Swal ilgili stylesheet gürültüsünü) sustur
+  errorSpy = jest.spyOn(console, "error").mockImplementation((...args) => {
+    const first = args[0];
+
+    const isCssParseError =
+      (first instanceof Error && /Could not parse CSS stylesheet/i.test(first.message)) ||
+      (typeof first === "string" && /Could not parse CSS stylesheet/i.test(first));
+
+    const isSwalStylesheetNoise =
+      (typeof first === "string" && /sweetalert2/i.test(first) && /stylesheet/i.test(first)) ||
+      (first instanceof Error && /sweetalert2/i.test(first.stack || ""));
+
+    if (isCssParseError || isSwalStylesheetNoise) {
+      return;
+    }
+    realError(...args);
+  });
+});
+
+afterAll(() => {
+  if (warnSpy?.mockRestore) warnSpy.mockRestore();
+  if (errorSpy?.mockRestore) errorSpy.mockRestore();
+});
