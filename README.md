@@ -491,7 +491,3 @@ Admin paneli iÃ§in geliÅŸtirilen dashboard uÃ§ noktalarÄ± aÅŸaÄŸÄ±da listelenmiÅ
 ---
 
 **ğŸ¯ Happy Coding! ğŸ¯**
----
-
-## ?? SonarQube (GÖREV-1) — Docker ile çalıştırma
-... (az önce verdiğim metnin tamamı) ...
