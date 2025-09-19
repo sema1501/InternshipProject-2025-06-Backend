@@ -201,7 +201,7 @@ docker-compose up -d db
 
 ---
 
-## � Geliştirme Ayarları
+##   Geliştirme Ayarları
 
 ### **VS Code Settings (Workspace):**
 
@@ -436,7 +436,7 @@ InternshipProject-2025-06-Backend/
 
 ---
 
-## � Destek
+##   Destek
 
 Herhangi bir sorun yaşarsanız:
 
@@ -454,7 +454,7 @@ Bu proje MIT lisansı altında lisanslanmıştır.
 
 ---
 
-## � Deployment
+##   Deployment
 
 ### **Production Build:**
 ```bash
@@ -491,3 +491,206 @@ Admin paneli için geliştirilen dashboard uç noktaları aşağıda listelenmi�
 ---
 
 **🎯 Happy Coding! 🎯**
+Harika 👍 şimdi sana README.md’nin en altına eklemen için **tek parça kopyala-yapıştır hazır Markdown bloğu** veriyorum.
+
+Bunu **hiç değiştirmeden** al → README.md’nin en altına yapıştır → kaydet (`Ctrl+S`).
+
+---
+
+````markdown
+---
+
+# 🧩 SonarQube Kullanım Dokümantasyonu — Görev 1 & Görev 2
+
+Bu doküman, SonarQube’u **Docker** ile lokal ortamda kurup; **Backend (.NET)** ve **Frontend (React/JS)** kodlarını analiz etme adımlarını özetler. Aşağıdaki adımlar tamamlandığında SonarQube’de **Crypto Backend (.NET)** ve **Crypto Frontend (Web)** projeleri “**Passed**” olarak görünür.
+
+---
+
+## 1) Önkoşullar
+
+* **Docker Desktop 4+**
+* **.NET SDK 9.0+** → `dotnet --version`
+* **Node.js 18+ & npm 9+** → `node --version` / `npm --version`
+* **Git 2.30+** → `git --version`
+
+> Windows’ta Docker’a en az **2 GB RAM** ayrılmış olmalı.
+
+---
+
+## 2) SonarQube’u Docker ile Ayağa Kaldırma (Görev-1)
+
+`C:\Users\<kullanıcı>\sonarqube-local\docker-compose.yml` oluşturun (senin makinede `<kullanıcı>` = **lenovo**):
+
+```yaml
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    container_name: sonar-db
+    environment:
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: sonar
+      POSTGRES_DB: sonarqube
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: sonarqube
+    depends_on:
+      - db
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://db:5432/sonarqube
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: sonar
+
+volumes:
+  db_data:
+````
+
+Çalıştır:
+
+```powershell
+mkdir $env:USERPROFILE\sonarqube-local -Force | Out-Null
+cd $env:USERPROFILE\sonarqube-local
+docker compose up -d
+```
+
+Durum kontrol:
+
+```powershell
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+```
+
+Tarayıcıdan aç: **[http://localhost:9000](http://localhost:9000)**
+
+---
+
+## 3) İlk Giriş ve Token
+
+1. **Kullanıcı/Şifre:** `admin / admin` → ilk girişte şifreyi değiştir.
+2. Sağ üst → **My Account → Security → Generate Tokens** → bir **token** üret.
+3. Token’ı dosyaya kaydet:
+
+```powershell
+Set-Content "$env:USERPROFILE\sonarqube-local\token.txt" "<BURAYA_OLUŞAN_TOKEN>" -NoNewline -Encoding utf8
+```
+
+---
+
+## 4) Backend (.NET) Analizi (Görev-2/1)
+
+```powershell
+dotnet tool update --global dotnet-sonarscanner
+$TOKEN = Get-Content "$env:USERPROFILE\sonarqube-local\token.txt" -Raw
+cd "C:\Users\lenovo\Desktop\InternshipProject-2025-06-Backend\InternshipBackend 2"
+
+dotnet sonarscanner begin /k:"crypto-backend" /d:sonar.host.url="http://localhost:9000" /d:sonar.token="$TOKEN"
+dotnet build .\src\InternshipBackend\InternshipBackend.csproj -c Release
+dotnet sonarscanner end /d:sonar.token="$TOKEN"
+```
+
+Sonuç: SonarQube UI’da **Crypto Backend (.NET)** projesi oluşur.
+
+---
+
+## 5) Frontend (React/JS) Analizi (Görev-2/2)
+
+### Seçenek A — SonarScanner CLI
+
+```powershell
+choco install sonarscanner-cli -y
+$TOKEN = Get-Content "$env:USERPROFILE\sonarqube-local\token.txt" -Raw
+cd "C:\Users\lenovo\Desktop\InternshipProject-2025-06-Backend\InternshipProject-2025-06-main"
+
+sonar-scanner `
+  -D"sonar.projectKey=crypto-frontend" `
+  -D"sonar.sources=src" `
+  -D"sonar.host.url=http://localhost:9000" `
+  -D"sonar.token=$TOKEN"
+```
+
+### Seçenek B — dotnet-sonarscanner içindeki `sonar-scanner.bat`
+
+```powershell
+$TOKEN = Get-Content "$env:USERPROFILE\sonarqube-local\token.txt" -Raw
+$cli = (Get-ChildItem "$HOME\.dotnet\tools\.store" -Recurse -Filter sonar-scanner.bat | Select-Object -First 1 -Expand FullName)
+cd "C:\Users\lenovo\Desktop\InternshipProject-2025-06-Backend\InternshipProject-2025-06-main"
+& $cli -D"sonar.projectKey=crypto-frontend" -D"sonar.sources=src" -D"sonar.host.url=http://localhost:9000" -D"sonar.token=$TOKEN"
+```
+
+Sonuç: SonarQube UI’da **Crypto Frontend (Web)** projesi oluşur.
+
+---
+
+## 6) Sonuçların Görüntülenmesi
+
+[http://localhost:9000/projects](http://localhost:9000/projects) → iki proje görünür:
+
+* **Crypto Backend (.NET)**
+* **Crypto Frontend (Web)**
+
+“Quality Gate: **Passed**” görünür.
+
+---
+
+## 7) Servisleri Yönetme
+
+```powershell
+# Başlatma
+cd $env:USERPROFILE\sonarqube-local ; docker compose up -d
+
+# Durdurma
+cd $env:USERPROFILE\sonarqube-local ; docker compose down
+
+# Loglar
+docker logs sonarqube -f
+docker logs sonar-db -f
+
+# Yeniden başlatma
+docker restart sonarqube
+```
+
+> Windows yeniden başlarsa: `docker start sonar-db sonarqube`
+
+---
+
+## 8) README’ye Ekleme ve GitHub’a Gönderme
+
+```powershell
+cd "C:\Users\lenovo\Desktop\InternshipProject-2025-06-Backend"
+git add README.md
+git commit -m "docs: SonarQube Görev 1 & 2 kullanım dokümantasyonu eklendi"
+git push
+```
+
+---
+
+## 9) Sorun Giderme
+
+* **`sonarqube` “unhealthy”** ama UI açılıyor → healthcheck gecikmesi, birkaç dk bekle.
+* **9000 portu dolu** → `netstat -ano | findstr :9000` ile kontrol et.
+* **Bellek yetersiz** → Docker Desktop → Resources → RAM ≥ 2 GB.
+* **Frontend analiz “sources not found”** → `-D"sonar.sources=src"` doğru mu bak.
+* **Backend build hatası** → Önce `dotnet build` ile derleyip hatayı çöz.
+
+---
+
+### Görevlerin Durumu
+
+* **Görev-1 (Docker ile SonarQube kurulum):** ✅
+* **Görev-2 (Backend & Frontend analizi):** ✅
+  → Sonuçlar SonarQube UI’da **Passed**.
+
+---
+
+```
+
+---
+
+👉 Şimdi bunu README.md’nin en altına yapıştır, kaydet.  
+Bitirince bana haber ver, sana hemen `git add/commit/push` komutlarını verdireyim 🚀
+```
+
