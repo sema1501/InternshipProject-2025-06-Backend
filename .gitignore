@@ -64,3 +64,8 @@ Migrations/
 # Temporary files
 *.tmp
 *.temp
+
+# Ignore SonarQube and logs
+.sonarqube/
+*.bak*
+*.log
