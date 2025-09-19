@@ -493,7 +493,6 @@ Admin paneli için geliştirilen dashboard uç noktaları aşağıda listelenmi�
 **🎯 Happy Coding! 🎯**
 ---
 
-````markdown
 ---
 
 # 🧩 SonarQube Kullanım Dokümantasyonu — Görev 1 & Görev 2
@@ -685,8 +684,5 @@ git push
 ```
 
 ---
-
-👉 Şimdi bunu README.md’nin en altına yapıştır, kaydet.  
-Bitirince bana haber ver, sana hemen `git add/commit/push` komutlarını verdireyim 🚀
 ```
 
