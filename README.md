@@ -490,9 +490,6 @@ Admin paneli için geliştirilen dashboard uç noktaları aşağıda listelenmi�
 
 ---
 
-**🎯 Happy Coding! 🎯**
----
-
 ---
 
 # 🧩 SonarQube Kullanım Dokümantasyonu — Görev 1 & Görev 2
@@ -679,6 +676,8 @@ git push
 * **Görev-2 (Backend & Frontend analizi):** ✅
   → Sonuçlar SonarQube UI’da **Passed**.
 
+---
+**🎯 Happy Coding! 🎯**
 ---
 
 
