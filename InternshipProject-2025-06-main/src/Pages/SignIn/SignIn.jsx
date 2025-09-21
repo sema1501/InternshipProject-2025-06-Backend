@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import Swal from 'sweetalert2';
 import { Link, useNavigate } from "react-router-dom";
 import apiService from "../../services/apiService";
@@ -40,7 +40,7 @@ const SignIn = () => {
           popup: 'swal2-soft-popup'
         }
       });
-      // Eğer kullanıcı admin ise admin dashboarda yönlendir
+      // EÄŸer kullanıcı admin ise admin dashboarda yönlendir
       if (response.user?.roles?.includes('Admin')) {
         navigate('/admin');
       } else {
@@ -48,7 +48,7 @@ const SignIn = () => {
       }
     } catch (error) {
       console.error("Login error:", error);
-      setError(error.response?.data?.message || "Giriş başarısız. Lütfen bilgilerinizi kontrol edin.");
+      setError(error.response?.data?.message || "Giriş başarısız. LĞ¼tfen bilgilerinizi kontrol edin.");
     } finally {
       setLoading(false);
     }
@@ -59,7 +59,7 @@ const SignIn = () => {
       <div className="auth-card">
         <div className="auth-header">
           <h2>Giriş Yap</h2>
-          <p>Hesabınıza giriş yapın</p>
+          <p>Hesabınıza Giriş yapın</p>
         </div>
         
         <form onSubmit={handleSubmit} className="auth-form">
@@ -80,7 +80,7 @@ const SignIn = () => {
             <input
               type="email"
               name="email"
-              placeholder="� E-posta"
+              placeholder="ï¿½ E-posta"
               value={formData.email}
               onChange={handleChange}
               required
@@ -92,7 +92,7 @@ const SignIn = () => {
             <input
               type={showPassword ? "text" : "password"}
               name="password"
-              placeholder="🔒 Şifre"
+              placeholder="ğŸ”’ Åifre"
               value={formData.password}
               onChange={handleChange}
               required
@@ -104,7 +104,7 @@ const SignIn = () => {
               onClick={() => setShowPassword(!showPassword)}
               disabled={loading}
             >
-              {showPassword ? "👁️" : "👁️‍🗨️"}
+              {showPassword ? "ğŸ‘ï¸" : "ğŸ‘ï¸â€ğŸ—¨ï¸"}
             </button>
           </div>
 
@@ -119,7 +119,7 @@ const SignIn = () => {
               Beni Hatırla
             </label>
             <Link to="/forgot-password" className="forgot-password">
-              Şifremi Unuttum
+              Åifremi Unuttum
             </Link>
           </div>
 
@@ -137,3 +137,4 @@ const SignIn = () => {
 };
 
 export default SignIn;
+

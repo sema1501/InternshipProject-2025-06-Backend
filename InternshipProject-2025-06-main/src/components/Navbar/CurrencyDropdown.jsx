@@ -1,11 +1,11 @@
-import React, { useContext, useState } from 'react';
+﻿import React, { useContext, useState } from 'react';
 import { CoinContext } from '../../context/CoinContext';
 import './CurrencyDropdown.css';
 
 const options = [
-  { value: 'try', label: '₺ TRY' },
+  { value: 'try', label: 'â‚º TRY' },
   { value: 'usd', label: '$ USD' },
-  { value: 'eur', label: '€ EUR' }
+  { value: 'eur', label: 'â‚¬ EUR' }
 ];
 
 const CurrencyDropdown = () => {
@@ -25,8 +25,8 @@ const CurrencyDropdown = () => {
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span>{options.find(o => o.value === currency.name)?.label || '₺ TRY'}</span>
-        <span className="currency-dropdown-arrow">▼</span>
+        <span>{options.find(o => o.value === currency.name)?.label || 'â‚º TRY'}</span>
+        <span className="currency-dropdown-arrow">â–¼</span>
       </button>
       {open && (
         <ul className="currency-dropdown-list" role="listbox">
@@ -48,3 +48,4 @@ const CurrencyDropdown = () => {
 };
 
 export default CurrencyDropdown;
+

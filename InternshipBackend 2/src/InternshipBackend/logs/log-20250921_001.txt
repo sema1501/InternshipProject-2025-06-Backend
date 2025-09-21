@@ -126,3 +126,1177 @@ System.Threading.Tasks.TaskCanceledException: A task was canceled.
    at PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 75
    at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
 2025-09-21 14:20:04.044 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 16:59:55.327 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 16:59:55.388 +03:00 [ERR] Hosting failed to start
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+2025-09-21 16:59:55.403 +03:00 [FTL] Uygulama beklenmedik bir hatayla sonlandi
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Program.cs:line 227
+2025-09-21 16:59:55.430 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 17:01:08.550 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 17:01:08.607 +03:00 [INF] 📡 Price Alert background service started (poll 10s)
+2025-09-21 17:01:08.750 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-21 17:01:08.751 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-21 17:01:08.752 +03:00 [INF] Hosting environment: Development
+2025-09-21 17:01:08.753 +03:00 [INF] Content root path: C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend
+2025-09-21 17:03:07.859 +03:00 [INF] Application is shutting down...
+2025-09-21 17:03:07.883 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 17:03:13.998 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 17:03:14.056 +03:00 [INF] 📡 Price Alert background service started (poll 10s)
+2025-09-21 17:03:14.170 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-21 17:03:14.174 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-21 17:03:14.175 +03:00 [INF] Hosting environment: Development
+2025-09-21 17:03:14.176 +03:00 [INF] Content root path: C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend
+2025-09-21 17:03:47.520 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-21 17:13:21.691 +03:00 [INF] Application is shutting down...
+2025-09-21 17:13:21.702 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 17:13:27.988 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 17:13:28.058 +03:00 [INF] 📡 Price Alert background service started (poll 10s)
+2025-09-21 17:13:28.180 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:13:28.184 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-21 17:13:28.185 +03:00 [INF]    Current price = 58722
+2025-09-21 17:13:28.188 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-21 17:13:28.190 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:13:28.191 +03:00 [INF] Hosting environment: Development
+2025-09-21 17:13:28.192 +03:00 [INF] Content root path: C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend
+2025-09-21 17:13:38.274 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:13:38.279 +03:00 [INF]    Current price = 68317
+2025-09-21 17:13:38.280 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:13:48.303 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:13:48.307 +03:00 [INF]    Current price = 64345
+2025-09-21 17:13:48.309 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:13:58.318 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:13:58.320 +03:00 [INF]    Current price = 54482
+2025-09-21 17:13:58.322 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:14:08.337 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:14:08.343 +03:00 [INF]    Current price = 56858
+2025-09-21 17:14:08.344 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:14:11.818 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-21 17:14:18.372 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:14:18.376 +03:00 [INF]    Current price = 57610
+2025-09-21 17:14:18.377 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:14:18.377 +03:00 [INF] 🔎 Checking alert 2 bitcoin type=ABOVE thr=5.000000
+2025-09-21 17:14:18.378 +03:00 [INF]    Current price = 65479
+2025-09-21 17:14:18.379 +03:00 [INF]    shouldTrigger = true
+2025-09-21 17:14:18.394 +03:00 [INF] Start processing HTTP request POST https://api.telegram.org/bot8067247804:AAEuArndzHKJpfwcagx2FZYhcJ1bJ2NH1hQ/sendMessage
+2025-09-21 17:14:18.399 +03:00 [INF] Sending HTTP request POST https://api.telegram.org/bot8067247804:AAEuArndzHKJpfwcagx2FZYhcJ1bJ2NH1hQ/sendMessage
+2025-09-21 17:14:18.694 +03:00 [INF] Received HTTP response headers after 289.724ms - 200
+2025-09-21 17:14:18.706 +03:00 [INF] End processing HTTP request after 314.0691ms - 200
+2025-09-21 17:14:18.710 +03:00 [INF] 📲 Telegram notification sent for alert 2 (bitcoin)
+2025-09-21 17:14:28.753 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:14:28.758 +03:00 [INF]    Current price = 58188
+2025-09-21 17:14:28.760 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:14:28.761 +03:00 [INF] 🔎 Checking alert 3 bitcoin type=BELOW thr=1000000.000000
+2025-09-21 17:14:28.762 +03:00 [INF]    Current price = 60906
+2025-09-21 17:14:28.762 +03:00 [INF]    shouldTrigger = true
+2025-09-21 17:14:28.763 +03:00 [INF] Start processing HTTP request POST https://api.telegram.org/bot8067247804:AAEuArndzHKJpfwcagx2FZYhcJ1bJ2NH1hQ/sendMessage
+2025-09-21 17:14:28.764 +03:00 [INF] Sending HTTP request POST https://api.telegram.org/bot8067247804:AAEuArndzHKJpfwcagx2FZYhcJ1bJ2NH1hQ/sendMessage
+2025-09-21 17:14:28.855 +03:00 [INF] Received HTTP response headers after 89.4464ms - 200
+2025-09-21 17:14:28.857 +03:00 [INF] End processing HTTP request after 94.0921ms - 200
+2025-09-21 17:14:28.859 +03:00 [INF] 📲 Telegram notification sent for alert 3 (bitcoin)
+2025-09-21 17:14:38.883 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:14:38.886 +03:00 [INF]    Current price = 63702
+2025-09-21 17:14:38.888 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:14:48.906 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:14:48.912 +03:00 [INF]    Current price = 60268
+2025-09-21 17:14:48.914 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:14:58.925 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:14:58.928 +03:00 [INF]    Current price = 52081
+2025-09-21 17:14:58.929 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:15:08.948 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:15:08.950 +03:00 [INF]    Current price = 61592
+2025-09-21 17:15:08.951 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:15:18.966 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:15:18.968 +03:00 [INF]    Current price = 54393
+2025-09-21 17:15:18.970 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:15:28.984 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:15:28.989 +03:00 [INF]    Current price = 58534
+2025-09-21 17:15:28.991 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:15:39.012 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:15:39.014 +03:00 [INF]    Current price = 52958
+2025-09-21 17:15:39.015 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:15:49.023 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:15:49.024 +03:00 [INF]    Current price = 62672
+2025-09-21 17:15:49.025 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:15:59.052 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:15:59.054 +03:00 [INF]    Current price = 55776
+2025-09-21 17:15:59.055 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:16:09.065 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:16:09.067 +03:00 [INF]    Current price = 65021
+2025-09-21 17:16:09.068 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:16:19.085 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:16:19.088 +03:00 [INF]    Current price = 52463
+2025-09-21 17:16:19.089 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:16:29.105 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:16:29.108 +03:00 [INF]    Current price = 67715
+2025-09-21 17:16:29.109 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:16:39.124 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:16:39.130 +03:00 [INF]    Current price = 56328
+2025-09-21 17:16:39.134 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:16:49.153 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:16:49.161 +03:00 [INF]    Current price = 52848
+2025-09-21 17:16:49.163 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:16:59.185 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:16:59.195 +03:00 [INF]    Current price = 50646
+2025-09-21 17:16:59.199 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:17:09.208 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:17:09.210 +03:00 [INF]    Current price = 53175
+2025-09-21 17:17:09.211 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:17:19.223 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:17:19.224 +03:00 [INF]    Current price = 62404
+2025-09-21 17:17:19.225 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:17:29.233 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:17:29.237 +03:00 [INF]    Current price = 50665
+2025-09-21 17:17:29.237 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:17:39.239 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:17:39.243 +03:00 [INF]    Current price = 57062
+2025-09-21 17:17:39.246 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:17:49.255 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:17:49.257 +03:00 [INF]    Current price = 55876
+2025-09-21 17:17:49.258 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:17:59.264 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:17:59.269 +03:00 [INF]    Current price = 53960
+2025-09-21 17:17:59.269 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:18:09.293 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:18:09.297 +03:00 [INF]    Current price = 69844
+2025-09-21 17:18:09.299 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:18:19.307 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:18:19.312 +03:00 [INF]    Current price = 53896
+2025-09-21 17:18:19.315 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:18:29.325 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:18:29.327 +03:00 [INF]    Current price = 53343
+2025-09-21 17:18:29.329 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:18:39.350 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:18:39.354 +03:00 [INF]    Current price = 62227
+2025-09-21 17:18:39.357 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:18:49.369 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:18:49.374 +03:00 [INF]    Current price = 53333
+2025-09-21 17:18:49.374 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:18:59.392 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:18:59.396 +03:00 [INF]    Current price = 62364
+2025-09-21 17:18:59.398 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:19:09.417 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:19:09.422 +03:00 [INF]    Current price = 58626
+2025-09-21 17:19:09.424 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:19:19.435 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:19:19.444 +03:00 [INF]    Current price = 51953
+2025-09-21 17:19:19.447 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:19:29.459 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:19:29.462 +03:00 [INF]    Current price = 51467
+2025-09-21 17:19:29.463 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:19:39.469 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:19:39.472 +03:00 [INF]    Current price = 66458
+2025-09-21 17:19:39.473 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:19:49.484 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:19:49.495 +03:00 [INF]    Current price = 66453
+2025-09-21 17:19:49.500 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:19:59.515 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:19:59.524 +03:00 [INF]    Current price = 62238
+2025-09-21 17:19:59.531 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:20:09.554 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:20:09.556 +03:00 [INF]    Current price = 67175
+2025-09-21 17:20:09.557 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:20:19.577 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:20:19.579 +03:00 [INF]    Current price = 61597
+2025-09-21 17:20:19.580 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:20:29.592 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:20:29.594 +03:00 [INF]    Current price = 58692
+2025-09-21 17:20:29.595 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:20:39.611 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:20:39.613 +03:00 [INF]    Current price = 54914
+2025-09-21 17:20:39.614 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:20:49.623 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:20:49.627 +03:00 [INF]    Current price = 56108
+2025-09-21 17:20:49.629 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:20:59.647 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:20:59.652 +03:00 [INF]    Current price = 62689
+2025-09-21 17:20:59.653 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:21:09.667 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:21:09.670 +03:00 [INF]    Current price = 59423
+2025-09-21 17:21:09.671 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:21:19.689 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:21:19.692 +03:00 [INF]    Current price = 55640
+2025-09-21 17:21:19.693 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:21:29.709 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:21:29.714 +03:00 [INF]    Current price = 53380
+2025-09-21 17:21:29.716 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:21:39.733 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:21:39.738 +03:00 [INF]    Current price = 59858
+2025-09-21 17:21:39.740 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:21:49.766 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:21:49.773 +03:00 [INF]    Current price = 61919
+2025-09-21 17:21:49.776 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:21:59.789 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:21:59.794 +03:00 [INF]    Current price = 66002
+2025-09-21 17:21:59.795 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:22:09.807 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:22:09.810 +03:00 [INF]    Current price = 61153
+2025-09-21 17:22:09.810 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:22:19.821 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:22:19.825 +03:00 [INF]    Current price = 58918
+2025-09-21 17:22:19.828 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:22:29.834 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:22:29.836 +03:00 [INF]    Current price = 56534
+2025-09-21 17:22:29.837 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:22:39.853 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:22:39.855 +03:00 [INF]    Current price = 59159
+2025-09-21 17:22:39.856 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:22:49.865 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:22:49.868 +03:00 [INF]    Current price = 66465
+2025-09-21 17:22:49.870 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:22:59.878 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:22:59.881 +03:00 [INF]    Current price = 65779
+2025-09-21 17:22:59.881 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:23:09.899 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:23:09.901 +03:00 [INF]    Current price = 58644
+2025-09-21 17:23:09.903 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:23:19.919 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:23:19.921 +03:00 [INF]    Current price = 55549
+2025-09-21 17:23:19.921 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:23:29.929 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:23:29.931 +03:00 [INF]    Current price = 53135
+2025-09-21 17:23:29.932 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:23:39.942 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:23:39.943 +03:00 [INF]    Current price = 63401
+2025-09-21 17:23:39.944 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:23:49.961 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:23:49.966 +03:00 [INF]    Current price = 69514
+2025-09-21 17:23:49.967 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:23:59.976 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:24:00.079 +03:00 [INF]    Current price = 63230
+2025-09-21 17:24:00.080 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:24:10.087 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:24:10.089 +03:00 [INF]    Current price = 51368
+2025-09-21 17:24:10.091 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:24:20.107 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:24:20.110 +03:00 [INF]    Current price = 69313
+2025-09-21 17:24:20.112 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:24:30.119 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:24:30.123 +03:00 [INF]    Current price = 65974
+2025-09-21 17:24:30.124 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:24:40.134 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:24:40.136 +03:00 [INF]    Current price = 50993
+2025-09-21 17:24:40.137 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:24:50.149 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:24:50.153 +03:00 [INF]    Current price = 50475
+2025-09-21 17:24:50.155 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:25:00.167 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:25:00.168 +03:00 [INF]    Current price = 62346
+2025-09-21 17:25:00.169 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:25:10.187 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:25:10.190 +03:00 [INF]    Current price = 67487
+2025-09-21 17:25:10.191 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:25:20.202 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:25:20.210 +03:00 [INF]    Current price = 53735
+2025-09-21 17:25:20.214 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:25:30.220 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:25:30.227 +03:00 [INF]    Current price = 53001
+2025-09-21 17:25:30.232 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:25:40.240 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:25:40.241 +03:00 [INF]    Current price = 50566
+2025-09-21 17:25:40.243 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:25:50.250 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:25:50.252 +03:00 [INF]    Current price = 53400
+2025-09-21 17:25:50.253 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:26:00.259 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:26:00.262 +03:00 [INF]    Current price = 69308
+2025-09-21 17:26:00.263 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:26:10.276 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:26:10.278 +03:00 [INF]    Current price = 57357
+2025-09-21 17:26:10.279 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:26:20.284 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:26:20.287 +03:00 [INF]    Current price = 53465
+2025-09-21 17:26:20.289 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:26:30.304 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:26:30.309 +03:00 [INF]    Current price = 54021
+2025-09-21 17:26:30.310 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:26:40.319 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:26:40.322 +03:00 [INF]    Current price = 52753
+2025-09-21 17:26:40.324 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:26:50.339 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:26:50.343 +03:00 [INF]    Current price = 54422
+2025-09-21 17:26:50.344 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:27:00.364 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:27:00.371 +03:00 [INF]    Current price = 62642
+2025-09-21 17:27:00.375 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:27:10.394 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:27:10.404 +03:00 [INF]    Current price = 65467
+2025-09-21 17:27:10.407 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:27:20.420 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:27:20.426 +03:00 [INF]    Current price = 62772
+2025-09-21 17:27:20.429 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:27:30.437 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 17:27:30.446 +03:00 [INF]    Current price = 67257
+2025-09-21 17:27:30.448 +03:00 [INF]    shouldTrigger = false
+2025-09-21 17:27:38.832 +03:00 [INF] Application is shutting down...
+2025-09-21 17:27:38.841 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 19:52:19.774 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 19:52:19.834 +03:00 [INF] 📡 Price Alert background service started (poll 10s)
+2025-09-21 19:52:19.947 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:52:19.955 +03:00 [INF]    Current price = 62000
+2025-09-21 19:52:19.956 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:52:19.968 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-21 19:52:19.970 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-21 19:52:19.971 +03:00 [INF] Hosting environment: Development
+2025-09-21 19:52:19.971 +03:00 [INF] Content root path: C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend
+2025-09-21 19:52:30.044 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:52:30.049 +03:00 [INF]    Current price = 62000
+2025-09-21 19:52:30.052 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:52:40.070 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:52:40.073 +03:00 [INF]    Current price = 62000
+2025-09-21 19:52:40.075 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:52:50.084 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:52:50.088 +03:00 [INF]    Current price = 62000
+2025-09-21 19:52:50.089 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:53:00.106 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:53:00.108 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:00.110 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:53:08.288 +03:00 [WRN] Failed to determine the https port for redirect.
+2025-09-21 19:53:10.155 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:53:10.158 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:10.159 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:53:10.160 +03:00 [INF] 🔎 Checking alert 4 bitcoin type=ABOVE thr=5.000000
+2025-09-21 19:53:10.162 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:10.164 +03:00 [INF]    shouldTrigger = true
+2025-09-21 19:53:10.175 +03:00 [INF] Start processing HTTP request POST https://api.telegram.org/bot8067247804:AAEuArndzHKJpfwcagx2FZYhcJ1bJ2NH1hQ/sendMessage
+2025-09-21 19:53:10.181 +03:00 [INF] Sending HTTP request POST https://api.telegram.org/bot8067247804:AAEuArndzHKJpfwcagx2FZYhcJ1bJ2NH1hQ/sendMessage
+2025-09-21 19:53:10.795 +03:00 [INF] Received HTTP response headers after 604.2256ms - 200
+2025-09-21 19:53:10.813 +03:00 [INF] End processing HTTP request after 640.698ms - 200
+2025-09-21 19:53:10.817 +03:00 [INF] 📲 Telegram notification sent for alert 4 (bitcoin)
+2025-09-21 19:53:20.853 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:53:20.856 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:20.856 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:53:30.875 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:53:30.878 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:30.879 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:53:40.885 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:53:40.887 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:40.888 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:53:50.898 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:53:50.900 +03:00 [INF]    Current price = 62000
+2025-09-21 19:53:50.901 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:54:00.918 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:54:00.921 +03:00 [INF]    Current price = 62000
+2025-09-21 19:54:00.922 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:54:10.933 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:54:10.938 +03:00 [INF]    Current price = 62000
+2025-09-21 19:54:10.939 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:54:20.955 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:54:20.958 +03:00 [INF]    Current price = 62000
+2025-09-21 19:54:20.959 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:54:30.972 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:54:30.975 +03:00 [INF]    Current price = 62000
+2025-09-21 19:54:30.976 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:54:41.000 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:54:41.007 +03:00 [INF]    Current price = 62000
+2025-09-21 19:54:41.013 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:54:51.024 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:54:51.026 +03:00 [INF]    Current price = 62000
+2025-09-21 19:54:51.026 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:55:01.033 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:55:01.036 +03:00 [INF]    Current price = 62000
+2025-09-21 19:55:01.037 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:55:11.051 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:55:11.054 +03:00 [INF]    Current price = 62000
+2025-09-21 19:55:11.055 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:55:21.074 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:55:21.077 +03:00 [INF]    Current price = 62000
+2025-09-21 19:55:21.078 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:55:31.088 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:55:31.092 +03:00 [INF]    Current price = 62000
+2025-09-21 19:55:31.092 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:55:41.101 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:55:41.104 +03:00 [INF]    Current price = 62000
+2025-09-21 19:55:41.105 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:55:51.126 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:55:51.132 +03:00 [INF]    Current price = 62000
+2025-09-21 19:55:51.133 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:56:01.150 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:56:01.154 +03:00 [INF]    Current price = 62000
+2025-09-21 19:56:01.155 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:56:11.178 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:56:11.183 +03:00 [INF]    Current price = 62000
+2025-09-21 19:56:11.185 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:56:21.198 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:56:21.201 +03:00 [INF]    Current price = 62000
+2025-09-21 19:56:21.202 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:56:31.211 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:56:31.214 +03:00 [INF]    Current price = 62000
+2025-09-21 19:56:31.215 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:56:41.230 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:56:41.233 +03:00 [INF]    Current price = 62000
+2025-09-21 19:56:41.234 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:56:51.247 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:56:51.250 +03:00 [INF]    Current price = 62000
+2025-09-21 19:56:51.251 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:57:01.262 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:57:01.265 +03:00 [INF]    Current price = 62000
+2025-09-21 19:57:01.265 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:57:11.279 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:57:11.282 +03:00 [INF]    Current price = 62000
+2025-09-21 19:57:11.283 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:57:21.297 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:57:21.301 +03:00 [INF]    Current price = 62000
+2025-09-21 19:57:21.301 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:57:31.312 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:57:31.315 +03:00 [INF]    Current price = 62000
+2025-09-21 19:57:31.315 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:57:41.323 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:57:41.325 +03:00 [INF]    Current price = 62000
+2025-09-21 19:57:41.326 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:57:51.345 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:57:51.349 +03:00 [INF]    Current price = 62000
+2025-09-21 19:57:51.350 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:58:01.364 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:58:01.368 +03:00 [INF]    Current price = 62000
+2025-09-21 19:58:01.369 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:58:11.379 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:58:11.383 +03:00 [INF]    Current price = 62000
+2025-09-21 19:58:11.384 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:58:21.403 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:58:21.411 +03:00 [INF]    Current price = 62000
+2025-09-21 19:58:21.412 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:58:31.428 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:58:31.434 +03:00 [INF]    Current price = 62000
+2025-09-21 19:58:31.435 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:58:41.454 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:58:41.460 +03:00 [INF]    Current price = 62000
+2025-09-21 19:58:41.461 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:58:51.473 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:58:51.479 +03:00 [INF]    Current price = 62000
+2025-09-21 19:58:51.479 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:59:01.494 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:59:01.496 +03:00 [INF]    Current price = 62000
+2025-09-21 19:59:01.497 +03:00 [INF]    shouldTrigger = false
+2025-09-21 19:59:56.670 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 19:59:56.672 +03:00 [INF]    Current price = 62000
+2025-09-21 19:59:56.673 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:00:06.693 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:00:06.694 +03:00 [INF]    Current price = 62000
+2025-09-21 20:00:06.695 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:00:16.700 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:00:16.704 +03:00 [INF]    Current price = 62000
+2025-09-21 20:00:16.705 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:00:26.710 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:00:26.713 +03:00 [INF]    Current price = 62000
+2025-09-21 20:00:26.714 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:00:36.726 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:00:36.730 +03:00 [INF]    Current price = 62000
+2025-09-21 20:00:36.731 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:00:46.748 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:00:46.752 +03:00 [INF]    Current price = 62000
+2025-09-21 20:00:46.753 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:00:56.761 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:00:56.765 +03:00 [INF]    Current price = 62000
+2025-09-21 20:00:56.766 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:01:06.772 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:01:06.776 +03:00 [INF]    Current price = 62000
+2025-09-21 20:01:06.778 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:01:16.795 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:01:16.799 +03:00 [INF]    Current price = 62000
+2025-09-21 20:01:16.800 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:01:26.805 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:01:26.807 +03:00 [INF]    Current price = 62000
+2025-09-21 20:01:26.808 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:01:36.822 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:01:36.826 +03:00 [INF]    Current price = 62000
+2025-09-21 20:01:36.827 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:01:46.838 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:01:46.841 +03:00 [INF]    Current price = 62000
+2025-09-21 20:01:46.842 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:01:56.856 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:01:56.861 +03:00 [INF]    Current price = 62000
+2025-09-21 20:01:56.862 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:02:06.872 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:02:06.874 +03:00 [INF]    Current price = 62000
+2025-09-21 20:02:06.875 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:02:16.882 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:02:16.885 +03:00 [INF]    Current price = 62000
+2025-09-21 20:02:16.887 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:02:26.901 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:02:26.903 +03:00 [INF]    Current price = 62000
+2025-09-21 20:02:26.905 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:02:36.920 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:02:36.925 +03:00 [INF]    Current price = 62000
+2025-09-21 20:02:36.926 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:02:46.939 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:02:46.944 +03:00 [INF]    Current price = 62000
+2025-09-21 20:02:46.945 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:02:56.958 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:02:56.962 +03:00 [INF]    Current price = 62000
+2025-09-21 20:02:56.963 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:03:06.969 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:03:06.972 +03:00 [INF]    Current price = 62000
+2025-09-21 20:03:06.974 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:03:16.987 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:03:16.994 +03:00 [INF]    Current price = 62000
+2025-09-21 20:03:16.995 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:03:27.006 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:03:27.011 +03:00 [INF]    Current price = 62000
+2025-09-21 20:03:27.011 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:03:37.024 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:03:37.030 +03:00 [INF]    Current price = 62000
+2025-09-21 20:03:37.030 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:03:47.047 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:03:47.053 +03:00 [INF]    Current price = 62000
+2025-09-21 20:03:47.054 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:03:57.074 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:03:57.076 +03:00 [INF]    Current price = 62000
+2025-09-21 20:03:57.077 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:04:07.104 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:04:07.114 +03:00 [INF]    Current price = 62000
+2025-09-21 20:04:07.118 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:04:17.133 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:04:17.139 +03:00 [INF]    Current price = 62000
+2025-09-21 20:04:17.143 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:04:27.158 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:04:27.165 +03:00 [INF]    Current price = 62000
+2025-09-21 20:04:27.169 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:04:37.175 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:04:37.181 +03:00 [INF]    Current price = 62000
+2025-09-21 20:04:37.186 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:04:47.206 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:04:47.209 +03:00 [INF]    Current price = 62000
+2025-09-21 20:04:47.211 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:04:57.226 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:04:57.231 +03:00 [INF]    Current price = 62000
+2025-09-21 20:04:57.234 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:05:07.240 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:05:07.243 +03:00 [INF]    Current price = 62000
+2025-09-21 20:05:07.245 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:05:17.259 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:05:17.264 +03:00 [INF]    Current price = 62000
+2025-09-21 20:05:17.268 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:05:27.275 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:05:27.280 +03:00 [INF]    Current price = 62000
+2025-09-21 20:05:27.282 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:05:37.290 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:05:37.293 +03:00 [INF]    Current price = 62000
+2025-09-21 20:05:37.295 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:05:47.297 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:05:47.299 +03:00 [INF]    Current price = 62000
+2025-09-21 20:05:47.300 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:05:57.321 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:05:57.330 +03:00 [INF]    Current price = 62000
+2025-09-21 20:05:57.334 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:06:07.345 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:06:07.351 +03:00 [INF]    Current price = 62000
+2025-09-21 20:06:07.356 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:06:17.364 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:06:17.371 +03:00 [INF]    Current price = 62000
+2025-09-21 20:06:17.376 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:06:27.389 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:06:27.395 +03:00 [INF]    Current price = 62000
+2025-09-21 20:06:27.396 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:06:37.405 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:06:37.413 +03:00 [INF]    Current price = 62000
+2025-09-21 20:06:37.416 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:06:47.427 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:06:47.434 +03:00 [INF]    Current price = 62000
+2025-09-21 20:06:47.437 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:06:57.461 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:06:57.464 +03:00 [INF]    Current price = 62000
+2025-09-21 20:06:57.465 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:07:07.473 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:07:07.481 +03:00 [INF]    Current price = 62000
+2025-09-21 20:07:07.486 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:07:17.490 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:07:17.493 +03:00 [INF]    Current price = 62000
+2025-09-21 20:07:17.494 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:07:27.515 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:07:27.520 +03:00 [INF]    Current price = 62000
+2025-09-21 20:07:27.524 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:07:37.542 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:07:37.548 +03:00 [INF]    Current price = 62000
+2025-09-21 20:07:37.550 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:23:04.051 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:23:04.054 +03:00 [INF]    Current price = 62000
+2025-09-21 20:23:04.055 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:23:14.067 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:23:14.070 +03:00 [INF]    Current price = 62000
+2025-09-21 20:23:14.071 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:23:24.080 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:23:24.084 +03:00 [INF]    Current price = 62000
+2025-09-21 20:23:24.086 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:23:34.093 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:23:34.096 +03:00 [INF]    Current price = 62000
+2025-09-21 20:23:34.097 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:23:44.108 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:23:44.109 +03:00 [INF]    Current price = 62000
+2025-09-21 20:23:44.110 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:23:54.120 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:23:54.123 +03:00 [INF]    Current price = 62000
+2025-09-21 20:23:54.125 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:24:04.148 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:24:04.152 +03:00 [INF]    Current price = 62000
+2025-09-21 20:24:04.154 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:24:14.165 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:24:14.172 +03:00 [INF]    Current price = 62000
+2025-09-21 20:24:14.174 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:24:24.194 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:24:24.197 +03:00 [INF]    Current price = 62000
+2025-09-21 20:24:24.198 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:24:34.214 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:24:34.219 +03:00 [INF]    Current price = 62000
+2025-09-21 20:24:34.223 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:24:44.241 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:24:44.249 +03:00 [INF]    Current price = 62000
+2025-09-21 20:24:44.253 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:24:54.258 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:24:54.261 +03:00 [INF]    Current price = 62000
+2025-09-21 20:24:54.262 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:25:04.262 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:25:04.263 +03:00 [INF]    Current price = 62000
+2025-09-21 20:25:04.264 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:25:14.272 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:25:14.275 +03:00 [INF]    Current price = 62000
+2025-09-21 20:25:14.276 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:25:24.283 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:25:24.285 +03:00 [INF]    Current price = 62000
+2025-09-21 20:25:24.286 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:25:34.322 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:25:34.325 +03:00 [INF]    Current price = 62000
+2025-09-21 20:25:34.326 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:25:44.344 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:25:44.355 +03:00 [INF]    Current price = 62000
+2025-09-21 20:25:44.359 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:25:54.375 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:25:54.381 +03:00 [INF]    Current price = 62000
+2025-09-21 20:25:54.384 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:26:04.401 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:26:04.405 +03:00 [INF]    Current price = 62000
+2025-09-21 20:26:04.405 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:26:14.413 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:26:14.421 +03:00 [INF]    Current price = 62000
+2025-09-21 20:26:14.424 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:26:24.442 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:26:24.445 +03:00 [INF]    Current price = 62000
+2025-09-21 20:26:24.446 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:26:34.465 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:26:34.468 +03:00 [INF]    Current price = 62000
+2025-09-21 20:26:34.470 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:26:44.477 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:26:44.479 +03:00 [INF]    Current price = 62000
+2025-09-21 20:26:44.480 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:26:54.495 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:26:54.498 +03:00 [INF]    Current price = 62000
+2025-09-21 20:26:54.499 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:27:04.528 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:27:04.532 +03:00 [INF]    Current price = 62000
+2025-09-21 20:27:04.536 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:27:14.558 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:27:14.569 +03:00 [INF]    Current price = 62000
+2025-09-21 20:27:14.574 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:27:24.593 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:27:24.597 +03:00 [INF]    Current price = 62000
+2025-09-21 20:27:24.599 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:27:34.609 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:27:34.610 +03:00 [INF]    Current price = 62000
+2025-09-21 20:27:34.611 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:27:44.617 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:27:44.618 +03:00 [INF]    Current price = 62000
+2025-09-21 20:27:44.619 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:27:54.626 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:27:54.629 +03:00 [INF]    Current price = 62000
+2025-09-21 20:27:54.631 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:28:04.643 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:28:04.647 +03:00 [INF]    Current price = 62000
+2025-09-21 20:28:04.650 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:28:14.668 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:28:14.672 +03:00 [INF]    Current price = 62000
+2025-09-21 20:28:14.674 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:28:24.688 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:28:24.691 +03:00 [INF]    Current price = 62000
+2025-09-21 20:28:24.692 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:28:34.695 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:28:34.698 +03:00 [INF]    Current price = 62000
+2025-09-21 20:28:34.698 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:28:44.714 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:28:44.718 +03:00 [INF]    Current price = 62000
+2025-09-21 20:28:44.723 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:28:54.736 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:28:54.739 +03:00 [INF]    Current price = 62000
+2025-09-21 20:28:54.742 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:29:04.765 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:29:04.769 +03:00 [INF]    Current price = 62000
+2025-09-21 20:29:04.772 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:29:14.775 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:29:14.777 +03:00 [INF]    Current price = 62000
+2025-09-21 20:29:14.780 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:29:24.809 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:29:24.814 +03:00 [INF]    Current price = 62000
+2025-09-21 20:29:24.816 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:29:34.826 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:29:34.829 +03:00 [INF]    Current price = 62000
+2025-09-21 20:29:34.831 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:29:44.836 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:29:44.840 +03:00 [INF]    Current price = 62000
+2025-09-21 20:29:44.840 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:29:54.860 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:29:54.864 +03:00 [INF]    Current price = 62000
+2025-09-21 20:29:54.866 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:30:04.883 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:30:04.889 +03:00 [INF]    Current price = 62000
+2025-09-21 20:30:04.892 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:30:14.907 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:30:14.910 +03:00 [INF]    Current price = 62000
+2025-09-21 20:30:14.914 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:30:24.941 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:30:24.948 +03:00 [INF]    Current price = 62000
+2025-09-21 20:30:24.953 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:30:34.972 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:30:34.976 +03:00 [INF]    Current price = 62000
+2025-09-21 20:30:34.977 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:30:44.983 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:30:44.986 +03:00 [INF]    Current price = 62000
+2025-09-21 20:30:44.987 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:30:55.005 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:30:55.010 +03:00 [INF]    Current price = 62000
+2025-09-21 20:30:55.014 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:31:05.030 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:31:05.035 +03:00 [INF]    Current price = 62000
+2025-09-21 20:31:05.038 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:31:15.049 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:31:15.052 +03:00 [INF]    Current price = 62000
+2025-09-21 20:31:15.054 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:31:25.071 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:31:25.074 +03:00 [INF]    Current price = 62000
+2025-09-21 20:31:25.075 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:31:35.085 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:31:35.087 +03:00 [INF]    Current price = 62000
+2025-09-21 20:31:35.089 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:31:45.104 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:31:45.107 +03:00 [INF]    Current price = 62000
+2025-09-21 20:31:45.109 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:31:55.115 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:31:55.120 +03:00 [INF]    Current price = 62000
+2025-09-21 20:31:55.122 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:32:05.130 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:32:05.143 +03:00 [INF]    Current price = 62000
+2025-09-21 20:32:05.145 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:32:15.158 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:32:15.165 +03:00 [INF]    Current price = 62000
+2025-09-21 20:32:15.169 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:32:25.184 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:32:25.188 +03:00 [INF]    Current price = 62000
+2025-09-21 20:32:25.190 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:32:35.207 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:32:35.211 +03:00 [INF]    Current price = 62000
+2025-09-21 20:32:35.216 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:32:45.230 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:32:45.235 +03:00 [INF]    Current price = 62000
+2025-09-21 20:32:45.237 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:32:55.248 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:32:55.250 +03:00 [INF]    Current price = 62000
+2025-09-21 20:32:55.251 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:33:05.261 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:33:05.272 +03:00 [INF]    Current price = 62000
+2025-09-21 20:33:05.276 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:33:15.286 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:33:15.288 +03:00 [INF]    Current price = 62000
+2025-09-21 20:33:15.289 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:33:25.301 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:33:25.304 +03:00 [INF]    Current price = 62000
+2025-09-21 20:33:25.306 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:33:35.318 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:33:35.320 +03:00 [INF]    Current price = 62000
+2025-09-21 20:33:35.322 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:33:45.334 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:33:45.336 +03:00 [INF]    Current price = 62000
+2025-09-21 20:33:45.337 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:33:55.342 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:33:55.344 +03:00 [INF]    Current price = 62000
+2025-09-21 20:33:55.345 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:34:05.360 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:34:05.362 +03:00 [INF]    Current price = 62000
+2025-09-21 20:34:05.363 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:34:15.382 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:34:15.386 +03:00 [INF]    Current price = 62000
+2025-09-21 20:34:15.389 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:34:25.402 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:34:25.407 +03:00 [INF]    Current price = 62000
+2025-09-21 20:34:25.411 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:34:35.423 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:34:35.426 +03:00 [INF]    Current price = 62000
+2025-09-21 20:34:35.428 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:34:45.441 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:34:45.447 +03:00 [INF]    Current price = 62000
+2025-09-21 20:34:45.452 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:34:55.471 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:34:55.473 +03:00 [INF]    Current price = 62000
+2025-09-21 20:34:55.474 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:35:05.486 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:35:05.490 +03:00 [INF]    Current price = 62000
+2025-09-21 20:35:05.492 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:35:15.500 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:35:15.504 +03:00 [INF]    Current price = 62000
+2025-09-21 20:35:15.508 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:35:25.522 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:35:25.525 +03:00 [INF]    Current price = 62000
+2025-09-21 20:35:25.526 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:35:35.541 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:35:35.543 +03:00 [INF]    Current price = 62000
+2025-09-21 20:35:35.544 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:35:45.561 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:35:45.567 +03:00 [INF]    Current price = 62000
+2025-09-21 20:35:45.569 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:35:55.582 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:35:55.587 +03:00 [INF]    Current price = 62000
+2025-09-21 20:35:55.588 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:36:05.595 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:36:05.599 +03:00 [INF]    Current price = 62000
+2025-09-21 20:36:05.601 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:36:15.623 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:36:15.629 +03:00 [INF]    Current price = 62000
+2025-09-21 20:36:15.633 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:36:25.646 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:36:25.654 +03:00 [INF]    Current price = 62000
+2025-09-21 20:36:25.659 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:36:35.665 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:36:35.669 +03:00 [INF]    Current price = 62000
+2025-09-21 20:36:35.670 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:36:45.675 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:36:45.679 +03:00 [INF]    Current price = 62000
+2025-09-21 20:36:45.681 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:36:55.696 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:36:55.700 +03:00 [INF]    Current price = 62000
+2025-09-21 20:36:55.702 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:37:05.709 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:37:05.714 +03:00 [INF]    Current price = 62000
+2025-09-21 20:37:05.717 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:37:15.732 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:37:15.735 +03:00 [INF]    Current price = 62000
+2025-09-21 20:37:15.737 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:37:25.757 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:37:25.760 +03:00 [INF]    Current price = 62000
+2025-09-21 20:37:25.761 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:37:35.770 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:37:35.772 +03:00 [INF]    Current price = 62000
+2025-09-21 20:37:35.774 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:37:45.788 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:37:45.791 +03:00 [INF]    Current price = 62000
+2025-09-21 20:37:45.793 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:37:55.794 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:37:55.800 +03:00 [INF]    Current price = 62000
+2025-09-21 20:37:55.804 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:38:05.812 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:38:05.815 +03:00 [INF]    Current price = 62000
+2025-09-21 20:38:05.817 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:38:15.824 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:38:15.827 +03:00 [INF]    Current price = 62000
+2025-09-21 20:38:15.828 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:38:25.847 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:38:25.851 +03:00 [INF]    Current price = 62000
+2025-09-21 20:38:25.852 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:38:35.864 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:38:35.871 +03:00 [INF]    Current price = 62000
+2025-09-21 20:38:35.871 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:38:45.886 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:38:45.890 +03:00 [INF]    Current price = 62000
+2025-09-21 20:38:45.891 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:38:55.902 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:38:55.906 +03:00 [INF]    Current price = 62000
+2025-09-21 20:38:55.909 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:39:05.921 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:39:05.924 +03:00 [INF]    Current price = 62000
+2025-09-21 20:39:05.926 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:39:15.935 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:39:15.938 +03:00 [INF]    Current price = 62000
+2025-09-21 20:39:15.939 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:39:25.951 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:39:25.958 +03:00 [INF]    Current price = 62000
+2025-09-21 20:39:25.962 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:39:32.770 +03:00 [INF] Application is shutting down...
+2025-09-21 20:39:32.780 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 20:39:43.642 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 20:39:43.728 +03:00 [INF] 📡 Price Alert background service started (poll 10s)
+2025-09-21 20:39:43.875 +03:00 [INF] Now listening on: http://localhost:5002
+2025-09-21 20:39:43.876 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-21 20:39:43.877 +03:00 [INF] Hosting environment: Development
+2025-09-21 20:39:43.878 +03:00 [INF] Content root path: C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend
+2025-09-21 20:39:43.875 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:39:43.880 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:39:44.190 +03:00 [INF] Received HTTP response headers after 303.717ms - 200
+2025-09-21 20:39:44.221 +03:00 [INF] End processing HTTP request after 351.5304ms - 200
+2025-09-21 20:39:44.248 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:39:44.259 +03:00 [INF]    Current price = 115428
+2025-09-21 20:39:44.265 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:39:54.474 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:39:54.480 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:39:54.572 +03:00 [INF] Received HTTP response headers after 85.5155ms - 200
+2025-09-21 20:39:54.578 +03:00 [INF] End processing HTTP request after 104.9585ms - 200
+2025-09-21 20:39:54.586 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:39:54.595 +03:00 [INF]    Current price = 115428
+2025-09-21 20:39:54.600 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:40:04.620 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:04.624 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:04.695 +03:00 [INF] Received HTTP response headers after 66.3464ms - 200
+2025-09-21 20:40:04.700 +03:00 [INF] End processing HTTP request after 79.4285ms - 200
+2025-09-21 20:40:04.705 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:40:04.711 +03:00 [INF]    Current price = 115428
+2025-09-21 20:40:04.711 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:40:14.728 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:14.731 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:14.820 +03:00 [INF] Received HTTP response headers after 87.079ms - 200
+2025-09-21 20:40:14.825 +03:00 [INF] End processing HTTP request after 96.9037ms - 200
+2025-09-21 20:40:14.831 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:40:14.836 +03:00 [INF]    Current price = 115428
+2025-09-21 20:40:14.836 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:40:24.880 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:24.912 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:24.988 +03:00 [INF] Received HTTP response headers after 72.8152ms - 200
+2025-09-21 20:40:24.989 +03:00 [INF] End processing HTTP request after 109.478ms - 200
+2025-09-21 20:40:24.991 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:40:24.992 +03:00 [INF]    Current price = 115418
+2025-09-21 20:40:24.992 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:40:35.002 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:35.004 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:35.107 +03:00 [INF] Received HTTP response headers after 101.136ms - 200
+2025-09-21 20:40:35.111 +03:00 [INF] End processing HTTP request after 108.6934ms - 200
+2025-09-21 20:40:35.114 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:40:35.118 +03:00 [INF]    Current price = 115418
+2025-09-21 20:40:35.119 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:40:45.124 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:45.127 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:46.184 +03:00 [INF] Received HTTP response headers after 1055.7229ms - 200
+2025-09-21 20:40:46.186 +03:00 [INF] End processing HTTP request after 1061.7562ms - 200
+2025-09-21 20:40:46.187 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:40:46.189 +03:00 [INF]    Current price = 115418
+2025-09-21 20:40:46.192 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:40:56.200 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:56.203 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:40:56.373 +03:00 [INF] Received HTTP response headers after 167.2023ms - 429
+2025-09-21 20:40:56.375 +03:00 [INF] End processing HTTP request after 174.4657ms - 429
+2025-09-21 20:40:56.379 +03:00 [ERR] ❌ Failed to fetch price for bitcoin
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at InternshipBackend.Services.CoinService.GetCurrentPriceAsync(String coinId) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\CoinService.cs:line 142
+   at InternshipBackend.Services.PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 57
+2025-09-21 20:41:06.410 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:06.412 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:06.476 +03:00 [INF] Received HTTP response headers after 62.5306ms - 429
+2025-09-21 20:41:06.479 +03:00 [INF] End processing HTTP request after 68.571ms - 429
+2025-09-21 20:41:06.481 +03:00 [ERR] ❌ Failed to fetch price for bitcoin
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at InternshipBackend.Services.CoinService.GetCurrentPriceAsync(String coinId) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\CoinService.cs:line 142
+   at InternshipBackend.Services.PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 57
+2025-09-21 20:41:16.509 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:16.511 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:16.574 +03:00 [INF] Received HTTP response headers after 61.8585ms - 429
+2025-09-21 20:41:16.575 +03:00 [INF] End processing HTTP request after 66.6387ms - 429
+2025-09-21 20:41:16.577 +03:00 [ERR] ❌ Failed to fetch price for bitcoin
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at InternshipBackend.Services.CoinService.GetCurrentPriceAsync(String coinId) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\CoinService.cs:line 142
+   at InternshipBackend.Services.PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 57
+2025-09-21 20:41:26.586 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:26.589 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:26.676 +03:00 [INF] Received HTTP response headers after 85.6475ms - 429
+2025-09-21 20:41:26.680 +03:00 [INF] End processing HTTP request after 94.0822ms - 429
+2025-09-21 20:41:26.682 +03:00 [ERR] ❌ Failed to fetch price for bitcoin
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at InternshipBackend.Services.CoinService.GetCurrentPriceAsync(String coinId) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\CoinService.cs:line 142
+   at InternshipBackend.Services.PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 57
+2025-09-21 20:41:36.694 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:36.698 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:36.770 +03:00 [INF] Received HTTP response headers after 70.3594ms - 429
+2025-09-21 20:41:36.774 +03:00 [INF] End processing HTTP request after 79.4412ms - 429
+2025-09-21 20:41:36.778 +03:00 [ERR] ❌ Failed to fetch price for bitcoin
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at InternshipBackend.Services.CoinService.GetCurrentPriceAsync(String coinId) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\CoinService.cs:line 142
+   at InternshipBackend.Services.PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 57
+2025-09-21 20:41:46.798 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:46.800 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:47.882 +03:00 [INF] Received HTTP response headers after 1080.4983ms - 429
+2025-09-21 20:41:47.885 +03:00 [INF] End processing HTTP request after 1087.471ms - 429
+2025-09-21 20:41:47.888 +03:00 [ERR] ❌ Failed to fetch price for bitcoin
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at InternshipBackend.Services.CoinService.GetCurrentPriceAsync(String coinId) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\CoinService.cs:line 142
+   at InternshipBackend.Services.PriceAlertBackgroundService.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Services\PriceAlertBackgroundService.cs:line 57
+2025-09-21 20:41:57.904 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:57.908 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:41:58.120 +03:00 [INF] Received HTTP response headers after 209.0018ms - 200
+2025-09-21 20:41:58.123 +03:00 [INF] End processing HTTP request after 219.1757ms - 200
+2025-09-21 20:41:58.128 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:41:58.135 +03:00 [INF]    Current price = 115428
+2025-09-21 20:41:58.139 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:42:08.150 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:08.152 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:08.222 +03:00 [INF] Received HTTP response headers after 67.2919ms - 200
+2025-09-21 20:42:08.228 +03:00 [INF] End processing HTTP request after 78.429ms - 200
+2025-09-21 20:42:08.234 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:42:08.239 +03:00 [INF]    Current price = 115428
+2025-09-21 20:42:08.240 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:42:18.252 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:18.256 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:18.378 +03:00 [INF] Received HTTP response headers after 117.8416ms - 200
+2025-09-21 20:42:18.380 +03:00 [INF] End processing HTTP request after 127.5527ms - 200
+2025-09-21 20:42:18.382 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:42:18.385 +03:00 [INF]    Current price = 115427
+2025-09-21 20:42:18.387 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:42:28.403 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:28.405 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:28.513 +03:00 [INF] Received HTTP response headers after 106.543ms - 200
+2025-09-21 20:42:28.514 +03:00 [INF] End processing HTTP request after 111.1296ms - 200
+2025-09-21 20:42:28.516 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:42:28.517 +03:00 [INF]    Current price = 115427
+2025-09-21 20:42:28.518 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:42:38.531 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:38.535 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:38.629 +03:00 [INF] Received HTTP response headers after 88.5504ms - 200
+2025-09-21 20:42:38.632 +03:00 [INF] End processing HTTP request after 101.374ms - 200
+2025-09-21 20:42:38.636 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:42:38.639 +03:00 [INF]    Current price = 115427
+2025-09-21 20:42:38.642 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:42:48.655 +03:00 [INF] Start processing HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:48.658 +03:00 [INF] Sending HTTP request GET https://api.coingecko.com/api/v3/simple/price?*
+2025-09-21 20:42:48.731 +03:00 [INF] Received HTTP response headers after 71.6825ms - 200
+2025-09-21 20:42:48.734 +03:00 [INF] End processing HTTP request after 78.8471ms - 200
+2025-09-21 20:42:48.735 +03:00 [INF] 🔎 Checking alert 1 bitcoin type=BELOW thr=5.000000
+2025-09-21 20:42:48.738 +03:00 [INF]    Current price = 115427
+2025-09-21 20:42:48.739 +03:00 [INF]    shouldTrigger = false
+2025-09-21 20:43:01.880 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 20:43:01.940 +03:00 [ERR] Hosting failed to start
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+2025-09-21 20:43:01.965 +03:00 [FTL] Uygulama beklenmedik bir hatayla sonlandi
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Program.cs:line 230
+2025-09-21 20:43:01.976 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 20:43:45.777 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 20:43:45.823 +03:00 [ERR] Hosting failed to start
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+2025-09-21 20:43:45.844 +03:00 [FTL] Uygulama beklenmedik bir hatayla sonlandi
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Program.cs:line 230
+2025-09-21 20:43:45.860 +03:00 [INF] Uygulama kapatılıyor...
+2025-09-21 20:44:05.526 +03:00 [INF] Uygulama başlatiliyor...
+2025-09-21 20:44:05.576 +03:00 [ERR] Hosting failed to start
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+2025-09-21 20:44:05.593 +03:00 [FTL] Uygulama beklenmedik bir hatayla sonlandi
+Microsoft.Extensions.Options.OptionsValidationException: DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'BotToken' with the error: 'The BotToken field is required.'.; DataAnnotation validation failed for 'PriceAlertTelegramOptions' members: 'ChatId' with the error: 'The ChatId field is required.'.; PriceAlert Telegram BotToken/ChatId boş olamaz.
+   at Microsoft.Extensions.Options.OptionsFactory`1.Create(String name)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.<>c.<Get>b__10_0(String name, IOptionsFactory`1 factory)
+   at Microsoft.Extensions.Options.OptionsCache`1.<>c__DisplayClass3_1`1.<GetOrAdd>b__2()
+   at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+   at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+   at System.Lazy`1.CreateValue()
+   at Microsoft.Extensions.Options.OptionsCache`1.GetOrAdd[TArg](String name, Func`3 createOptions, TArg factoryArgument)
+   at Microsoft.Extensions.Options.OptionsMonitor`1.Get(String name)
+   at Microsoft.Extensions.DependencyInjection.OptionsBuilderExtensions.<>c__DisplayClass0_1`1.<ValidateOnStart>b__1()
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+--- End of stack trace from previous location ---
+   at Microsoft.Extensions.Options.StartupValidator.Validate()
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\lenovo\Desktop\CryptoTracker-190dd55\InternshipBackend 2\src\InternshipBackend\Program.cs:line 230
+2025-09-21 20:44:05.607 +03:00 [INF] Uygulama kapatılıyor...

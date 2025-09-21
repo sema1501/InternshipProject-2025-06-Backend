@@ -1,31 +1,26 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InternshipBackend.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class SignupController : ControllerBase
+    public sealed class SignupController : ControllerBase
     {
-        public class SignupRequest
+        public sealed class SignupRequest
         {
-            public string FirstName { get; set; }
-            public string LastName { get; set; }
-            public string Email { get; set; }
+            [Required] public string FirstName { get; init; } = string.Empty; // CS8618 fix
+            [Required] public string LastName  { get; init; } = string.Empty; // CS8618 fix
+            [Required, EmailAddress] public string Email { get; init; } = string.Empty; // CS8618 fix
         }
 
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult Post([FromBody] SignupRequest request)
         {
-            if (string.IsNullOrWhiteSpace(request.FirstName) ||
-                string.IsNullOrWhiteSpace(request.LastName) ||
-                string.IsNullOrWhiteSpace(request.Email))
-            {
-                return BadRequest("Tüm alanlar zorunludur.");
-            }
-
-            // Gelecekte veritabanına kaydetme işlemi buraya eklenebilir.
+            // Not: [ApiController] -> ModelState geçersizse otomatik 400 döner.
             Console.WriteLine($"Yeni kayıt: {request.FirstName} {request.LastName}, E-posta: {request.Email}");
-
             return Ok(new { message = "Kayıt başarıyla alındı." });
         }
     }

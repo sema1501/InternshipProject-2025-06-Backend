@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+﻿import React, { useState, useEffect, useRef } from 'react'
 import './NotificationButton.css'
 import apiService from '../../services/apiService'
 
@@ -33,7 +33,7 @@ const NotificationButton = () => {
       setAlerts(response || [])
     } catch (err) {
       console.error('Error fetching alerts:', err)
-      setError('Alarmlar yüklenirken hata oluştu')
+      setError('Alarmlar yĞ¼klenirken hata oluştu')
     } finally {
       setLoading(false)
     }
@@ -53,12 +53,12 @@ const NotificationButton = () => {
     }
   }
 
-  // Tüm alarmları sil
+  // TĞ¼m alarmları sil
   const deleteAllAlerts = async () => {
     const token = localStorage.getItem('authToken')
     if (!token) return
 
-    if (!window.confirm('Tüm alarmları silmek istediğinizden emin misiniz?')) {
+    if (!window.confirm('TĞ¼m alarmları silmek istediÄŸinizden emin misiniz?')) {
       return
     }
 
@@ -71,7 +71,7 @@ const NotificationButton = () => {
     }
   }
 
-  // Alarm durumunu değiştir (aktif/pasif)
+  // Alarm durumunu deÄŸiştir (aktif/pasif)
   const toggleAlertStatus = async (alertId, currentStatus) => {
     const token = localStorage.getItem('authToken')
     if (!token) return
@@ -87,7 +87,7 @@ const NotificationButton = () => {
       )
     } catch (err) {
       console.error('Error updating alert status:', err)
-      setError('Alarm durumu güncellenirken hata oluştu')
+      setError('Alarm durumu gĞ¼ncellenirken hata oluştu')
     }
   }
 
@@ -107,11 +107,11 @@ const NotificationButton = () => {
   const getAlertTypeIcon = (alertType) => {
     switch (alertType) {
       case 'Above':
-        return '📈'
+        return 'ğŸ“ˆ'
       case 'Below':
-        return '📉'
+        return 'ğŸ“‰'
       default:
-        return '🔔'
+        return 'ğŸ””'
     }
   }
 
@@ -119,8 +119,8 @@ const NotificationButton = () => {
   const formatPrice = (price, currency = 'USD') => {
     const symbols = {
       'USD': '$',
-      'EUR': '€',
-      'TRY': '₺'
+      'EUR': 'â‚¬',
+      'TRY': 'â‚º'
     }
     return `${symbols[currency] || '$'}${price.toLocaleString()}`
   }
@@ -144,7 +144,7 @@ const NotificationButton = () => {
         onClick={toggleNotifications}
         title="Bildirimler"
       >
-        <span className="notification-icon">🔔</span>
+        <span className="notification-icon">ğŸ””</span>
         {alerts.length > 0 && (
           <span className="notification-badge">{alerts.length}</span>
         )}
@@ -163,15 +163,15 @@ const NotificationButton = () => {
             {loading ? (
               <div className="notification-loading">
                 <div className="loading-spinner"></div>
-                <span>Alarmlar yükleniyor...</span>
+                <span>Alarmlar yĞ¼kleniyor...</span>
               </div>
             ) : error ? (
               <div className="notification-error">
-                <span>❌ {error}</span>
+                <span>âŒ {error}</span>
               </div>
             ) : alerts.length === 0 ? (
               <div className="notification-empty">
-                <span>🔕 Henüz alarm oluşturmamışsınız</span>
+                <span>ğŸ”• HenĞ¼z alarm oluşturmamışsınız</span>
                 <p>Coin detay sayfasından fiyat alarmı oluşturabilirsiniz.</p>
               </div>
             ) : (
@@ -198,14 +198,14 @@ const NotificationButton = () => {
                             onClick={() => toggleAlertStatus(alert.id, alert.isActive)}
                             title={alert.isActive ? 'Pasif yap' : 'Aktif yap'}
                           >
-                            {alert.isActive ? '🔕' : '🔔'}
+                            {alert.isActive ? 'ğŸ”•' : 'ğŸ””'}
                           </button>
                           <button
                             className="delete-btn"
                             onClick={() => deleteAlert(alert.id)}
                             title="Alarmı sil"
                           >
-                            🗑️
+                            ğŸ—‘ï¸
                           </button>
                         </div>
                       </div>
@@ -213,7 +213,7 @@ const NotificationButton = () => {
                       <div className="notification-details">
                         <div className="alert-condition">
                           <span className="condition-text">
-                            {alert.alertType === 'Above' ? 'Üstüne çıkınca' : 'Altına düşünce'}: 
+                            {alert.alertType === 'Above' ? 'ĞœstĞ¼ne çıkınca' : 'Altına dĞ¼şĞ¼nce'}: 
                           </span>
                           <span className="target-price">
                             {formatPrice(alert.targetPrice)}
@@ -238,7 +238,7 @@ const NotificationButton = () => {
                     onClick={deleteAllAlerts}
                     disabled={alerts.length === 0}
                   >
-                    🗑️ Tümünü Sil
+                    ğŸ—‘ï¸ TĞ¼mĞ¼nĞ¼ Sil
                   </button>
                 </div>
               </>
@@ -251,3 +251,5 @@ const NotificationButton = () => {
 }
 
 export default NotificationButton
+
+

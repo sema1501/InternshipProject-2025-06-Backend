@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+﻿import React, { useContext } from 'react'
 import './Navbar.css'
 import logo from '../../assets/roobit.svg'
 import { CoinContext } from '../../context/CoinContext'
@@ -17,15 +17,15 @@ const Navbar = () => {
         break;
       }
       case "eur": {
-        setCurrency({name:"eur", symbol:"€"});
+        setCurrency({name:"eur", symbol:"â‚¬"});
         break;
       }
       case "try": {
-        setCurrency({name:"try", symbol:"₺"});
+        setCurrency({name:"try", symbol:"â‚º"});
         break;
       }
       default: {
-        setCurrency({name:"try", symbol:"₺"});
+        setCurrency({name:"try", symbol:"â‚º"});
         break;
       }
     }
@@ -48,9 +48,9 @@ const Navbar = () => {
           className="currency-selector"
           value={currency.name}
         >
-          <option value="try">₺ TRY</option>
+          <option value="try">â‚º TRY</option>
           <option value="usd">$ USD</option>
-          <option value="eur">€ EUR</option>
+          <option value="eur">â‚¬ EUR</option>
         </select>
         <button 
           className="theme-toggle" 
@@ -58,7 +58,7 @@ const Navbar = () => {
           title={isDark ? 'Light Mode' : 'Dark Mode'}
         >
           <span className="theme-toggle-icon">
-            {isDark ? '☀️' : '🌙'}
+            {isDark ? 'â˜€ï¸' : 'ğŸŒ™'}
           </span>
         </button>
         <button onClick={() => navigate('/signup')}>Kayıt Ol</button>
@@ -69,3 +69,5 @@ const Navbar = () => {
 }
 
 export default Navbar
+
+

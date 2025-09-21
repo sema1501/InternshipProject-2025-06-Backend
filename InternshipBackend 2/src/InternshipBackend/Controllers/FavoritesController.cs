@@ -1,14 +1,15 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using InternshipBackend.Data;
 using InternshipBackend.Models;
-using System;
+using System.Linq;
 
 namespace InternshipBackend.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class FavoritesController : ControllerBase
+    public sealed class FavoritesController : ControllerBase
     {
         private readonly AppDbContext _context;
 
@@ -17,8 +18,10 @@ namespace InternshipBackend.Controllers
             _context = context;
         }
 
-        // Favorites Endpoints
+        // -------------------- Favorites Endpoints --------------------
+
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetFavorites([FromQuery] int userId)
         {
             var favorites = await _context.FavoriteCoins
@@ -27,8 +30,8 @@ namespace InternshipBackend.Controllers
                 .Select(fc => new
                 {
                     fc.Coin.Id,
-                    fc.Coin.Name,
-                    fc.Coin.Symbol,
+                    Name       = fc.Coin.Name   ?? string.Empty, // CS8618 guard
+                    Symbol     = fc.Coin.Symbol ?? string.Empty, // CS8618 guard
                     fc.Coin.CurrentPrice,
                     fc.Coin.MarketCap
                 })
@@ -38,66 +41,52 @@ namespace InternshipBackend.Controllers
         }
 
         [HttpPost]
-public async Task<IActionResult> AddFavorite([FromBody] FavoriteRequest request)
-{       Console.WriteLine($"Received: UserId={request?.UserId}, CoinId={request?.CoinId}"); // Debug log
-    try
-    {
-        if (request == null || request.UserId <= 0 || request.CoinId <= 0)
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> AddFavorite([FromBody] FavoriteRequest request)
         {
-            return BadRequest("Invalid request data");
+            if (!ModelState.IsValid)
+                return ValidationProblem(ModelState);
+
+            // kullanıcı var mı?
+            var userExists = await _context.Users.AnyAsync(u => u.Id == request.UserId);
+            if (!userExists)
+                return BadRequest("User does not exist");
+
+            // coin var mı?
+            var coinExists = await _context.Coins.AnyAsync(c => c.Id == request.CoinId);
+            if (!coinExists)
+                return BadRequest("Coin does not exist");
+
+            // favoride zaten var mı?
+            var alreadyExists = await _context.FavoriteCoins
+                .AnyAsync(fc => fc.UserId == request.UserId && fc.CoinId == request.CoinId);
+            if (alreadyExists)
+                return BadRequest("Bu coin zaten favorilerde.");
+
+            var favorite = new FavoriteCoin
+            {
+                UserId  = request.UserId,
+                CoinId  = request.CoinId,
+                AddedAt = DateTime.UtcNow
+            };
+
+            _context.FavoriteCoins.Add(favorite);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = "Coin favorilere eklendi." });
         }
-
-        // Check if user exists
-        var userExists = await _context.Users.AnyAsync(u => u.Id == request.UserId);
-        if (!userExists)
-        {
-            return BadRequest("User does not exist");
-        }
-
-        // Check if coin exists (NEW: Explicitly verify CoinId is valid)
-        var coinExists = await _context.Coins.AnyAsync(c => c.Id == request.CoinId);
-        if (!coinExists)
-        {
-            return BadRequest("Coin does not exist");
-        }
-
-        // Check for duplicate favorites
-        var alreadyExists = await _context.FavoriteCoins
-            .AnyAsync(fc => fc.UserId == request.UserId && fc.CoinId == request.CoinId);
-        if (alreadyExists)
-        {
-            return BadRequest("Bu coin zaten favorilerde.");
-        }
-
-        var favorite = new FavoriteCoin
-        {
-            UserId = request.UserId,
-            CoinId = request.CoinId,
-            AddedAt = DateTime.UtcNow
-        };
-
-        _context.FavoriteCoins.Add(favorite);
-        await _context.SaveChangesAsync();
-
-        return Ok(new { message = "Coin favorilere eklendi." });
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Error adding favorite: {ex}");
-        return StatusCode(500, new { message = "Internal server error", error = ex.Message });
-    }
-}
 
         [HttpDelete("{coinId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteFavorite(int coinId, [FromQuery] int userId)
         {
             var favorite = await _context.FavoriteCoins
                 .FirstOrDefaultAsync(fc => fc.UserId == userId && fc.CoinId == coinId);
 
             if (favorite == null)
-            {
                 return NotFound(new { message = "Coin favorilerde bulunamadı." });
-            }
 
             _context.FavoriteCoins.Remove(favorite);
             await _context.SaveChangesAsync();
@@ -105,16 +94,18 @@ public async Task<IActionResult> AddFavorite([FromBody] FavoriteRequest request)
             return Ok(new { message = "Coin favorilerden silindi." });
         }
 
-        // Coin CRUD Endpoints
+        // -------------------- Coin CRUD Endpoints --------------------
+
         [HttpGet("coin")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllCoins()
         {
             var coins = await _context.Coins
                 .Select(c => new
                 {
                     c.Id,
-                    c.Name,
-                    c.Symbol,
+                    Name   = c.Name   ?? string.Empty, // CS8618 guard
+                    Symbol = c.Symbol ?? string.Empty, // CS8618 guard
                     c.CurrentPrice,
                     c.MarketCap,
                     c.CreatedAt,
@@ -126,112 +117,94 @@ public async Task<IActionResult> AddFavorite([FromBody] FavoriteRequest request)
         }
 
         [HttpPost("coin")]
-public async Task<IActionResult> AddCoin([FromBody] CoinRequest request)
-{
-    try
-    {
-        if (request == null || string.IsNullOrEmpty(request.Name) || string.IsNullOrEmpty(request.Symbol))
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> AddCoin([FromBody] CoinRequest request)
         {
-            return BadRequest("Invalid coin data");
+            if (!ModelState.IsValid)
+                return ValidationProblem(ModelState);
+
+            var coin = new Coin
+            {
+                Name         = request.Name,
+                Symbol       = request.Symbol,
+                CurrentPrice = request.CurrentPrice,
+                MarketCap    = request.MarketCap,
+                CreatedAt    = DateTime.UtcNow
+            };
+
+            _context.Coins.Add(coin);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = "Coin başarıyla eklendi.", coinId = coin.Id });
         }
 
-        var coin = new Coin
+        [HttpPut("coin/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> UpdateCoin(int id, [FromBody] CoinRequest request)
         {
-            Name = request.Name,
-            Symbol = request.Symbol,
-            CurrentPrice = request.CurrentPrice,
-            MarketCap = request.MarketCap,
-            CreatedAt = DateTime.UtcNow // Set creation timestamp
-        };
+            if (!ModelState.IsValid)
+                return ValidationProblem(ModelState);
 
-        _context.Coins.Add(coin);
-        await _context.SaveChangesAsync();
+            var coin = await _context.Coins.FindAsync(id);
+            if (coin == null)
+                return NotFound("Coin bulunamadı");
 
-        return Ok(new { message = "Coin başarıyla eklendi.", coinId = coin.Id });
-    }
-    catch (Exception ex)
-    {
-        return StatusCode(500, new { message = "Internal server error", error = ex.Message });
-    }
-}
+            coin.Name         = request.Name;
+            coin.Symbol       = request.Symbol;
+            coin.CurrentPrice = request.CurrentPrice;
+            coin.MarketCap    = request.MarketCap;
+            coin.UpdatedAt    = DateTime.UtcNow;
 
-[HttpPut("coin/{id}")]
-public async Task<IActionResult> UpdateCoin(int id, [FromBody] CoinRequest request)
-{
-    try
-    {
-        var coin = await _context.Coins.FindAsync(id);
-        if (coin == null)
-        {
-            return NotFound("Coin bulunamadı");
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = "Coin başarıyla güncellendi." });
         }
-
-        coin.Name = request.Name;
-        coin.Symbol = request.Symbol;
-        coin.CurrentPrice = request.CurrentPrice;
-        coin.MarketCap = request.MarketCap;
-        coin.UpdatedAt = DateTime.UtcNow; // Set update timestamp
-
-        await _context.SaveChangesAsync();
-
-        return Ok(new { message = "Coin başarıyla güncellendi." });
-    }
-    catch (Exception ex)
-    {
-        return StatusCode(500, new { message = "Internal server error", error = ex.Message });
-    }
-}
 
         [HttpDelete("coin/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteCoin(int id)
         {
-            try
-            {
-                var coin = await _context.Coins.FindAsync(id);
-                if (coin == null)
-                {
-                    return NotFound("Coin bulunamadı");
-                }
+            var coin = await _context.Coins.FindAsync(id);
+            if (coin == null)
+                return NotFound("Coin bulunamadı");
 
-                // First remove any favorites associated with this coin
-                var favorites = await _context.FavoriteCoins
-                    .Where(fc => fc.CoinId == id)
-                    .ToListAsync();
+            // Bu coin'e bağlı favoriler varsa önce onları sil
+            var favorites = await _context.FavoriteCoins
+                .Where(fc => fc.CoinId == id)
+                .ToListAsync();
 
-                if (favorites.Any())
-                {
-                    _context.FavoriteCoins.RemoveRange(favorites);
-                }
+            if (favorites.Any())
+                _context.FavoriteCoins.RemoveRange(favorites);
 
-                _context.Coins.Remove(coin);
-                await _context.SaveChangesAsync();
+            _context.Coins.Remove(coin);
+            await _context.SaveChangesAsync();
 
-                return Ok(new { message = "Coin başarıyla silindi." });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { message = "Internal server error", error = ex.Message });
-            }
+            return Ok(new { message = "Coin başarıyla silindi." });
         }
 
+        // Sağlık kontrolü
         [HttpGet("test")]
-        public IActionResult Test()
-        {
-            return Ok("Backend is working!");
-        }
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public IActionResult Test() => Ok("Backend is working!");
     }
 
-    public class FavoriteRequest
+    // -------------------- DTOs --------------------
+
+    public sealed class FavoriteRequest
     {
-        public int UserId { get; set; }
-        public int CoinId { get; set; }
+        [Range(1, int.MaxValue)] public int UserId { get; init; }
+        [Range(1, int.MaxValue)] public int CoinId { get; init; }
     }
 
-    public class CoinRequest
+    public sealed class CoinRequest
     {
-        public string Name { get; set; }
-        public string Symbol { get; set; }
-        public decimal CurrentPrice { get; set; }
-        public decimal MarketCap { get; set; }
+        [Required] public string Name   { get; init; } = string.Empty;   // CS8618 fix
+        [Required] public string Symbol { get; init; } = string.Empty;   // CS8618 fix
+        [Range(0, double.MaxValue)] public decimal CurrentPrice { get; init; }
+        [Range(0, double.MaxValue)] public decimal MarketCap    { get; init; }
     }
 }

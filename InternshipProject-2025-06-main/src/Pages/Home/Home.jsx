@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+﻿import React, { useContext, useEffect, useState } from 'react';
 import './Home.css';
 import { CoinContext } from '../../context/CoinContext';
 import { Link } from 'react-router-dom';
@@ -17,10 +17,10 @@ const Home = () => {
   };
 
   const formatNumber = (value) => {
-    if (!value || isNaN(value)) return `${currency?.symbol || '₺'}0`;
+    if (!value || isNaN(value)) return `${currency?.symbol || 'â‚º'}0`;
 
     const convertedValue = safeConvertPrice(value, 'usd');
-    const symbol = currency?.symbol || '₺';
+    const symbol = currency?.symbol || 'â‚º';
 
     if (convertedValue >= 1e12) return `${symbol}${(convertedValue / 1e12).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}T`;
     if (convertedValue >= 1e9) return `${symbol}${(convertedValue / 1e9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}B`;
@@ -29,10 +29,10 @@ const Home = () => {
   };
 
   const formatPrice = (price) => {
-    if (!price || isNaN(price)) return `${currency?.symbol || '₺'}0`;
+    if (!price || isNaN(price)) return `${currency?.symbol || 'â‚º'}0`;
 
     const convertedPrice = safeConvertPrice(price, 'usd');
-    const symbol = currency?.symbol || '₺';
+    const symbol = currency?.symbol || 'â‚º';
 
     if (convertedPrice >= 1e12) return `${symbol}${(convertedPrice / 1e12).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}T`;
     if (convertedPrice >= 1e9) return `${symbol}${(convertedPrice / 1e9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace('.', ',')}B`;
@@ -105,7 +105,7 @@ const Home = () => {
             <button type="submit">Arama</button>
           </form>
           <Link to="/price-alerts" className="price-alert-btn">
-            🔔 Fiyat Alarmı Oluştur
+            ğŸ”” Fiyat Alarmı Oluştur
           </Link>
         </div>
       </div>
@@ -123,7 +123,7 @@ const Home = () => {
               userSelect: 'none',
             }}
           >
-            # {sortBy === 'market_cap' && (sortDirection === 'asc' ? '▲' : '▼')}
+            # {sortBy === 'market_cap' && (sortDirection === 'asc' ? 'â–²' : 'â–¼')}
           </p>
 
           <p>İşlem Çifti</p>
@@ -139,10 +139,10 @@ const Home = () => {
               userSelect: 'none',
             }}
           >
-            Güncel Fiyat {sortBy === 'price' && (sortDirection === 'asc' ? '▲' : '▼')}
+            GĞ¼ncel Fiyat {sortBy === 'price' && (sortDirection === 'asc' ? 'â–²' : 'â–¼')}
           </p>
 
-          <p style={{ textAlign: 'center' }}>24s % Değişim</p>
+          <p style={{ textAlign: 'center' }}>24s % DeÄŸişim</p>
 
           <p
             className="volume"
@@ -157,12 +157,12 @@ const Home = () => {
               textAlign: 'right',
             }}
           >
-            24s Hacim {sortBy === 'volume' && (sortDirection === 'asc' ? '▲' : '▼')}
+            24s Hacim {sortBy === 'volume' && (sortDirection === 'asc' ? 'â–²' : 'â–¼')}
           </p>
         </div>
 
         {displayCoin.length === 0 ? (
-          <p>Yükleniyor veya veri yok...</p>
+          <p>YĞ¼kleniyor veya veri yok...</p>
         ) : (
           displayCoin.slice(0, 50).map((item = {}, index) => (
             <Link
@@ -208,3 +208,4 @@ const Home = () => {
 };
 
 export default Home;
+

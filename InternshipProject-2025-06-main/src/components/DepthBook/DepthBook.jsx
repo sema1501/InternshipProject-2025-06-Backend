@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+﻿import React, { useEffect, useState, useRef } from 'react';
 import './DepthBook.css';
 
 const BINANCE_WS_URL = 'wss://stream.binance.com:9443/ws/btcusdt@depth20@100ms';
@@ -86,3 +86,5 @@ const DepthBook = () => {
 };
 
 export default DepthBook;
+
+

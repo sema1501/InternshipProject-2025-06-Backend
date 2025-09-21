@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+ï»¿import "@testing-library/jest-dom";
 jest.mock("sweetalert2");
 
 // Orijinalleri sakla
@@ -9,7 +9,7 @@ let warnSpy;
 let errorSpy;
 
 beforeAll(() => {
-  // React Router future flag uyarýlarýný sustur
+  // React Router future flag uyarÄ±larÄ±nÄ± sustur
   warnSpy = jest.spyOn(console, "warn").mockImplementation((...args) => {
     const first = args[0];
     if (typeof first === "string" && first.includes("React Router Future Flag Warning")) {
@@ -18,7 +18,7 @@ beforeAll(() => {
     realWarn(...args);
   });
 
-  // jsdom CSS parse hatasýný (ve Swal ilgili stylesheet gürültüsünü) sustur
+  // jsdom CSS parse hatasÄ±nÄ± (ve Swal ilgili stylesheet gÃ¼rÃ¼ltÃ¼sÃ¼nÃ¼) sustur
   errorSpy = jest.spyOn(console, "error").mockImplementation((...args) => {
     const first = args[0];
 
@@ -41,3 +41,4 @@ afterAll(() => {
   if (warnSpy?.mockRestore) warnSpy.mockRestore();
   if (errorSpy?.mockRestore) errorSpy.mockRestore();
 });
+

@@ -1,7 +1,10 @@
+﻿/* eslint-disable import/first */
+
+
 import React, { useContext, useState, useEffect } from 'react'
-// Türkçe karakterler için güvenli base64 decode
+// TĞ¼rkçe karakterler için gĞ¼venli base64 decode
 function b64DecodeUnicode(str) {
-  // atob ile base64 decode, sonra decodeURIComponent ile UTF-8 karakterleri düzelt
+  // atob ile base64 decode, sonra decodeURIComponent ile UTF-8 karakterleri dĞ¼zelt
   return decodeURIComponent(Array.prototype.map.call(atob(str), function(c) {
     return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
   }).join(''));
@@ -23,7 +26,7 @@ const Navbar = () => {
   const [showProfileMenu, setShowProfileMenu] = useState(false)
   
   useEffect(() => {
-    // Token kontrolü ve kullanıcı bilgilerini al
+    // Token kontrolĞ¼ ve kullanıcı bilgilerini al
     const checkAuthStatus = () => {
       const token = localStorage.getItem('authToken')
       if (token) {
@@ -47,24 +50,24 @@ const Navbar = () => {
       }
     }
 
-    // İlk yüklemede kontrol et
+    // İlk yĞ¼klemede kontrol et
     checkAuthStatus()
 
-    // Storage değişikliklerini dinle (diğer tab'lardan değişiklik gelirse)
+    // Storage deÄŸişikliklerini dinle (diÄŸer tab'lardan deÄŸişiklik gelirse)
     const handleStorageChange = (e) => {
       if (e.key === 'authToken') {
         checkAuthStatus()
       }
     }
 
-    // Custom event listener ekle (aynı tab'da değişiklik olursa)
+    // Custom event listener ekle (aynı tab'da deÄŸişiklik olursa)
     const handleAuthChange = () => {
       checkAuthStatus()
     }
 
     window.addEventListener('storage', handleStorageChange)
     window.addEventListener('authChange', handleAuthChange)
-  // Türkçe karakterler için JWT payload decode
+  // TĞ¼rkçe karakterler için JWT payload decode
   function b64DecodeUnicode(str) {
     return decodeURIComponent(Array.prototype.map.call(atob(str), c =>
       '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
@@ -83,13 +86,13 @@ const Navbar = () => {
         setCurrency({name: "usd", symbol: "$"});
         break;
       case "eur":
-        setCurrency({name: "eur", symbol: "€"});
+        setCurrency({name: "eur", symbol: "â‚¬"});
         break;
       case "try":
-        setCurrency({name: "try", symbol: "₺"});
+        setCurrency({name: "try", symbol: "â‚º"});
         break;
       default:
-        setCurrency({name: "try", symbol: "₺"});
+        setCurrency({name: "try", symbol: "â‚º"});
         break;
     }
   }
@@ -101,7 +104,7 @@ const Navbar = () => {
     setUserProfile(null)
     setShowProfileMenu(false)
     
-    // Auth değişikliği event'i dispatch et
+    // Auth deÄŸişikliÄŸi event'i dispatch et
     window.dispatchEvent(new Event('authChange'));
     
     navigate('/')
@@ -111,7 +114,7 @@ const Navbar = () => {
     setShowProfileMenu(!showProfileMenu)
   }
 
-  // Menü dışında tıklanırsa kapat
+  // MenĞ¼ dışında tıklanırsa kapat
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!event.target.closest('.profile-dropdown')) {
@@ -152,7 +155,7 @@ const Navbar = () => {
           title={isDark ? 'Light Mode' : 'Dark Mode'}
         >
           <span className="theme-toggle-icon">
-            {isDark ? '☀️' : '🌙'}
+            {isDark ? 'â˜€ï¸' : 'ğŸŒ™'}
           </span>
         </button>
         
@@ -163,13 +166,13 @@ const Navbar = () => {
             <button 
               className="profile-button" 
               onClick={toggleProfileMenu}
-              title="Profil Menüsü"
+              title="Profil MenĞ¼sĞ¼"
             >
               <div className="profile-avatar">
                 {userProfile?.name?.charAt(0).toUpperCase() || 'U'}
               </div>
               <span className="profile-name">{userProfile?.name || 'Kullanıcı'}</span>
-              <span className="dropdown-arrow">▼</span>
+              <span className="dropdown-arrow">â–¼</span>
             </button>
             
             {showProfileMenu && (
@@ -204,7 +207,7 @@ const Navbar = () => {
                     }} 
                     className="menu-item"
                   >
-                    👤 Profili Görüntüle
+                    ğŸ‘¤ Profili GörĞ¼ntĞ¼le
                   </button>
                   <button 
                     onClick={() => {
@@ -213,14 +216,14 @@ const Navbar = () => {
                     }} 
                     className="menu-item"
                   >
-                    ⚙️ Profil Ayarları
+                    âš™ï¸ Profil Ayarları
                   </button>
                   <hr className="menu-divider" />
                   <button 
                     onClick={handleLogout} 
                     className="menu-item logout-item"
                   >
-                    🚪 Çıkış Yap
+                    ğŸšª Çıkış Yap
                   </button>
                 </div>
               </div>
@@ -238,3 +241,7 @@ const Navbar = () => {
 }
 
 export default Navbar
+
+
+
+

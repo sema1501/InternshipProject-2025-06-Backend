@@ -1,4 +1,4 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 
 // API Configuration
 const COINGECKO_API_KEY = process.env.REACT_APP_COINGECKO_API_KEY;
@@ -149,8 +149,8 @@ class ApiService {
     // --- Price Alerts ---
 async createPriceAlert(alertData, token) {
     try {
-        console.log("🔎 Gönderilen alertData:", JSON.stringify(alertData, null, 2));
-        console.log("🧪 Tipler:", {
+        console.log("ğŸ” Gönderilen alertData:", JSON.stringify(alertData, null, 2));
+        console.log("ğŸ§ª Tipler:", {
   coinId: typeof alertData.coinId,
   targetPrice: typeof alertData.targetPrice,
   alertType: typeof alertData.alertType
@@ -159,7 +159,7 @@ async createPriceAlert(alertData, token) {
 
         const response = await axios.post(
             `${this.backendBaseURL}/api/pricealert`,
-            alertData,  // Doğrudan DTO objesi
+            alertData,  // DoÄŸrudan DTO objesi
             {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -169,7 +169,7 @@ async createPriceAlert(alertData, token) {
         );
         return response.data;
     } catch (error) {
-        console.error('❌ Price alert creation failed:', {
+        console.error('âŒ Price alert creation failed:', {
             request: error.config?.data,
             response: error.response?.data,
             status: error.response?.status
@@ -229,7 +229,7 @@ async createPriceAlert(alertData, token) {
         try {
             const response = await axios.put(
                 `${this.backendBaseURL}/api/pricealert/${alertId}/status`,
-                { isActive }, // ✅ backend model ile uyumlu nesne formatında gönder
+                { isActive }, // âœ… backend model ile uyumlu nesne formatında gönder
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -394,3 +394,5 @@ async createPriceAlert(alertData, token) {
 
 const apiService = new ApiService();
 export default apiService;
+
+
