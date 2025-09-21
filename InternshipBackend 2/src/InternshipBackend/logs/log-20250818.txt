@@ -1,9 +1,0 @@
-2025-08-18 10:44:44.844 +03:00 [INF] Uygulama başlatiliyor...
-2025-08-18 10:44:44.884 +03:00 [INF] 📡 Price Alert background service started
-2025-08-18 10:44:45.087 +03:00 [INF] Now listening on: http://localhost:5002
-2025-08-18 10:44:45.089 +03:00 [INF] Application started. Press Ctrl+C to shut down.
-2025-08-18 10:44:45.090 +03:00 [INF] Hosting environment: Development
-2025-08-18 10:44:45.090 +03:00 [INF] Content root path: C:\Users\Saadet\InternshipProject-2025-06-Backend\InternshipBackend 2\src\InternshipBackend
-2025-08-18 10:45:43.772 +03:00 [WRN] Failed to determine the https port for redirect.
-2025-08-18 10:48:10.690 +03:00 [INF] Kullanıcı giriş yaptı: Saadet Elizaveta Babal (ID: 1) - IP: ::1
-2025-08-18 10:48:10.696 +03:00 [INF] Kullanıcı giriş yaptı: Saadet Elizaveta Babal (ID: 1) - IP: ::1

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import './PriceAlert.css';
 import apiService from '../../services/apiService';
 import { CoinContext } from '../../context/CoinContext';
@@ -60,11 +60,11 @@ const PriceAlert = () => {
 
     const parsedPrice = parseFloat(targetPrice);
     if (!selectedCoin || isNaN(parsedPrice) || parsedPrice <= 0) {
-        alert('LĞ¼tfen geçerli bir coin ve pozitif hedef fiyat girin!');
+        alert('Lütfen geçerli bir coin ve pozitif hedef fiyat girin!');
         return;
     }
 
-    // API'nin beklediÄŸi formatta veri oluştur (createAlertDto içinde)
+    // API'nin beklediği formatta veri oluştur (createAlertDto içinde)
    const requestData = {
     coinId: selectedCoin,
     targetPrice: parseFloat(targetPrice),
@@ -74,7 +74,7 @@ const PriceAlert = () => {
 
     
     console.log("Gönderilen veri:", requestData);
-    console.log("Token deÄŸerim:", token);
+    console.log("Token değerim:", token);
     
 
     try {
@@ -90,13 +90,13 @@ const PriceAlert = () => {
     try {
         const raw = error.response?.data;
 
-        // EÄŸer response JSON ise, ayrıştır
+        // Eğer response JSON ise, ayrıştır
         if (raw instanceof Blob) {
             const text = await raw.text();
-            console.error('âŒ Price alert creation failed (from Blob):', text);
+            console.error('❌ Price alert creation failed (from Blob):', text);
             alert('Alarm oluşturulamadı! Hata:\n' + text);
         } else if (typeof raw === 'string') {
-            console.error('âŒ Price alert creation failed (string):', raw);
+            console.error('❌ Price alert creation failed (string):', raw);
             alert('Alarm oluşturulamadı! Hata:\n' + raw);
         } else if (raw?.errors) {
             const messages = Object.entries(raw.errors)
@@ -109,7 +109,7 @@ const PriceAlert = () => {
             alert('Alarm oluşturulamadı! Bilinmeyen hata:\n' + JSON.stringify(raw || error.message));
         }
     } catch (e) {
-        console.error('Hata mesajı çözĞ¼mlenemedi:', e);
+        console.error('Hata mesajı çözümlenemedi:', e);
         alert('Alarm oluşturulamadı! Hata okunamadı.');
     }
 }
@@ -119,7 +119,7 @@ const PriceAlert = () => {
 
 
     const handleDeleteAlert = async (alertId) => {
-        if (window.confirm('Bu alarmı silmek istediÄŸinizden emin misiniz?')) {
+        if (window.confirm('Bu alarmı silmek istediğinizden emin misiniz?')) {
             try {
                 await apiService.deletePriceAlert(alertId, token);
                 await fetchAlerts();
@@ -137,7 +137,7 @@ const PriceAlert = () => {
             await fetchAlerts();
         } catch (error) {
             console.error('Error updating alert status:', error);
-            alert('Alarm durumu gĞ¼ncellenirken hata oluştu!');
+            alert('Alarm durumu güncellenirken hata oluştu!');
         }
     };
 
@@ -166,7 +166,7 @@ const PriceAlert = () => {
             <div className="price-alert-container">
                 <div className="auth-required">
                     <h2>Giriş Gerekli</h2>
-                    <p>Fiyat alarmı oluşturmak için Giriş yapmalısınız.</p>
+                    <p>Fiyat alarmı oluşturmak için giriş yapmalısınız.</p>
                 </div>
             </div>
         );
@@ -233,13 +233,13 @@ const PriceAlert = () => {
                         </div>
 
                         <div className="form-group">
-                            <label>Alarm TĞ¼rĞ¼:</label>
+                            <label>Alarm Türü:</label>
                             <select 
                                 value={alertType} 
                                 onChange={(e) => setAlertType(e.target.value)}
                             >
-                                <option value="ABOVE">Yukarı (Fiyat hedefin Ğ¼zerine çıktıÄŸında)</option>
-                                <option value="BELOW">AşaÄŸı (Fiyat hedefin altına dĞ¼ştĞ¼ÄŸĞ¼nde)</option>
+                                <option value="ABOVE">Yukarı (Fiyat hedefin üzerine çıktığında)</option>
+                                <option value="BELOW">Aşağı (Fiyat hedefin altına düştüğünde)</option>
                             </select>
                         </div>
 
@@ -271,7 +271,7 @@ const PriceAlert = () => {
             <div className="alerts-list">
                 <h3>Aktif Alarmlarım</h3>
                 {loading ? (
-                    <div className="loading">Alarmlar yĞ¼kleniyor...</div>
+                    <div className="loading">Alarmlar yükleniyor...</div>
                 ) : alerts.filter(a => a.isActive && !a.isTriggered).length === 0 ? (
                     <div className="no-alerts">
                         <p>Aktif alarmınız yok.</p>
@@ -295,19 +295,19 @@ const PriceAlert = () => {
                                             onClick={() => handleDeleteAlert(alert.id)}
                                             title="Alarmı Sil"
                                         >
-                                            ğŸ—‘ï¸
+                                            🗑️
                                         </button>
                                     </div>
                                 </div>
                                 <div className="alert-details">
                                     <div className="price-info">
                                         <span className="current-price">
-                                            GĞ¼ncel: {formatPrice(getCurrentPrice(alert.coinId))}
+                                            Güncel: {formatPrice(getCurrentPrice(alert.coinId))}
                                         </span>
                                         <span className={`target-price ${alert.alertType.toLowerCase()}`}>
                                             Hedef: {formatPrice(alert.targetPrice)} 
                                             <span className="alert-type">
-                                                ({alert.alertType === 'ABOVE' ? 'â†—ï¸' : 'â†˜ï¸'})
+                                                ({alert.alertType === 'ABOVE' ? '↗️' : '↘️'})
                                             </span>
                                         </span>
                                     </div>
@@ -317,7 +317,7 @@ const PriceAlert = () => {
                                         </div>
                                     )}
                                     <div className="alert-status">
-                                        <span className="status active">ğŸŸ¢ Aktif</span>
+                                        <span className="status active">🟢 Aktif</span>
                                     </div>
                                     <div className="created-date">
                                         Oluşturulma: {formatDate(alert.createdAt)}
@@ -333,7 +333,7 @@ const PriceAlert = () => {
             <div className="alerts-list">
                 <h3>Gerçekleşen Alarmlar</h3>
                 {loading ? (
-                    <div className="loading">Alarmlar yĞ¼kleniyor...</div>
+                    <div className="loading">Alarmlar yükleniyor...</div>
                 ) : alerts.filter(a => a.isTriggered).length === 0 ? (
                     <div className="no-alerts">
                         <p>Gerçekleşen alarmınız yok.</p>
@@ -350,19 +350,19 @@ const PriceAlert = () => {
                                             onClick={() => handleDeleteAlert(alert.id)}
                                             title="Alarmı Sil"
                                         >
-                                            ğŸ—‘ï¸
+                                            🗑️
                                         </button>
                                     </div>
                                 </div>
                                 <div className="alert-details">
                                     <div className="price-info">
                                         <span className="current-price">
-                                            GĞ¼ncel: {formatPrice(getCurrentPrice(alert.coinId))}
+                                            Güncel: {formatPrice(getCurrentPrice(alert.coinId))}
                                         </span>
                                         <span className={`target-price ${alert.alertType.toLowerCase()}`}>
                                             Hedef: {formatPrice(alert.targetPrice)} 
                                             <span className="alert-type">
-                                                ({alert.alertType === 'ABOVE' ? 'â†—ï¸' : 'â†˜ï¸'})
+                                                ({alert.alertType === 'ABOVE' ? '↗️' : '↘️'})
                                             </span>
                                         </span>
                                     </div>
@@ -373,7 +373,7 @@ const PriceAlert = () => {
                                     )}
                                     <div className="alert-status">
                                         <span className="status triggered">
-                                            âœ… Tetiklendi ({formatDate(alert.triggeredAt)})
+                                            ✅ Tetiklendi ({formatDate(alert.triggeredAt)})
                                         </span>
                                     </div>
                                     <div className="created-date">
@@ -390,5 +390,3 @@ const PriceAlert = () => {
 };
 
 export default PriceAlert;
-
-

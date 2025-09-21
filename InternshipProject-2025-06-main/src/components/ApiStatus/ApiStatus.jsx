@@ -1,4 +1,4 @@
-﻿import React, { useContext } from 'react';
+import React, { useContext } from 'react';
 import { CoinContext } from '../../context/CoinContext';
 import './ApiStatus.css';
 
@@ -15,27 +15,27 @@ const ApiStatus = () => {
                 <div className="status-item">
                     <span className="status-label">CoinGecko:</span>
                     <span className={`status-indicator ${apiStatus.coingecko ? 'online' : 'offline'}`}>
-                        {apiStatus.coingecko ? 'ğŸŸ¢ Online' : 'ğŸ”´ Offline'}
+                        {apiStatus.coingecko ? '🟢 Online' : '🔴 Offline'}
                     </span>
                     <span className="api-key-status">
-                        {apiConfig.hasApiKeys.coingecko ? 'ğŸ”‘ API Key' : 'ğŸ†“ Free Tier'}
+                        {apiConfig.hasApiKeys.coingecko ? '🔑 API Key' : '🆓 Free Tier'}
                     </span>
                 </div>
 
                 <div className="status-item">
                     <span className="status-label">Exchange Rate:</span>
                     <span className={`status-indicator ${apiStatus.exchangeRate ? 'online' : 'offline'}`}>
-                        {apiStatus.exchangeRate ? 'ğŸŸ¢ Online' : 'ğŸ”´ Offline'}
+                        {apiStatus.exchangeRate ? '🟢 Online' : '🔴 Offline'}
                     </span>
                     <span className="api-key-status">
-                        {apiConfig.hasApiKeys.exchangeRate ? 'ğŸ”‘ API Key' : 'ğŸ†“ Free Tier'}
+                        {apiConfig.hasApiKeys.exchangeRate ? '🔑 API Key' : '🆓 Free Tier'}
                     </span>
                 </div>
 
                 <div className="status-item">
                     <span className="status-label">Backend:</span>
                     <span className={`status-indicator ${apiStatus.backend ? 'online' : 'offline'}`}>
-                        {apiStatus.backend ? 'ğŸŸ¢ Online' : 'ğŸ”´ Offline'}
+                        {apiStatus.backend ? '🟢 Online' : '🔴 Offline'}
                     </span>
                     <span className="api-key-status">
                         {apiConfig.backendUrl}
@@ -45,7 +45,7 @@ const ApiStatus = () => {
                 {apiConfig.hasApiKeys.fixer && (
                     <div className="status-item">
                         <span className="status-label">Fixer.io:</span>
-                        <span className="status-indicator">ğŸ”‘ Backup API</span>
+                        <span className="status-indicator">🔑 Backup API</span>
                     </div>
                 )}
             </div>
@@ -53,9 +53,9 @@ const ApiStatus = () => {
             <div className="api-info">
                 <h4>API Key Status:</h4>
                 <ul>
-                    <li>CoinGecko: {apiConfig.hasApiKeys.coingecko ? 'âœ… Configured' : 'âŒ Not configured (using free tier)'}</li>
-                    <li>Exchange Rate: {apiConfig.hasApiKeys.exchangeRate ? 'âœ… Configured' : 'âŒ Not configured (using free tier)'}</li>
-                    <li>Fixer.io: {apiConfig.hasApiKeys.fixer ? 'âœ… Configured (backup)' : 'âŒ Not configured'}</li>
+                    <li>CoinGecko: {apiConfig.hasApiKeys.coingecko ? '✅ Configured' : '❌ Not configured (using free tier)'}</li>
+                    <li>Exchange Rate: {apiConfig.hasApiKeys.exchangeRate ? '✅ Configured' : '❌ Not configured (using free tier)'}</li>
+                    <li>Fixer.io: {apiConfig.hasApiKeys.fixer ? '✅ Configured (backup)' : '❌ Not configured'}</li>
                 </ul>
                 
                 <div className="api-limits">
@@ -72,4 +72,3 @@ const ApiStatus = () => {
 };
 
 export default ApiStatus;
-

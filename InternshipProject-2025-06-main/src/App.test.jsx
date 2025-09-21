@@ -50,4 +50,3 @@ test('App renders without crashing', () => {
   expect(screen.getByTestId('home')).toBeInTheDocument();
   expect(screen.getByTestId('navbar')).toBeInTheDocument();
 });
-

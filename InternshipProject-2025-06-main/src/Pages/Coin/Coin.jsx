@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useContext, useRef } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import './Coin.css';
 import { useParams } from 'react-router-dom';
 import { CoinContext } from '../../context/CoinContext';
@@ -170,11 +170,11 @@ const BinanceCoin = () => {
   }
 
   const formatNumber = (value) => {
-  if (!value || isNaN(value)) return `â‚º0`;  // Return â‚º0 if the value is falsy or not a valid number
+  if (!value || isNaN(value)) return `₺0`;  // Return ₺0 if the value is falsy or not a valid number
 
   // Convert USD value to selected currency
   const convertedValue = convertPrice ? convertPrice(value, 'usd') : value;
-  const symbol = currency.symbol || 'â‚º';
+  const symbol = currency.symbol || '₺';
 
   // Formatting for large numbers (trillions, billions, millions)
   if (convertedValue >= 1e12) return `${symbol}${(convertedValue / 1e12).toFixed(2).replace('.', ',')}T`;
@@ -203,12 +203,12 @@ const BinanceCoin = () => {
 
       <div className="binance-stats">
         <div className="stat-card">
-          <h3>GĞ¼ncel Fiyat</h3>
+          <h3>Güncel Fiyat</h3>
           <p>{currency.symbol} {formatNumber(coinData.price)}</p>
         </div>
 
         <div className="stat-card">
-          <h3>24s DeÄŸişim</h3>
+          <h3>24s Değişim</h3>
           <p className={coinData.priceChange24h >= 0 ? 'positive' : 'negative'}>
             {coinData.priceChange24h.toFixed(2)}%
           </p>
@@ -220,12 +220,12 @@ const BinanceCoin = () => {
         </div>
 
         <div className="stat-card">
-          <h3>Piyasa DeÄŸeri</h3>
+          <h3>Piyasa Değeri</h3>
           <p>{currency.symbol}{formatNumber(coinData.marketCap)}</p>
         </div>
 
         <div className="stat-card">
-          <h3>Fiyat DeÄŸişimi(90 gĞ¼n)</h3>
+          <h3>Fiyat Değişimi(90 gün)</h3>
           <p className={coinData.priceChange90d >= 0 ? 'positive' : 'negative'}>
             {coinData.priceChange90d.toFixed(2)}%
           </p>
@@ -245,4 +245,3 @@ const BinanceCoin = () => {
 };
 
 export default BinanceCoin;
-

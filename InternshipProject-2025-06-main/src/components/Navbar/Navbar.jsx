@@ -1,137 +1,113 @@
-﻿/* eslint-disable import/first */
+import React, { useContext, useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
+import './Navbar.css';
+import logo from '../../assets/roobit.svg';
+import { CoinContext } from '../../context/CoinContext';
+import { useTheme } from '../../context/ThemeContext';
+import NotificationButton from '../NotificationButton';
+import CurrencyDropdown from './CurrencyDropdown';
 
-import React, { useContext, useState, useEffect } from 'react'
-// TĞ¼rkçe karakterler için gĞ¼venli base64 decode
+// JWT base64url güvenli decode (Türkçe karakter uyumlu)
 function b64DecodeUnicode(str) {
-  // atob ile base64 decode, sonra decodeURIComponent ile UTF-8 karakterleri dĞ¼zelt
-  return decodeURIComponent(Array.prototype.map.call(atob(str), function(c) {
-    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-  }).join(''));
+  // base64url -> base64
+  const base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+  // atob + URI decode (UTF-8)
+  return decodeURIComponent(
+    Array.prototype.map.call(atob(padded), c =>
+      '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+    ).join('')
+  );
 }
-import './Navbar.css'
-import logo from '../../assets/roobit.svg'
-import { CoinContext } from '../../context/CoinContext'
-import { Link, useNavigate } from 'react-router-dom'
-import { useTheme } from '../../context/ThemeContext'
-import NotificationButton from '../NotificationButton'
-import CurrencyDropdown from './CurrencyDropdown'
 
 const Navbar = () => {
-  const {setCurrency, currency} = useContext(CoinContext)
-  const navigate = useNavigate()
-  const { isDark, toggleTheme } = useTheme()
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
-  const [userProfile, setUserProfile] = useState(null)
-  const [showProfileMenu, setShowProfileMenu] = useState(false)
-  
+  const { setCurrency, currency } = useContext(CoinContext); // currency kullanılmıyorsa istersen kaldırabilirsin
+  const navigate = useNavigate();
+  const { isDark, toggleTheme } = useTheme();
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userProfile, setUserProfile] = useState(null);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+
   useEffect(() => {
-    // Token kontrolĞ¼ ve kullanıcı bilgilerini al
     const checkAuthStatus = () => {
-      const token = localStorage.getItem('authToken')
-      if (token) {
-        setIsLoggedIn(true)
-        // Token'dan kullanıcı bilgilerini al
-        try {
-          const payload = JSON.parse(b64DecodeUnicode(token.split('.')[1]))
-          setUserProfile({
-            name: payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] || payload.name || 'Kullanıcı',
-            username: payload.username || 'user',
-            email: payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'] || payload.email || '',
-            roles: payload.role ? (Array.isArray(payload.role) ? payload.role : [payload.role]) : []
-          })
-        } catch (error) {
-          console.error('Token decode error:', error)
-          setUserProfile({ name: 'Kullanıcı', username: 'user', email: '', roles: [] })
-        }
-      } else {
-        setIsLoggedIn(false)
-        setUserProfile(null)
+      const token = localStorage.getItem('authToken');
+      if (!token) {
+        setIsLoggedIn(false);
+        setUserProfile(null);
+        return;
       }
-    }
 
-    // İlk yĞ¼klemede kontrol et
-    checkAuthStatus()
+      setIsLoggedIn(true);
+      try {
+        const payload = JSON.parse(b64DecodeUnicode(token.split('.')[1]));
+        setUserProfile({
+          name:
+            payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] ||
+            payload.name ||
+            'Kullanıcı',
+          username: payload.username || 'user',
+          email:
+            payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'] ||
+            payload.email ||
+            '',
+          roles: payload.role
+            ? Array.isArray(payload.role)
+              ? payload.role
+              : [payload.role]
+            : [],
+        });
+      } catch (err) {
+        console.error('Token decode error:', err);
+        setUserProfile({ name: 'Kullanıcı', username: 'user', email: '', roles: [] });
+      }
+    };
 
-    // Storage deÄŸişikliklerini dinle (diÄŸer tab'lardan deÄŸişiklik gelirse)
+    // ilk yüklemede kontrol
+    checkAuthStatus();
+
+    // diğer sekmelerden auth değişirse
     const handleStorageChange = (e) => {
-      if (e.key === 'authToken') {
-        checkAuthStatus()
-      }
-    }
+      if (e.key === 'authToken') checkAuthStatus();
+    };
+    // aynı sekmede (manuel dispatch ettiğimiz) değişiklikler için
+    const handleAuthChange = () => checkAuthStatus();
 
-    // Custom event listener ekle (aynı tab'da deÄŸişiklik olursa)
-    const handleAuthChange = () => {
-      checkAuthStatus()
-    }
-
-    window.addEventListener('storage', handleStorageChange)
-    window.addEventListener('authChange', handleAuthChange)
-  // TĞ¼rkçe karakterler için JWT payload decode
-  function b64DecodeUnicode(str) {
-    return decodeURIComponent(Array.prototype.map.call(atob(str), c =>
-      '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-    ).join(''));
-  }
-
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('authChange', handleAuthChange);
     return () => {
-      window.removeEventListener('storage', handleStorageChange)
-      window.removeEventListener('authChange', handleAuthChange)
-    }
-  }, [])
-  
-  const currencyHandler = (event) => {
-    switch (event.target.value) {
-      case "usd":
-        setCurrency({name: "usd", symbol: "$"});
-        break;
-      case "eur":
-        setCurrency({name: "eur", symbol: "â‚¬"});
-        break;
-      case "try":
-        setCurrency({name: "try", symbol: "â‚º"});
-        break;
-      default:
-        setCurrency({name: "try", symbol: "â‚º"});
-        break;
-    }
-  }
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('authChange', handleAuthChange);
+    };
+  }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('authToken')
-    localStorage.removeItem('user')
-    setIsLoggedIn(false)
-    setUserProfile(null)
-    setShowProfileMenu(false)
-    
-    // Auth deÄŸişikliÄŸi event'i dispatch et
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+    setIsLoggedIn(false);
+    setUserProfile(null);
+    setShowProfileMenu(false);
     window.dispatchEvent(new Event('authChange'));
-    
-    navigate('/')
-  }
+    navigate('/');
+  };
 
-  const toggleProfileMenu = () => {
-    setShowProfileMenu(!showProfileMenu)
-  }
+  const toggleProfileMenu = () => setShowProfileMenu((s) => !s);
 
-  // MenĞ¼ dışında tıklanırsa kapat
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (!event.target.closest('.profile-dropdown')) {
-        setShowProfileMenu(false)
-      }
-    }
-    
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+      if (!event.target.closest('.profile-dropdown')) setShowProfileMenu(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   return (
-    <div className='navbar'>
+    <div className="navbar">
       <Link to={''}>
-      <img src={logo} alt="" className='logo' />
+        <img src={logo} alt="roobit" className="logo" />
       </Link>
-      
+
       <ul>
         <Link to={'/'}><li>Home</li></Link>
         <Link to={'/orderbook'}><li>Order Book</li></Link>
@@ -146,41 +122,41 @@ const Navbar = () => {
           </>
         )}
       </ul>
-      
+
       <div className="nav-right">
         <CurrencyDropdown />
-        <button 
-          className="theme-toggle" 
+        <button
+          className="theme-toggle"
           onClick={toggleTheme}
           title={isDark ? 'Light Mode' : 'Dark Mode'}
         >
           <span className="theme-toggle-icon">
-            {isDark ? 'â˜€ï¸' : 'ğŸŒ™'}
+            {isDark ? '☀️' : '🌙'}
           </span>
         </button>
-        
+
         {isLoggedIn && <NotificationButton />}
-        
+
         {isLoggedIn ? (
           <div className="profile-dropdown">
-            <button 
-              className="profile-button" 
+            <button
+              className="profile-button"
               onClick={toggleProfileMenu}
-              title="Profil MenĞ¼sĞ¼"
+              title="Profil Menüsü"
             >
               <div className="profile-avatar">
-                {userProfile?.name?.charAt(0).toUpperCase() || 'U'}
+                {(userProfile?.name?.charAt(0) || 'U').toUpperCase()}
               </div>
               <span className="profile-name">{userProfile?.name || 'Kullanıcı'}</span>
-              <span className="dropdown-arrow">â–¼</span>
+              <span className="dropdown-arrow">▼</span>
             </button>
-            
+
             {showProfileMenu && (
               <div className="profile-menu">
                 <div className="profile-info">
                   <div className="profile-header">
                     <div className="profile-avatar-large">
-                      {userProfile?.name?.charAt(0).toUpperCase() || 'U'}
+                      {(userProfile?.name?.charAt(0) || 'U').toUpperCase()}
                     </div>
                     <div className="profile-details">
                       <h4>{userProfile?.name}</h4>
@@ -188,42 +164,37 @@ const Navbar = () => {
                       <p className="profile-email">{userProfile?.email}</p>
                     </div>
                   </div>
-                  
+
                   <div className="profile-roles">
                     <span className="roles-label">Roller:</span>
-                    {userProfile?.roles?.map((role, index) => (
-                      <span key={index} className="role-badge-small">
-                        {role}
-                      </span>
+                    {userProfile?.roles?.map((role, i) => (
+                      <span key={i} className="role-badge-small">{role}</span>
                     ))}
                   </div>
                 </div>
-                
+
                 <div className="profile-menu-actions">
-                  <button 
+                  <button
                     onClick={() => {
-                      navigate('/profile')
-                      setShowProfileMenu(false)
-                    }} 
+                      navigate('/profile');
+                      setShowProfileMenu(false);
+                    }}
                     className="menu-item"
                   >
-                    ğŸ‘¤ Profili GörĞ¼ntĞ¼le
+                    👤 Profili Görüntüle
                   </button>
-                  <button 
+                  <button
                     onClick={() => {
-                      navigate('/profile')
-                      setShowProfileMenu(false)
-                    }} 
+                      navigate('/profile');
+                      setShowProfileMenu(false);
+                    }}
                     className="menu-item"
                   >
-                    âš™ï¸ Profil Ayarları
+                    ⚙️ Profil Ayarları
                   </button>
                   <hr className="menu-divider" />
-                  <button 
-                    onClick={handleLogout} 
-                    className="menu-item logout-item"
-                  >
-                    ğŸšª Çıkış Yap
+                  <button onClick={handleLogout} className="menu-item logout-item">
+                    🚪 Çıkış Yap
                   </button>
                 </div>
               </div>
@@ -237,11 +208,7 @@ const Navbar = () => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Navbar
-
-
-
-
+export default Navbar;

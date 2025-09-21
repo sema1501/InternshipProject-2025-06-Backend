@@ -1,4 +1,4 @@
-﻿import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
 
@@ -18,7 +18,7 @@ export const ThemeProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    // Tema deÄŸiştiÄŸinde localStorage'a kaydet
+    // Tema değiştiğinde localStorage'a kaydet
     localStorage.setItem('theme', JSON.stringify(isDark));
     
     // Body'ye tema class'ını ekle
@@ -49,5 +49,3 @@ export const ThemeProvider = ({ children }) => {
 };
 
 export default ThemeContext;
-
-

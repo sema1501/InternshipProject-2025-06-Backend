@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import DepthBook from '../../components/DepthBook/DepthBook';
 
 const OrderBook = () => {
@@ -10,4 +10,3 @@ const OrderBook = () => {
 };
 
 export default OrderBook;
-

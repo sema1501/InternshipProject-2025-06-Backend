@@ -1,4 +1,4 @@
-﻿import { createContext, useState, useEffect, useRef, useCallback } from "react";
+import { createContext, useState, useEffect, useRef, useCallback } from "react";
 import apiService from '../services/apiService';
 
 export const CoinContext = createContext();
@@ -15,7 +15,7 @@ export const CoinContextProvider = ({ children }) => {
     const [allCoin, setAllCoin] = useState([]);
     const [currency, setCurrency] = useState({
         name: DEFAULT_CURRENCY,
-        symbol: DEFAULT_CURRENCY === "try" ? "â‚º" : DEFAULT_CURRENCY === "eur" ? "â‚¬" : "$"
+        symbol: DEFAULT_CURRENCY === "try" ? "₺" : DEFAULT_CURRENCY === "eur" ? "€" : "$"
     });
     const [exchangeRates, setExchangeRates] = useState({
         usd: 1,

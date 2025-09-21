@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import apiService from "../../services/apiService";
 import "./SignUp.css";
@@ -25,7 +25,7 @@ const SignUp = () => {
     e.preventDefault();
     
     if (!termsAccepted) {
-      setError("LĞ¼tfen kullanım koşullarını kabul edin.");
+      setError("Lütfen kullanım koşullarını kabul edin.");
       return;
     }
 
@@ -35,7 +35,7 @@ const SignUp = () => {
     try {
       const response = await apiService.register(formData.name, formData.username, formData.email, formData.password);
       
-      alert("Kayıt başarılı! Åimdi Giriş yapabilirsiniz.");
+      alert("Kayıt başarılı! Şimdi giriş yapabilirsiniz.");
       navigate('/signin'); // Redirect to signin page
     } catch (error) {
       console.error("Registration error:", error);
@@ -71,7 +71,7 @@ const SignUp = () => {
             <input
               type="text"
               name="name"
-              placeholder="ğŸ‘¤ Ad Soyad"
+              placeholder="👤 Ad Soyad"
               value={formData.name}
               onChange={handleChange}
               required
@@ -83,7 +83,7 @@ const SignUp = () => {
             <input
               type="text"
               name="username"
-              placeholder="ğŸ”– Kullanıcı Adı"
+              placeholder="🔖 Kullanıcı Adı"
               value={formData.username}
               onChange={handleChange}
               required
@@ -95,7 +95,7 @@ const SignUp = () => {
             <input
               type="email"
               name="email"
-              placeholder="ğŸ“§ E-posta"
+              placeholder="📧 E-posta"
               value={formData.email}
               onChange={handleChange}
               required
@@ -107,7 +107,7 @@ const SignUp = () => {
             <input
               type={showPassword ? "text" : "password"}
               name="password"
-              placeholder="ğŸ”’ Åifre"
+              placeholder="🔒 Şifre"
               value={formData.password}
               onChange={handleChange}
               required
@@ -119,7 +119,7 @@ const SignUp = () => {
               onClick={() => setShowPassword(!showPassword)}
               disabled={loading}
             >
-              {showPassword ? "ğŸ‘ï¸" : "ğŸ‘ï¸â€ğŸ—¨ï¸"}
+              {showPassword ? "👁️" : "👁️‍🗨️"}
             </button>
           </div>
 
@@ -149,5 +149,3 @@ const SignUp = () => {
 };
 
 export default SignUp;
-
-

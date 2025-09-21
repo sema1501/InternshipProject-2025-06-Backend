@@ -68,4 +68,3 @@ describe('App routing smoke tests', () => {
     expect(screen.getByTestId(testId)).toBeInTheDocument();
   });
 });
-

@@ -1,2 +1,1 @@
-﻿export { default } from './PriceAlert';
-
+export { default } from './PriceAlert';
