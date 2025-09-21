@@ -1,78 +1,116 @@
-using InternshipBackend.Models;
 using InternshipBackend.Data;
+using InternshipBackend.Options;
+using InternshipBackend.Models; // 👈 PriceAlert için gerekli
 using Microsoft.EntityFrameworkCore;
-using InternshipBackend.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
+
+namespace InternshipBackend.Services;
 
 public class PriceAlertBackgroundService : BackgroundService
 {
     private readonly IServiceProvider _services;
     private readonly ILogger<PriceAlertBackgroundService> _logger;
+    private readonly PriceAlertsOptions _pollOptions;
 
     public PriceAlertBackgroundService(
         IServiceProvider services,
-        ILogger<PriceAlertBackgroundService> logger)
+        ILogger<PriceAlertBackgroundService> logger,
+        Microsoft.Extensions.Options.IOptions<PriceAlertsOptions> pollOpt)
     {
         _services = services;
         _logger = logger;
+        _pollOptions = pollOpt.Value;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        _logger.LogInformation("📡 Price Alert background service started");
+        _logger.LogInformation("📡 Price Alert background service started (poll {Seconds}s)", _pollOptions.PollSeconds);
 
         while (!stoppingToken.IsCancellationRequested)
         {
             using var scope = _services.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var emailService = scope.ServiceProvider.GetRequiredService<IEmailService>();
-            var priceService = scope.ServiceProvider.GetRequiredService<ICoinService>();
+            var db            = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var priceProvider = scope.ServiceProvider.GetRequiredService<IPriceProvider>(); // fake/real
+            var tgClient      = scope.ServiceProvider.GetRequiredService<IPriceAlertTelegramClient>();
 
-            var alerts = await db.PriceAlerts
-                .Where(a => !a.IsTriggered)
-                .ToListAsync(stoppingToken);
+            List<PriceAlert> alerts;
+            try
+            {
+                alerts = await db.PriceAlerts
+                                 .Where(a => a.IsActive && !a.IsTriggered)
+                                 .ToListAsync(stoppingToken);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Failed to load active price alerts from database.");
+                await SafeDelay(stoppingToken);
+                continue;
+            }
 
-        foreach (var alert in alerts)
-{
-    var currentPrice = await priceService.GetCurrentPriceAsync(alert.CoinId);
+            foreach (var alert in alerts)
+            {
+                decimal currentPrice;
+                try
+                {
+                    currentPrice = await priceProvider.GetCurrentPriceAsync(alert.CoinId, stoppingToken);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "❌ Failed to fetch price for {CoinId}", alert.CoinId);
+                    continue;
+                }
 
-    bool shouldTrigger =
-        (alert.AlertType == "ABOVE" && currentPrice >= alert.TargetPrice) ||
-        (alert.AlertType == "BELOW" && currentPrice <= alert.TargetPrice);
+                _logger.LogInformation("🔎 Checking alert {Id} {CoinId} type={Type} thr={Thr}",
+                    alert.Id, alert.CoinId, alert.AlertType, alert.TargetPrice);
+                _logger.LogInformation("   Current price = {Price}", currentPrice);
 
-    if (shouldTrigger)
-    {
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == alert.UserId, stoppingToken);
+                var shouldTrigger =
+                    (alert.AlertType == "ABOVE" && currentPrice >= alert.TargetPrice) ||
+                    (alert.AlertType == "BELOW" && currentPrice <= alert.TargetPrice);
 
-        if (user == null || string.IsNullOrWhiteSpace(user.Email))
-        {
-            _logger.LogWarning($"⚠️ No user or email found for alert with UserId: {alert.UserId}");
-            continue;
-        }
+                _logger.LogInformation("   shouldTrigger = {Should}", shouldTrigger);
 
-        alert.IsTriggered = true;
-        alert.TriggeredAt = DateTime.UtcNow;
+                if (!shouldTrigger) continue;
 
-        try
-        {
-            await emailService.SendPriceAlertAsync(user, alert);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "❌ Failed to send email to {Email}", user.Email);
+                alert.IsTriggered  = true;
+                alert.TriggeredAt  = DateTime.UtcNow;
+                alert.IsActive     = false;
+
+                // ✉️ Telegram mesajı (okunabilirlik için 2 ondalık)
+                var message = $"""
+                💰 Fiyat Alarmı Tetiklendi
+                - Ürün: {alert.CoinId}
+                - Mevcut Fiyat: {currentPrice:N2}
+                - Alarm Eşiği: {alert.TargetPrice:N2}
+                """;
+
+                try
+                {
+                    await tgClient.SendAsync(message, stoppingToken);
+                    _logger.LogInformation("📲 Telegram notification sent for alert {Id} ({CoinId})", alert.Id, alert.CoinId);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "❌ Failed to send Telegram alert for {CoinId}", alert.CoinId);
+                    // akış bozulmasın
+                }
+            }
+
+            try
+            {
+                await db.SaveChangesAsync(stoppingToken);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "❌ Failed to persist alert state changes.");
+            }
+
+            await SafeDelay(stoppingToken);
         }
     }
-}
 
-
-            await db.SaveChangesAsync(stoppingToken);
-            await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken); // check every 15 seconds
-        }
-    }
+    private Task SafeDelay(CancellationToken ct) =>
+        Task.Delay(TimeSpan.FromSeconds(_pollOptions.PollSeconds), ct);
 }

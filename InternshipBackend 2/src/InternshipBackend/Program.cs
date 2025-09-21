@@ -2,58 +2,68 @@ using InternshipBackend.Services;
 using InternshipBackend.Repositories;
 using InternshipBackend.Data;
 using InternshipBackend.Models;
+using InternshipBackend.Options;            // PriceAlert options
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+
 using Serilog;
 using Serilog.Events;
 using System.Text;
-using Log = Serilog.Log; // ✅ Resolve ambiguity between Serilog.Log and Models.Log
+using Log = Serilog.Log; // Resolve ambiguity between Serilog.Log ve Models.Log
 
-
-// ... diğer usingler aynı ...
-
-// Serilog yapılandırması
+// -------------------- Serilog --------------------
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
     .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
     .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information)
     .WriteTo.Console()
-    .WriteTo.File("logs/log-.txt", 
+    .WriteTo.File("logs/log-.txt",
         rollingInterval: RollingInterval.Day,
         retainedFileCountLimit: 7,
         outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}")
     .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Serilog'u host builder'a ekle
 builder.Host.UseSerilog();
 
-// Kestrel port ayarı (prod için)
+// -------------------- Kestrel (prod) --------------------
 if (!builder.Environment.IsDevelopment())
 {
     builder.WebHost.ConfigureKestrel(serverOptions =>
     {
-        serverOptions.ListenAnyIP(80); // HTTP only in production
+        serverOptions.ListenAnyIP(80); // HTTP only in production (HTTPS reverse proxy üzerinden)
     });
 }
 
-// Configuration
+// -------------------- Configuration --------------------
 var configuration = builder.Configuration;
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+builder.Services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));
 
+// -------------------- Options binding (Price Alert + Poll) --------------------
+//  - Telegram:Alerts varsa onu kullan; yoksa kök Telegram ayarını kullan (feedback'i bozmaz)
+var telegramRoot   = configuration.GetSection("Telegram");
+var telegramAlerts = configuration.GetSection("Telegram:Alerts");
 
-// Servisleri ekle
+builder.Services
+    .AddOptions<PriceAlertTelegramOptions>()
+    .Bind(telegramAlerts.Exists() ? telegramAlerts : telegramRoot)
+    .ValidateDataAnnotations()
+    .Validate(o => !string.IsNullOrWhiteSpace(o.BotToken) && !string.IsNullOrWhiteSpace(o.ChatId),
+        "PriceAlert Telegram BotToken/ChatId boş olamaz.")
+    .ValidateOnStart();
+
+builder.Services
+    .AddOptions<PriceAlertsOptions>()
+    .Bind(configuration.GetSection("PriceAlerts"))
+    .Validate(o => o.PollSeconds is >= 2 and <= 300, "PollSeconds 2-300 arası olmalı.")
+    .ValidateOnStart();
+
+// -------------------- MVC & Swagger --------------------
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddScoped<IFeedbackService, FeedbackService>();
-
-
-
-
-
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
@@ -84,52 +94,62 @@ builder.Services.AddSwaggerGen(c =>
                     Id = "Bearer"
                 }
             },
-            new string[] { }
+            Array.Empty<string>()
         }
     });
 });
 
-// DbContext ekle
+// -------------------- DbContext --------------------
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
-      );
+    options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
+// -------------------- Services (mevcut + düzenleme) --------------------
+builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+builder.Services.AddScoped<ITelegramService, TelegramService>(); // feedback telegram servisiniz
 
-// Mevcut servis kayıtları
-builder.Services.AddScoped<ITelegramService, TelegramService>();
 builder.Services.AddScoped<IHelloRepository, HelloRepository>();
 builder.Services.AddScoped<IHelloService, HelloService>();
 
-// Yeni: AuthService ve UserService ekle (örnek)
-// Burada kendi servis arayüz ve somut sınıf isimlerini yazmalısın
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+
+// Price Alert katmanı
 builder.Services.AddScoped<IPriceAlertService, PriceAlertService>();
-builder.Services.AddHttpClient<IPriceAlertService, PriceAlertService>(); // PriceAlertService için HttpClient
-builder.Services.AddHttpClient<ICoinService, CoinService>();
 builder.Services.AddHostedService<PriceAlertBackgroundService>();
-builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+
+// 🔁 GERÇEK FİYAT SAĞLAYICI: ICoinService -> IPriceProvider adapter
+builder.Services.AddScoped<IPriceProvider, CoinServicePriceProvider>();
+
+// Telegram client (price alerts için)
+builder.Services.AddHttpClient<IPriceAlertTelegramClient, PriceAlertTelegramClient>();
+
+// Coin servisi (HTTP ile)
 builder.Services.AddHttpClient<ICoinService, CoinService>();
 
-// Log servisini ekle
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+
+// Genel HttpClient (gerekliyse)
+builder.Services.AddHttpClient();
+
+// Log servisi
 builder.Services.AddScoped<ILogService, LogService>();
 
-// Withdrawal servisleri
+// Withdrawal
 builder.Services.AddScoped<IWithdrawalService, WithdrawalService>();
 builder.Services.AddScoped<IWithdrawalRepository, WithdrawalRepository>();
-builder.Services.AddHttpClient(); // HttpClient dependency için
 
-// JWT Authentication yapılandırması
+// -------------------- Auth --------------------
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
-                configuration["Jwt:SecretKey"] ?? "InternshipProject2025SecretKeyForJWTTokenGenerationSuperSecure123!")),
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"] ??
+                                       "InternshipProject2025SecretKeyForJWTTokenGenerationSuperSecure123!")),
             ValidateIssuer = true,
             ValidIssuer = configuration["Jwt:Issuer"] ?? "InternshipBackend",
             ValidateAudience = true,
@@ -141,8 +161,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-
-// CORS
+// -------------------- CORS --------------------
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -152,11 +171,12 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader();
     });
 });
-builder.Services.AddControllers();
+
+// =====================================================================
+
 var app = builder.Build();
 
-// HTTP request pipeline
-// Swagger'ı her environment'ta etkinleştir
+// -------------------- Swagger --------------------
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
@@ -164,33 +184,35 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = "swagger";
 });
 
+// -------------------- HTTPS (dev) --------------------
+// Dev’de https profili/sertifika tanımlı değilse yönlendirmeyi kapatalım:
 if (app.Environment.IsDevelopment())
 {
-    if (configuration["UseHttps"] == "true")
-    {
-        app.UseHttpsRedirection();
-    }
+    // if (configuration["UseHttps"] == "true")
+    // {
+    //     app.UseHttpsRedirection();
+    // }
 }
 
 app.UseRouting();
 app.UseCors("AllowAll");
 
-
-app.UseAuthentication(); // JWT Authentication middleware
+app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
 
-// Migration ve Data Seeding işlemi
+// -------------------- EnsureCreated + Seeding --------------------
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     try
     {
         var dbContext = services.GetRequiredService<AppDbContext>();
-        
-        // Ensure database exists, but don't force migrations if tables already exist
+
+        // Ensure database exists (migrations yoksa hızlı başlangıç)
         await dbContext.Database.EnsureCreatedAsync();
-        
+
         // Seed data
         await DataSeeder.SeedDataAsync(dbContext);
     }
@@ -201,7 +223,7 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// Uygulama kapandığında Serilog'u temizle
+// -------------------- Run --------------------
 try
 {
     Log.Information("Uygulama başlatiliyor...");
