@@ -69,3 +69,6 @@ Migrations/
 .sonarqube/
 *.bak*
 *.log
+
+# Ignore backend logs
+InternshipBackend 2/src/InternshipBackend/logs/
