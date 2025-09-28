@@ -492,7 +492,7 @@ Admin paneli için geliştirilen dashboard uç noktaları aşağıda listelenmi�
 
 ---
 
-# 🧩 SonarQube Kullanım Dokümantasyonu — Görev 1 & Görev 2
+# 🧩 SonarQube Kullanım Dokümantasyonu —
 
 Bu doküman, SonarQube’u **Docker** ile lokal ortamda kurup; **Backend (.NET)** ve **Frontend (React/JS)** kodlarını analiz etme adımlarını özetler. Aşağıdaki adımlar tamamlandığında SonarQube’de **Crypto Backend (.NET)** ve **Crypto Frontend (Web)** projeleri “**Passed**” olarak görünür.
 
@@ -509,7 +509,7 @@ Bu doküman, SonarQube’u **Docker** ile lokal ortamda kurup; **Backend (.NET)*
 
 ---
 
-## 2) SonarQube’u Docker ile Ayağa Kaldırma (Görev-1)
+## 2) SonarQube’u Docker ile Ayağa Kaldırma
 
 `C:\Users\<kullanıcı>\sonarqube-local\docker-compose.yml` oluşturun (senin makinede `<kullanıcı>` = **lenovo**):
 
@@ -572,7 +572,7 @@ Set-Content "$env:USERPROFILE\sonarqube-local\token.txt" "<BURAYA_OLUŞAN_TOKEN>
 
 ---
 
-## 4) Backend (.NET) Analizi (Görev-2/1)
+## 4) Backend (.NET) Analizi
 
 ```powershell
 dotnet tool update --global dotnet-sonarscanner
@@ -588,7 +588,7 @@ Sonuç: SonarQube UI’da **Crypto Backend (.NET)** projesi oluşur.
 
 ---
 
-## 5) Frontend (React/JS) Analizi (Görev-2/2)
+## 5) Frontend (React/JS) Analizi
 
 ### Seçenek A — SonarScanner CLI
 
@@ -667,14 +667,6 @@ git push
 * **Bellek yetersiz** → Docker Desktop → Resources → RAM ≥ 2 GB.
 * **Frontend analiz “sources not found”** → `-D"sonar.sources=src"` doğru mu bak.
 * **Backend build hatası** → Önce `dotnet build` ile derleyip hatayı çöz.
-
----
-
-### Görevlerin Durumu
-
-* **Görev-1 (Docker ile SonarQube kurulum):** ✅
-* **Görev-2 (Backend & Frontend analizi):** ✅
-  → Sonuçlar SonarQube UI’da **Passed**.
 
 ---
 **🎯 Happy Coding! 🎯**
